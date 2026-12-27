@@ -94,9 +94,21 @@ const specific={
 6:[['Komponen yang menjalankan instruksi program adalah …','CPU','SSD','Keyboard','a'],['Peran utama sistem operasi adalah …','mengelola sumber daya dan layanan program','menggantikan perangkat keras','menyimpan semua berkas permanen','a'],['Contoh perangkat lunak aplikasi adalah …','pengolah dokumen','modul RAM','prosesor','a']],
 7:[['RAM berfungsi sebagai …','ruang kerja sementara proses','penyimpanan permanen','jenis CPU','a'],['Perbedaan umum RAM dan SSD adalah …','RAM volatil, SSD menyimpan data persisten','SSD selalu cache CPU','RAM menyimpan berkas setelah daya mati','a'],['Firmware adalah …','instruksi tingkat rendah dekat perangkat keras','dokumen pengguna','perangkat input','a']]};
 function makeQuestion(day,index,t){const opts=t.slice(1,4),answer=t[4],order=['a','b','c'];return{id:'q-d'+String(day).padStart(2,'0')+'-'+(index+1),day,prompt:t[0],options:opts.map((text,i)=>[order[i],text,i===order.indexOf(answer)?'Ini sesuai konsep yang diuji pada sesi ini.':'Opsi ini tidak sesuai dengan definisi, syarat, atau konteks yang ditanyakan.']),answer};}
+
 for(const l of lessons){if(l.day>60)continue;const rows=specific[l.day]||baseTemplates[l.moduleId]||baseTemplates.MIX;rows.forEach((q,i)=>questions.push(makeQuestion(l.day,i,q)));}
 
-for(const day of [28,42]){const l=lessons[day-1];const topic=day===28?'Susun kronologi dari log sintetis dan jelaskan langkah containment awal berdasarkan bukti yang tersedia.':'Evaluasi skor latihan, kelompokkan kesalahan menurut topik, lalu buat rencana review tujuh hari.';for(const [i,entry] of [['Fakta yang perlu dicatat', 'waktu, sumber, aset dan tingkat kepastian'],['Pilihan tindakan yang paling tepat','langkah terukur sesuai kewenangan dan dapat dievaluasi']].entries())questions.push({id:'q-mix-'+day+'-'+i,day,prompt:l.title+' · '+entry+'?',options:[['a',topic,'Jawaban ini menerapkan tujuan sesi dan menyebut tindakan yang dapat diperiksa.'],['b','Abaikan konteks, sumber dan dampak','Pilihan ini melewatkan informasi penting untuk keputusan.'],['c','Lakukan perubahan luas tanpa pencatatan','Pilihan ini berisiko menambah dampak dan menghilangkan jejak.']],answer:'a'});}
+for(const day of [28,42]){const l=lessons[day-1];const topic=day===28?'Susun kronologi dari log sintetis dan jelaskan langkah containment awal berdasarkan bukti yang tersedia.':'Evaluasi skor latihan, kelompokkan kesalahan menurut topik, lalu buat rencana review tujuh hari.';for(const [i,entry] of [['Fakta yang perlu dicatat', 'waktu, sumber, aset dan tingkat kepastian'],['Pilihan tindakan yang paling tepat','langkah terukur sesuai kewenangan dan dapat dievaluasi']].entries())questions.push({id:'q-mix-'+day+'-'+i,day,prompt:l.title+' · '+entry+'?',options:[['a',topic,'Jawaban ini menerapkan tujuan sesi dan menyebut tindakan yang dapat diperiksa.'],['b','Abaikan konteks, sumber dan dampak','Pilihan ini melewatkan informasi penting untuk keputusan.'],['c','Lakukan perubahan luas tanpa pencatatan','Pilihan ini berisiko menambah dampak dan menghilangkan jejak.'],['d','Ubah seluruh sistem sebelum memastikan ruang lingkup','Tindakan tanpa lingkup dan catatan dapat memperbesar dampak.'],['e','Simpan dugaan sebagai fakta tanpa verifikasi','Kesimpulan perlu didukung dan tingkat kepastian harus dicatat.']],answer:'a'});}
 for(const l of lessons){if(l.day<=60)l.available=true;else l.available=false;}
+for(const q of questions){
+ const opts=q.options;
+ const seen=new Set(opts.map(x=>x[0]));
+ const distractors=[
+  ['d','Semua pernyataan di atas selalu benar','Opsi ini terlalu mutlak dan tidak mengikuti syarat pada materi.'],
+  ['e','Tidak dapat ditentukan dari informasi yang diberikan','Informasi pada soal cukup untuk memilih konsep yang paling sesuai.']
+ ];
+ for(const d of distractors)if(!seen.has(d[0]))opts.push(d);
+ q.options=opts.slice(0,5);
+ if(q.options.length!==5)throw Error('Question '+q.id+' must contain five options');
+}
 fs.writeFileSync(path.join(__dirname,'../public/content.json'),JSON.stringify({modules,lessons,questions}));
 console.log('Built '+lessons.filter(x=>x.available).length+' detailed lessons and '+questions.length+' questions');
