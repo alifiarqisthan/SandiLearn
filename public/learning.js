@@ -19,7 +19,11 @@ function lessonText(value) {
   return paragraphs.filter(p => p.trim()).map(p => '<p>' + esc(p.trim()) + '</p>').join('')
 }
 function chapterOutline(l, qs) {
-  const targets = [
+  const targets = l.introduction ? [
+    ['Pengertian', 0],
+    ...l.blocks.flatMap((b, i) => i && b.kind === 'overview' ? [[b.title, i]] : b.kind === 'overview-figure' ? [['Infografis · ' + b.title, i]] : []),
+    ['Latihan soal', 'quiz-start'], ['Catatan pribadi', 'notes']
+  ] : [
     ['Definisi dan penjelasan', 0],
     ['Infografis', l.blocks.findIndex(b => b.kind === 'diagram')],
     ['Contoh penerapan', l.blocks.findIndex(b => b.kind === 'case')],
@@ -32,6 +36,7 @@ function chapterOutline(l, qs) {
 }
 
 function chapterReading(l) {
+  if (l.introduction) return l.blocks.map((b, i) => '<section class="chapter-reading intro-reading" data-section="' + i + '">' + (b.kind === 'overview-figure' ? flowVisual(b.title, b.steps, b.note) : '<h2>' + esc(b.title) + '</h2>' + lessonText(b.body)) + '</section>').join('')
   const definition = l.definition
   let examplePlaced = false
   const tutorial = l.blocks.find(b => b.kind === 'tutorial')

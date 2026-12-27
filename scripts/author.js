@@ -200,5 +200,5 @@ module.exports = function ({ lessons, questions, modules, icons }) {
     delete l.blocks
     delete l.parts
   }
-  fs.writeFileSync(path.join(out, 'content.json'), JSON.stringify({ lessons, modules, icons, questions: [] }))
+  fs.writeFileSync(path.join(out, 'content.json'), JSON.stringify({ lessons, introductions: require('./module-intros')(out), modules, icons, questions: [] }))
 }

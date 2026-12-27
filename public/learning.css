@@ -93,3 +93,10 @@
 .chapter-reading .tutor h3[data-section]:first-child{margin-top:0}
 .additional-reading{font-size:14px}
 .additional-reading summary{font-weight:500;font-size:14px}
+
+.introduction-card { background: #EEF2F6; border: 1px solid #1D4ED8; border-radius: 12px; padding: 20px; margin-bottom: 12px; }
+.intro-tag { display: block; color: #1D4ED8; font-weight: 600; font-size: 13px; margin-bottom: 6px; }
+.intro-reading h2 { margin: 0 0 14px; }
+.intro-reading { margin-bottom: 30px; }
+.intro-reading p { font-size: 17px; line-height: 1.7; }
+@media(max-width: 700px) { .intro-reading p { font-size: 16px; } .introduction-card { padding: 16px; } }

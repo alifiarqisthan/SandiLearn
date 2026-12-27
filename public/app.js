@@ -43,7 +43,15 @@ function todayIndex() {
 }
 function next() {
   const last = rec('bookmark', 'last').day
-  if (last && state.data.lessons[last - 1]?.available) return state.data.lessons[last - 1]
+  if (last && state.data.lessons[last - 1]?.available) {
+    const previous = state.data.lessons[last - 1]
+    if (previous.introduction && rec('progress', previous.id).completedAt) {
+      return state.data.lessons.find(l => l.moduleId === previous.moduleId && !l.introduction && !rec('progress', l.id).completedAt) || previous
+    }
+    return previous
+  }
+  const intro = state.data.introductions?.find(l => !rec('progress', l.id).completedAt)
+  if (intro) return intro
   return (
     state.data.lessons.find((x) => x.day >= todayIndex() && !rec('progress', x.id).completedAt) ||
     state.data.lessons.find((x) => !rec('progress', x.id).completedAt) ||
@@ -174,7 +182,7 @@ function home() {
 function roadmap() {
   const ids = ['M01', 'M02', 'M03', 'M04', 'M05', 'M06', 'M07', 'M08', 'M09']
   const active = state.roadmapModule || 'M01'
-  const lessons = state.data.lessons.filter((l) => l.moduleId === active)
+  const lessons = state.data.lessons.filter((l) => l.moduleId === active).sort((a, b) => Number(Boolean(b.introduction)) - Number(Boolean(a.introduction)))
   const activeCount = lessons.filter((l) => l.available).length
   return (
     '<section class="hero"><div><div class="eyebrow">Peta materi</div><h1>Roadmap pembelajaran.</h1><p>Pilih materi utama untuk melihat submateri dan fokus yang perlu dipelajari.</p></div></section><nav class="main-topic-list" aria-label="Materi utama">' +
@@ -190,8 +198,8 @@ function roadmap() {
           '</span><b>' +
           esc(mod(id)) +
           '</b><small>' +
-          state.data.lessons.filter((l) => l.moduleId === id).length +
-          ' submateri</small></button>',
+          state.data.lessons.filter((l) => l.moduleId === id && !l.introduction).length +
+          ' submateri · pengantar</small></button>',
       )
       .join('') +
     '</nav><section class="card topic-detail"><div class="topic-detail-head"><div><div class="eyebrow">MATERI UTAMA · ' +
@@ -202,16 +210,16 @@ function roadmap() {
     activeCount +
     ' dari ' +
     lessons.length +
-    ' submateri sudah memiliki materi belajar dan soal.</p></div><div class="topic-progress"><b>' +
+    ' bab sudah memiliki materi belajar dan soal.</p></div><div class="topic-progress"><b>' +
     lessons.filter((l) => rec('progress', l.id).completedAt).length +
     '</b><span>selesai</span></div></div><div class="subtopic-list">' +
     lessons
       .map(
         (l) =>
           '<article class="subtopic ' +
-          (l.available ? 'ready' : 'locked') +
+          (l.available ? 'ready' : 'locked') + (l.introduction ? ' introduction-card' : '') +
           '"><div class="subtopic-main"><h3>' +
-          esc(l.title) +
+          (l.introduction ? '<small class="intro-tag">Mulai dari sini</small>' : '') + esc(l.title) +
           '</h3><p><b>Yang dipelajari</b> · ' +
           esc(l.task) +
           '</p><small>' +
@@ -343,13 +351,16 @@ function lesson(n) {
     n +
     '">' +
     (p.completedAt ? 'Selesai ✓' : 'Selesai membaca') +
-    '</button></div></article><aside class="card chapter-aside"><h2>Materi ini</h2><p class="subtle">' +
+    '</button>' + (l.introduction ? '<button class="btn secondary" data-open="' + state.data.lessons.find(x => x.moduleId === l.moduleId && !x.introduction).day + '">Submateri pertama →</button>' : '') + '</div></article><aside class="card chapter-aside"><h2>Materi ini</h2><p class="subtle">' +
     (p.completedAt ? 'Sudah selesai dibaca' : 'Sedang dipelajari') +
     ' · ' + qs.length + ' soal</p>' + chapterOutline(l, qs) + '</aside></div>'
   )
 }
 function practice() {
-  const active = state.data.lessons.filter((l) => l.available),
+  const learningPosition = l => l.introduction
+    ? state.data.lessons.find(x => x.moduleId === l.moduleId && !x.introduction).day - 0.5
+    : l.day
+  const active = state.data.lessons.filter(l => l.available).sort((a, b) => learningPosition(a) - learningPosition(b)),
     total = active.reduce((a, l) => a + l.count, 0),
     uncovered = active.filter((l) => !l.count)
   return (
@@ -371,7 +382,7 @@ function practice() {
           score = attempt.submitted ? attempt.score : null
         return (
           '<article class="exercise-row"><div class="exercise-day">' +
-          String(l.day).padStart(2, '0') +
+          (l.introduction ? 'Intro' : String(l.day).padStart(2, '0')) +
           '</div><div class="exercise-info"><b>' +
           esc(l.title) +
           '</b><small>' +
@@ -420,9 +431,9 @@ function progress() {
   return (
     '<section class="hero"><div><div class="eyebrow">Ringkasan belajar</div><h1>Progres dan penguasaan.</h1><p>Ringkasan berdasarkan sesi dan jawaban yang tersimpan di server lokal.</p></div></section><div class="grid stats"><div class="stat"><div class="stat-label">Bab selesai</div><div class="stat-value stat-accent">' +
       complete() +
-      '<em>/ 90</em></div></div><div class="stat"><div class="stat-label">Materi tersedia</div><div class="stat-value">' +
+      '<em>/ ' + state.data.lessons.length + '</em></div></div><div class="stat"><div class="stat-label">Materi tersedia</div><div class="stat-value">' +
       state.data.lessons.filter((x) => x.available).length +
-      '<em>/ 90 bab</em></div></div><div class="stat"><div class="stat-label">Soal dijawab</div><div class="stat-value">' +
+      '<em>/ ' + state.data.lessons.length + ' bab</em></div></div><div class="stat"><div class="stat-label">Soal dijawab</div><div class="stat-value">' +
       count +
       '<em>total</em></div></div><div class="stat"><div class="stat-label">Akurasi latihan</div><div class="stat-value">' +
       (count ? Math.round((100 * correct) / count) : '—') +
@@ -622,6 +633,7 @@ function wire() {
 async function boot() {
   try {
     state.data = await fetch('/content.json').then((r) => r.json())
+    state.data.lessons.push(...(state.data.introductions || []))
     state.cursor = Number(localStorage.getItem('sl:cursor') || 0)
     for (const [k, v] of Object.entries(localStorage))
       if (k.startsWith('sl:server:') || k.startsWith('sl:item:'))
@@ -663,7 +675,7 @@ async function loadChapter(l) {
   try {
     const response = await fetch('/chapters/' + l.id + '.json')
     const { qs, blocks, sources, definition } = await response.json()
-    Object.assign(l, { blocks, sources, definition, parts: blocks.find((b) => b.kind === 'diagram').parts })
+    Object.assign(l, { blocks, sources, definition, parts: blocks.find((b) => b.kind === 'diagram')?.parts })
     state.data.questions = state.data.questions.filter((q) => q.day !== l.day).concat(qs)
     if (location.hash === '#lesson/' + l.day) render()
   } catch (e) {

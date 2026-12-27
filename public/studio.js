@@ -227,7 +227,7 @@ function checkReason(q, j) {
   )
 }
 function bindChecks(l) {
-  const checks = l.blocks.find((x) => x.kind === 'case').checks
+  const checks = l.blocks.find((x) => x.kind === 'case')?.checks || []
   view.querySelectorAll('[data-case]').forEach(
     (btn) =>
       (btn.onclick = () => {
