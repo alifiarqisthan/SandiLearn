@@ -2,7 +2,9 @@
 
 **Tujuan** Membantu satu peserta persiapan Sandiman di Kejaksaan menjawab tiga pertanyaan setiap hari. Apa yang perlu dipelajari hari ini? Bagian mana yang masih sering salah? Bisakah saya menerapkannya dalam kasus kerja?
 
-**Status** Siap untuk implementasi bertahap. Nama produk sementara. Sumber cakupan adalah silabus dan prediksi praktik dari pengguna. Nama resmi jabatan, tahun seleksi, kisi-kisi, waktu, jumlah soal dan skema nilai belum diverifikasi. Jangan tampilkan atribut tersebut sebagai ketentuan resmi.
+**Keputusan produk terbaru** Alur lokal meliputi 90 bab aktif di bawah sembilan bidang dan evaluasi terpadu. ID urutan bersifat internal. Navigasi mengikuti topik dan posisi belajar terakhir tanpa pembagian kalender. Setiap bab memadukan bacaan, papan, contoh, solusi, lima soal A–E dan catatan. Sumber untuk pendalaman bersifat opsional. Status baca per bagian, draf soal, akurasi kiriman dan rubrik mandiri merupakan ukuran terpisah. Evaluasi akhir memuat prioritas perbaikan berdasarkan percobaan terkirim. Keputusan ini menggantikan batas kalender dan cakupan MVP pada spesifikasi historis berikut.
+
+**Status** Berjalan lokal, materi dalam tinjauan editorial. Nama produk sementara. Sumber cakupan adalah silabus dan prediksi praktik dari pengguna. Nama resmi jabatan, tahun seleksi, kisi-kisi, waktu, jumlah soal dan skema nilai belum diverifikasi. Jangan tampilkan atribut tersebut sebagai ketentuan resmi.
 
 ## Keputusan dan batas produk
 

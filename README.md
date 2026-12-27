@@ -12,12 +12,16 @@ Progres aplikasi berada di `data/sandilearn.sqlite`. Folder `data` dan database 
 
 ## Cakupan saat ini
 
-- Roadmap 90 hari dibagi fase, minggu dan sesi.
-- Materi hari 1–60 aktif, termasuk seluruh sesi kriptografi hingga hari 60.
-- Setiap sesi aktif memuat tujuan, konsep, ilustrasi SVG orisinal, contoh, penerapan, latihan aktif dan ringkasan.
-- Setiap sesi aktif memiliki tiga soal pilihan ganda dengan penjelasan pilihan.
-- Materi hari 61–90 tampil sebagai rencana tahap berikutnya dan belum aktif.
-- Regulasi dan standar diberi pengingat untuk memeriksa nomor, versi, status serta sumber resmi sebelum dipakai sebagai rujukan ujian.
+Sembilan bidang dan evaluasi terpadu mencakup 90 bab aktif. Mulai dari [diagnostik](http://localhost:4173/#lesson/1), [subnetting](http://localhost:4173/#lesson/17) atau [mode operasi](http://localhost:4173/#lesson/50). Isi dan soal diambil per bab. Gunakan Lanjutkan di beranda untuk kembali ke bagian yang terakhir dibaca. Centang bagian atau tandai seluruh bacaan selesai. Nilai dihitung dari jawaban yang dikirim secara terpisah.
+
+- Setiap bab mempunyai lima soal A–E. Tryout dan tes akhir memakai kembali 36 soal lintas topik, sehingga tersedia 450 soal dasar dan 486 penempatan. [Tryout pribadi](http://localhost:4173/#lesson/88) menyediakan pilihan 5, 14 atau 23 soal.
+- [Log](http://localhost:4173/#lesson/28), [risiko](http://localhost:4173/#lesson/72), [insiden](http://localhost:4173/#lesson/86) dan [pemulihan](http://localhost:4173/#lesson/87) memuat bukti sintetis, editor laporan serta rubrik mandiri. Contoh laporan muncul setelah pengiriman lokal. [Evaluasi akhir](http://localhost:4173/#lesson/90) merangkum hasil versi baru.
+- Catatan dan status baca lama tetap dipakai. Jawaban versi lama disimpan dengan ID v2. Bank baru memakai v3 agar perubahan kunci tidak mengubah skor lama. Akurasi keseluruhan mengambil hasil terkirim versi baru atau hasil lama bila belum ada kiriman baru.
+- Materi merupakan latihan penulis. Kedalaman bacaan bervariasi dan belum mendapat tinjauan ahli. Contoh aturan menggunakan sumber publik, dengan batas verifikasi dicantumkan di bab. Nilai dan skenario latihan bersifat pribadi.
+
+## Menyunting dan memeriksa
+
+Sumber tambahan berada di `scripts/chapters/Dxx.txt`. Pisahkan paragraf memakai dua garis tegak, lalu tulis lima kelompok pilihan, pembahasan dan pertanyaan menggunakan pola `|pilihan=alasan=soal`. Papan dan contoh awal tetap memakai atlas dan reading. Kasus lanjutan berada di cases.txt dan referensi di sources.json. Jalankan `npm run content:build` dan `node scripts/check-content.js`. Versikan hasil public/content.json beserta public/chapters.
 
 ## Batas pengembangan lokal
 

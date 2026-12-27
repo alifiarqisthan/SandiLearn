@@ -10,7 +10,7 @@ function parse(text) {
 const all=parse(csv);
 
 const modules={M01:{name:'Konsep Dasar TIK'},M02:{name:'Sistem Komputer'},M03:{name:'Jaringan Komputer'},M04:{name:'Sistem Informasi'},M05:{name:'Kriptografi'},M06:{name:'Budaya Keamanan Informasi'},M07:{name:'Penanganan dan Pemulihan Insiden'},M08:{name:'Penerapan Keamanan Informasi'},M09:{name:'Standar dan Regulasi'},MIX:{name:'Evaluasi Terpadu'}};
-const lessons=all.map((r,i)=>({id:'D'+String(i+1).padStart(2,'0'),day:i+1,week:Number(r.minggu),moduleId:r.modul,title:r.topik,task:r.tugas,weeklyReview:r.review_mingguan==='ya',available:i<60,blocks:[]}));
+const lessons=all.map((r,i)=>({id:'D'+String(i+1).padStart(2,'0'),day:i+1,week:Number(r.minggu),moduleId:r.modul,title:r.topik,task:r.tugas,weeklyReview:r.review_mingguan==='ya',available:false,blocks:[]}));
 function block(day,kind,title,body){lessons[day-1].blocks.push({kind,title,body})}
 block(1,'intro','Peta awal belajar','Sesi pembuka. Tulis tujuan belajar 90 hari dan tandai topik yang sudah terasa familiar. Ini bukan penilaian kemampuan resmi.');
 block(1,'exercise','Refleksi singkat','Tulis tiga hal yang sudah kamu kuasai, dua topik yang ingin diperkuat, dan satu kebiasaan belajar yang realistis.');
@@ -56,7 +56,6 @@ const cryptoTopics={
 58:{definition:'TLS melindungi komunikasi antara endpoint melalui negosiasi parameter, autentikasi server, pembentukan rahasia sesi dan penggunaan cipher suite modern.',detail:'Handshake dapat melibatkan sertifikat dan pertukaran kunci sementara. Setelah kunci sesi dibentuk, data aplikasi dilindungi dengan enkripsi terautentikasi. Versi dan konfigurasi lama perlu dinonaktifkan mengikuti kebijakan.',example:'Klien memeriksa sertifikat nama server sebelum mengirim informasi sensitif. Peringatan sertifikat bukan gangguan yang boleh dilewati tanpa investigasi.',visual:['ClientHello','sertifikat + key agreement','kunci sesi → data aman'],quiz:[['TLS membantu melindungi …','kerahasiaan dan integritas kanal komunikasi','keamanan endpoint secara menyeluruh','keaslian konten setelah diubah server','a'],['Sertifikat server dipakai antara lain untuk …','mengikat identitas layanan dengan kunci publik','menyimpan seluruh password klien','mengatur subnet','a'],['Setelah handshake TLS, data aplikasi umumnya memakai …','kunci sesi simetris','kunci CA langsung untuk tiap byte','hash tanpa enkripsi','a']]},
 59:{definition:'Siklus hidup kunci meliputi perencanaan, pembuatan, distribusi, penyimpanan, penggunaan, rotasi, pencabutan, pemulihan dan pemusnahan.',detail:'Terapkan pemisahan tugas, akses minimum, inventaris, masa berlaku, cadangan terenkripsi dan audit. Kunci rahasia tidak boleh berada di repositori kode atau log.',example:'Ketika kunci layanan diduga bocor, hentikan penggunaan sesuai prosedur, cabut atau rotasi, nilai data yang terdampak, perbarui dependensi, dan simpan catatan waktu serta persetujuan.',visual:['Buat + distribusi','gunakan + rotasi','cabut + musnahkan'],quiz:[['Kunci yang diduga bocor perlu …','ditangani dan dirotasi atau dicabut sesuai prosedur','tetap dipakai tanpa perubahan','dikirim lewat kanal publik','a'],['Inventaris kunci membantu …','mengetahui pemilik, lokasi, penggunaan dan masa berlaku','menambah panjang digest','mengganti autentikasi','a'],['Rahasia produksi sebaiknya …','disimpan pada pengelola rahasia terproteksi, bukan repo kode','ditulis di source code','dicatat dalam log aplikasi','a']]}
 };
-const extras=require('./extra')
 const questions=[]
 const atlas=fs.readFileSync(path.join(__dirname,'atlas.txt'),'utf8').trim().split(/\r?\n/)
 const icons={}
@@ -75,7 +74,7 @@ for(const line of atlas){
  {kind:'case',title:'Coba pecahkan kasus ini',body:problem,solution},
  ...extra.filter(b=>b.kind==='exercise'||b.title==='Batas penggunaan'),
  {kind:'summary',title:'Uji pemahaman',body:'Tanpa membuka gambar, jelaskan hubungan antara '+parts.map(p=>p.label).join(', ')+'. Gunakan contoh lain dan sebutkan alasan pilihanmu.'}]
- if(l.moduleId==='M09')l.blocks.unshift({kind:'intro',title:'Latihan membaca sumber',body:'Periksa naskah dan status terbaru di JDIH penerbit. Sesi ini melatih cara menelaah dokumen dan belum memverifikasi ketentuan hukum.'})
+
  l.parts=parts
 }
 for(const row of fs.readFileSync(path.join(__dirname,'reading.txt'),'utf8').trim().split(/\r?\n/)){
@@ -83,29 +82,4 @@ for(const row of fs.readFileSync(path.join(__dirname,'reading.txt'),'utf8').trim
  l.blocks.unshift({kind:'concept',title,body})
  l.blocks.splice(l.blocks.findIndex(b=>b.kind==='case'),0,{kind:'example',title:'Cara menerapkan konsep',body:tip})
 }
-for(const l of lessons.filter(x=>x.available)){
- const c=cryptoTopics[l.day]
- const pool=lessons.filter(x=>x.available&&x!==l).sort((a,b)=>Number(b.moduleId===l.moduleId)-Number(a.moduleId===l.moduleId)||Math.abs(a.day-l.day)-Math.abs(b.day-l.day)).flatMap(x=>x.parts)
- l.parts.forEach((part,i)=>{
-   const options=[part,...l.parts.filter(p=>p!==part)]
-   for(const p of pool.slice(i*3))if(options.length<5&&!options.some(o=>o.label===p.label))options.push(p)
-   let prompt='Konsep apa yang paling sesuai dengan petunjuk “'+part.info+'”?'
-   if(!c&&i===2){
-     prompt='Manakah penjelasan yang tepat untuk '+part.label+' dalam materi '+l.title+'?'
-     for(let j=0;j<options.length;j++){
-       const {label,info}=options[j]
-       options[j]={label:info,info:'Konsep terkait: '+label}
-     }
-   }
-   if(c&&i===2){
-     const q=c.quiz[0],correct=q['abc'.indexOf(q[4])+1]
-     prompt=q[0]
-     const more=extras[l.day]
-     options.splice(0,5,...[correct,...q.slice(1,4).filter(x=>x!==correct),...more].map(label=>({label,info:c.definition})))
-   }
-   const key=(l.day*7+i*3+Math.floor(l.day/4))%5
-   options.splice(key,0,options.shift())
-   questions.push({day:l.day,id:'atlas-'+l.day+'-'+i,prompt,answer:'abcde'[key],options:options.map(({label,info},j)=>['abcde'[j],label,c&&i===2?(j===key?'Benar. '+info:'Jawaban yang sesuai adalah '+options[key].label+'. '+c.example):label+' — '+info])})
- })
-}
-fs.writeFileSync(path.join(__dirname,'../public/content.json'),JSON.stringify({modules,lessons,questions,icons}))
+require('./author')({lessons,questions,modules,icons})

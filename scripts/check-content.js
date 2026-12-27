@@ -1,0 +1,27 @@
+const assert=require('node:assert/strict')
+const {lessons,icons}=require('../public/content.json')
+assert.equal(lessons.length,90)
+const ids=new Set(),unique=new Set()
+for(const [i,l] of lessons.entries()){
+ assert.equal(l.day,i+1)
+ assert(l.available)
+ const {blocks,qs,sources}=require('../public/chapters/'+l.id+'.json')
+ assert(sources.length&&sources.every(([,title,url])=>title&&new URL(url).protocol==='https:'),l.id)
+ assert.equal(l.sections,blocks.length)
+ assert(blocks.find(b=>b.kind==='case')?.solution,l.id)
+ assert(blocks.find(b=>b.kind==='diagram').parts.every(p=>icons[p.icon]&&p.info),l.id)
+ assert.equal(l.count,qs.length)
+ assert.equal(qs.filter(q=>q.id.startsWith('study-')).length,5)
+ assert.equal(new Set(qs.map(q=>q.prompt)).size,qs.length,l.id)
+ for(const q of qs){
+  assert(!ids.has(q.id));ids.add(q.id)
+  if(!q.help)unique.add(q.prompt)
+  assert.equal(q.options.map(o=>o[0]).join(''),'abcde')
+  assert.equal(new Set(q.options.map(o=>o[1])).size,5)
+  assert.equal(q.options.filter(o=>o[0]===q.answer).length,1)
+  assert(q.options.every(o=>o[2]?.length>5))
+  const guide=q.help||blocks.find(b=>b.kind==='guide').cards
+  assert(q.options.every(([,label,reason])=>guide.some(([k,v])=>label===k&&reason===v)))
+ }
+}
+console.log(lessons.length,'bab,',ids.size,'butir,',unique.size,'pertanyaan dasar berbeda')
