@@ -1,0 +1,1 @@
+{"name":"sandilearn","version":"0.1.0","private":true,"description":"LMS belajar mandiri SKB Sandiman pribadi","type":"commonjs","scripts":{"start":"node server.js","dev":"node --watch server.js","content:build":"node scripts/build-content.js"},"dependencies":{"better-sqlite3":"^12.6.2","express":"^5.1.0"}}
