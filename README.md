@@ -1,17 +1,24 @@
 # SandiLearn
-Aplikasi belajar mandiri untuk SKB CAT dan kompetensi Sandiman. Tahap ini berjalan lokal dengan Express, SQLite, HTML, CSS, dan JavaScript tanpa framework antarmuka.
+LMS lokal pribadi untuk persiapan SKB Sandiman. Frontend memakai HTML, CSS dan JavaScript tanpa framework antarmuka. Backend Express menyimpan progres di SQLite.
 
-## Jalankan lokal
+## Menjalankan di PC
 
 1. Pasang Node.js LTS.
-2. Dari folder proyek jalankan `npm install` lalu `npm start`.
+2. Jalankan `npm install` dan `npm start` dari folder repo.
 3. Buka `http://localhost:4173`.
-4. Untuk menguji dua browser pada PC yang sama, buka alamat itu dengan profil browser berbeda. Untuk HP pada Wi-Fi yang sama, buka `http://ALAMAT-IP-PC:4173` dan izinkan koneksi pada firewall jaringan privat.
+4. Untuk uji dua browser, gunakan profil browser berbeda. Untuk HP pada Wi-Fi yang sama, buka `http://ALAMAT-IP-PC:4173` dan izinkan Node.js pada firewall jaringan privat jika diminta.
 
-Data progres berada di `data/sandilearn.sqlite`. Cadangkan berkas itu saat server dihentikan. Ada juga tombol ekspor progres JSON di halaman Progres.
+Progres aplikasi berada di `data/sandilearn.sqlite`. Folder `data` dan database tidak ikut di Git. Halaman Progres menyediakan ekspor JSON.
 
-## Isi tahap pertama
+## Cakupan saat ini
 
-Dashboard dan peta roadmap 90 hari tersedia. Materi dan latihan interaktif tujuh hari pertama sudah diisi. Sesi hari 8–90 terlihat sebagai jadwal, kontennya belum dibuat. Diagram pembelajaran vektor untuk bilangan biner, CIA, heksadesimal, serta hubungan CPU, RAM, dan penyimpanan dibuat khusus untuk proyek ini. Progres, catatan dan jawaban disimpan lokal lalu disinkronkan lewat server saat tersambung.
+- Roadmap 90 hari dibagi fase, minggu dan sesi.
+- Materi hari 1–60 aktif, termasuk seluruh sesi kriptografi hingga hari 60.
+- Setiap sesi aktif memuat tujuan, konsep, ilustrasi SVG orisinal, contoh, penerapan, latihan aktif dan ringkasan.
+- Setiap sesi aktif memiliki tiga soal pilihan ganda dengan penjelasan pilihan.
+- Materi hari 61–90 tampil sebagai rencana tahap berikutnya dan belum aktif.
+- Regulasi dan standar diberi pengingat untuk memeriksa nomor, versi, status serta sumber resmi sebelum dipakai sebagai rujukan ujian.
 
-Belum ada akun atau enkripsi data pada disk. Gunakan PC dan jaringan pribadi pada tahap pengembangan lokal ini. Deployment dan akses aman dari jaringan luar dibahas terpisah.
+## Batas pengembangan lokal
+
+Sinkronisasi bekerja ketika perangkat terhubung ke server PC yang sama. Untuk penggunaan di luar jaringan lokal, hosting dan keamanan deployment perlu dibahas lebih dahulu. Data lokal SQLite belum terenkripsi pada disk. Gunakan komputer dan jaringan pribadi.
