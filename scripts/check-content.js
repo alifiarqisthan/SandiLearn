@@ -12,6 +12,17 @@ for (const [i, l] of lessons.entries()) {
     l.id,
   )
   assert.equal(l.sections, blocks.length)
+  const tutor = blocks[0]
+  assert.equal(tutor.kind, 'tutorial')
+  assert(tutor.body && tutor.concept && tutor.analogy, l.id)
+  assert.equal(tutor.tables.length, l.day === 4 ? 4 : 1)
+  for (const table of tutor.tables)
+    assert(table.rows.length >= 3 && table.rows.every((row) => row.length === 3 && row.every(Boolean)), l.id)
+  const exercise = blocks.find((b) => b.kind === 'case')
+  assert(exercise.transfer.prompt && exercise.transfer.solution, l.id)
+  assert.equal(exercise.checks.length, l.day === 4 ? 5 : 0)
+  for (const q of exercise.checks) assert(q.options.length === 5 && q.options[q.key] && q.solution, l.id)
+  assert(!JSON.stringify(blocks).includes('80/100'), l.id)
   const words = blocks
     .flatMap((b) => [b.body, b.solution, ...(b.cards?.flat() || [])])
     .filter(Boolean)

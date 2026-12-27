@@ -133,3 +133,122 @@ function connection(b) {
     '</p></details></section>'
   )
 }
+
+function renderTutorial(b) {
+  const panels = b.tables
+    .map(
+      ({ title, rows, body }, i) =>
+        '<h3 data-section="table-' +
+        i +
+        '">' +
+        esc(title) +
+        '</h3><table class="compare" aria-label="' +
+        esc(title) +
+        '"><thead><tr><th>Istilah</th><th>Makna</th><th>Dalam praktik</th></tr></thead><tbody>' +
+        rows
+          .map(
+            ([name, meaning, example]) =>
+              '<tr><th scope="row">' +
+              esc(name) +
+              '</th><td>' +
+              esc(meaning) +
+              '</td><td>' +
+              esc(example) +
+              '</td></tr>',
+          )
+          .join('') +
+        '</tbody></table>' +
+        (body ? '<p>' + esc(body) + '</p>' : ''),
+    )
+    .join('')
+  return (
+    '<section class="learning-block tutor"><span class="micro">Simulasi fiktif · Kejaksaan</span><h3>' +
+    esc(b.title) +
+    '</h3><p>' +
+    esc(b.body) +
+    '</p><p>' +
+    esc(b.concept) +
+    '</p>' +
+    panels +
+    '<p class="block-example">' +
+    esc(b.analogy) +
+    '</p></section>'
+  )
+}
+function transfer(b) {
+  return b.transfer
+    ? '<section class="learning-block"><h3>Terapkan pada perkara lain</h3><p>' +
+        esc(b.transfer.prompt) +
+        '</p><details><summary>Buka pembahasan kasus</summary><p>' +
+        esc(b.transfer.solution) +
+        '</p></details></section>'
+    : ''
+}
+
+function knowledgeChecks(b) {
+  if (!b.checks?.length) return ''
+  const draft = rec('check', 'D04')
+  return (
+    '<section class="learning-block"><h3>Uji singkat · risiko dan kontrol</h3><p>Pilih satu jawaban untuk melihat alasannya. Latihan ini tidak masuk nilai utama.</p>' +
+    b.checks
+      .map(
+        (q, i) =>
+          '<section data-section="risk-' +
+          i +
+          '"><h4>' +
+          esc(q.prompt) +
+          '</h4>' +
+          q.options
+            .map(
+              ([name], j) =>
+                '<button class="answer mini-check" data-case="' +
+                i +
+                '" data-index="' +
+                j +
+                '" aria-pressed="' +
+                (draft[i] === j) +
+                '">' +
+                'ABCDE'[j] +
+                '. ' +
+                esc(name) +
+                '</button>',
+            )
+            .join('') +
+          '<p id="why-' +
+          i +
+          '" aria-live="polite">' +
+          esc(checkReason(q, draft[i])) +
+          '</p></section>',
+      )
+      .join('') +
+    '</section>'
+  )
+}
+function checkReason(q, j) {
+  if (!q.options[j]) return ''
+  return (
+    (j === q.key
+      ? 'Tepat. '
+      : 'Pilihanmu berarti “' +
+        q.options[j][1] +
+        '”. Jawaban yang sesuai adalah ' +
+        q.options[q.key][0] +
+        '. ') + q.solution
+  )
+}
+function bindChecks(l) {
+  const checks = l.blocks.find((x) => x.kind === 'case').checks
+  view.querySelectorAll('[data-case]').forEach(
+    (btn) =>
+      (btn.onclick = () => {
+        const i = Number(btn.dataset.case),
+          j = Number(btn.dataset.index)
+        put('check', l.id, { ...rec('check', l.id), [i]: j })
+        view
+          .querySelectorAll('[data-case="' + i + '"]')
+          .forEach((el) => el.setAttribute('aria-pressed', String(el === btn)))
+        $('#why-' + i).textContent = checkReason(checks[i], j)
+        remember(l, 'risk-' + i)
+      }),
+  )
+}

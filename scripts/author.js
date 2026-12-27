@@ -11,7 +11,10 @@ module.exports = function ({ lessons, questions, modules, icons }) {
   for (const l of lessons) {
     const src = path.join(__dirname, 'chapters', l.id + '.txt')
     if (!fs.existsSync(src)) throw Error(l.id)
-    const [line, ...workshops] = fs.readFileSync(src, 'utf8').trim().split(/\r?\n/).filter(Boolean)
+    const [line, ...notes] = fs.readFileSync(src, 'utf8').trim().split(/\r?\n/).filter(Boolean)
+    const tutor = require('./tutorial')(notes, l.id)
+    if (!tutor) throw Error('Naskah pengajar belum ada ' + l.id)
+    const workshops = notes.filter((x) => !/^[@#?]/.test(x))
     const [body, ...pairs] = line.replaceAll('||', '\n').split('|')
     const cards = pairs.map((x) => x.split('='))
     if (cards.length !== 5 || cards.some((c) => c.length !== 3 || c.some((s) => !s.trim()))) throw Error(l.id)
@@ -58,7 +61,7 @@ module.exports = function ({ lessons, questions, modules, icons }) {
         { kind: 'case', title: 'Latihan mandiri', body, solution },
       ]
     }
-    const parts = l.parts.map((p) => p.label)
+
     const diagram = l.blocks.find((b) => b.kind === 'diagram')
     diagram.observe =
       {
@@ -76,14 +79,14 @@ module.exports = function ({ lessons, questions, modules, icons }) {
     l.sources = refs.filter(([ids]) => ids.split(',').includes(String(n)))
     l.blocks = [
       {
-        title: 'Masalah dan tujuan',
-        body:
-          l.task +
-          '\nSetelah membaca, jelaskan hubungan antara ' +
-          parts.join(', ') +
-          ' dan tunjukkan alasan pilihanmu pada kasus baru.',
+        kind: 'tutorial',
+        title: tutor.title,
+        body: tutor.opening,
+        concept: tutor.concept,
+        tables: tutor.tables,
+        analogy: tutor.analogy,
       },
-      { title: 'Dari mana memulai?', body: first.shift() },
+      { title: 'Cara kerja dan batas penerapan', intro: true, body: first.shift() },
       ...old.filter((b) => b.kind === 'concept'),
       diagram,
       ...first.map((body, i) => ({
@@ -109,10 +112,18 @@ module.exports = function ({ lessons, questions, modules, icons }) {
       {
         title: 'Ringkasan dan ingatan aktif',
         body:
-          l.parts.map((p) => p.label + ' — ' + p.info).join('. ') +
-          '. Tutup papan dan jelaskan keputusanmu untuk kasus di awal. Perubahan apa yang akan membuatmu memilih tindakan berbeda?',
+          l.parts.map((p) => p.label + ' — ' + p.info).join('\n') +
+          '\n\nCoba jawab tanpa membuka tabel. ' +
+          tutor.title +
+          ' Gunakan kasus Kejaksaan di awal untuk menjelaskan alasanmu.',
       },
     ]
+    practice[0].checks = tutor.checks
+    practice[0].transfer = { prompt: tutor.prompt, solution: tutor.solution }
+    if (n === 4) {
+      l.blocks.at(-1).body =
+        'Kerahasiaan membatasi siapa yang mengetahui isi, integritas menjaga keutuhan, dan ketersediaan menjaga akses tepat waktu. Susun skenario dari aset, ancaman dan kerentanan. Nilai risiko menurut kemungkinan dan dampak, lalu pilih kontrol sesuai fungsi yang dibutuhkan.\n\nIngat kembali kasus K-17. Mengapa enkripsi, alarm dan cadangan menjawab tiga kebutuhan berbeda?'
+    }
     for (let i = questions.length - 1; i >= 0; i--) if (questions[i].day === n) questions.splice(i, 1)
     cards.forEach(([label, reason, prompt], i) => {
       const options = cards.map(([text, why]) => [text, why])
@@ -139,7 +150,7 @@ module.exports = function ({ lessons, questions, modules, icons }) {
     const l = lessons[id - 1]
     const related = [x, y].map((num, i) => {
       const source = lessons[num - 1]
-      const intro = source.blocks.find((b) => b.title === 'Dari mana memulai?')
+      const intro = source.blocks.find((b) => b.intro)
       const example = source.blocks.find((b) => b.workshop)
       for (const ref of source.sources.filter(([ids]) => ids.split(',').includes(num)))
         if (!l.sources.includes(ref)) l.sources.push(ref)

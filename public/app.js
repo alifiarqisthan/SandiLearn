@@ -60,7 +60,7 @@ function put(k, id, body) {
   }
   state.records.set(k + ':' + id, item)
   localStorage.setItem('sl:item:' + k + ':' + id, JSON.stringify(item))
-  if (!['note', 'reading', 'bookmark', 'report', 'attempt', 'history'].includes(k)) render()
+  if (!['note', 'reading', 'bookmark', 'report', 'attempt', 'history', 'check'].includes(k)) render()
   flush(item)
 }
 async function flush(item) {
@@ -325,27 +325,31 @@ function lesson(n) {
           '<div class="chapter-part" data-section="' +
           i +
           '">' +
-          (b.kind === 'connection'
-            ? connection(b)
-            : b.kind === 'guide'
-              ? guide(b)
-              : b.kind === 'diagram'
-                ? board(b, n)
-                : b.kind === 'case'
-                  ? '<section class="learning-block"><h3>' +
-                    esc(b.title) +
-                    '</h3><p>' +
-                    esc(b.body) +
-                    '</p><details><summary>Lihat penyelesaian</summary><p>' +
-                    esc(b.solution) +
-                    '</p></details></section>'
-                  : '<section class="learning-block"><h3>' +
-                    esc(b.title) +
-                    '</h3><p class="' +
-                    (b.kind === 'example' ? 'block-example' : '') +
-                    '">' +
-                    esc(b.body) +
-                    '</p></section>') +
+          (b.kind === 'tutorial'
+            ? renderTutorial(b)
+            : b.kind === 'connection'
+              ? connection(b)
+              : b.kind === 'guide'
+                ? guide(b)
+                : b.kind === 'diagram'
+                  ? board(b, n)
+                  : b.kind === 'case'
+                    ? '<section class="learning-block"><h3>' +
+                      esc(b.title) +
+                      '</h3><p>' +
+                      esc(b.body) +
+                      '</p><details><summary>Lihat penyelesaian</summary><p>' +
+                      esc(b.solution) +
+                      '</p></details></section>' +
+                      transfer(b) +
+                      knowledgeChecks(b)
+                    : '<section class="learning-block"><h3>' +
+                      esc(b.title) +
+                      '</h3><p class="' +
+                      (b.kind === 'example' ? 'block-example' : '') +
+                      '">' +
+                      esc(b.body) +
+                      '</p></section>') +
           mark(l, i) +
           '</div>',
       )
@@ -749,7 +753,6 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden) sync().catch(() => {})
 })
 
-
 async function loadChapter(l) {
   view.innerHTML = '<p>Memuat bacaan…</p>'
   try {
@@ -845,6 +848,7 @@ function restoreReading(parts) {
   const l = state.data.lessons[Number(parts[1]) - 1]
   if (!l?.blocks) return
   setupStudio(l)
+  bindChecks(l)
   if (rec('bookmark', 'last').day !== l.day) put('bookmark', 'last', { day: l.day })
   const nodes = [...view.querySelectorAll('[data-section]')]
   const target = nodes.find((x) => x.dataset.section === rec('reading', l.id).pos)
