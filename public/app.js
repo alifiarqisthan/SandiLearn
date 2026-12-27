@@ -262,13 +262,13 @@ function lesson(n) {
     esc(l.task) +
     '</p></div><div class="date-chip">' +
     (p.completedAt ? 'SELESAI' : 'SESI BELAJAR') +
-    '</div></section><div class="lesson-layout"><article class="card lesson-main">' +
+    '</div></section><div class="lesson-layout"><article class="card lesson-main">' + '<details class="mobile-outline"><summary>Daftar isi bab</summary>' + chapterOutline(l, qs) + '</details>' + lessonOverview(l) +
     l.blocks
       .map(
         (b, i) =>
-          '<div class="chapter-part" data-section="' +
+          '<div class="chapter-part part-' + esc(b.kind || 'reading') + '" data-section="' +
           i +
-          '">' +
+          '"><div class="part-number">Bagian ' + (i + 1) + '</div>' +
           (b.kind === 'tutorial'
             ? renderTutorial(b)
             : b.kind === 'connection'
@@ -276,7 +276,7 @@ function lesson(n) {
               : b.kind === 'guide'
                 ? guide(b)
                 : b.kind === 'diagram'
-                  ? board(b, n)
+                  ? board(b, n) + topicInfographic(n)
                   : b.kind === 'case'
                     ? '<section class="learning-block"><h3>' +
                       esc(b.title) +
@@ -289,11 +289,7 @@ function lesson(n) {
                       knowledgeChecks(b)
                     : '<section class="learning-block"><h3>' +
                       esc(b.title) +
-                      '</h3><p class="' +
-                      (b.kind === 'example' ? 'block-example' : '') +
-                      '">' +
-                      esc(b.body) +
-                      '</p></section>') +
+                      '</h3><div class="' + (b.kind === 'example' ? 'block-example' : 'reading-copy') + '">' + lessonText(b.body) + '</div></section>') +
           mark(l, i) +
           '</div>',
       )
@@ -301,7 +297,7 @@ function lesson(n) {
     extras(l) +
     studio(l) +
     (qs.length
-      ? '<section class="learning-block"><h3>Latihan pemahaman</h3><p>' +
+      ? '<section class="learning-block quiz-section" data-section="quiz-start"><h3>Latihan pemahaman</h3><p>' +
         (att.submitted
           ? 'Hasil · ' + att.correct + ' dari ' + att.total + ' benar (' + att.score + '%)'
           : 'Pilih jawaban lalu kirim untuk melihat skor dan pembahasan setiap opsi.') +
@@ -392,7 +388,7 @@ function lesson(n) {
     l.blocks.length +
     ' bagian</b></div><div class="metric-row"><span>Latihan</span><b>' +
     qs.length +
-    ' soal</b></div><p class="subtle" style="line-height:1.6;margin-top:14px">Pahami konsep, kerjakan latihan, lalu tulis refleksi singkat.</p></aside></div>'
+    ' soal</b></div>' + chapterOutline(l, qs) + '</aside></div>'
   )
 }
 function practice() {
@@ -553,6 +549,7 @@ function render() {
   restoreReading(parts)
 }
 function wire() {
+  bindChapterOutline()
   view.querySelectorAll('[data-module-link]').forEach(button => {
     button.onclick = () => {
       state.roadmapModule = button.dataset.moduleLink

@@ -164,11 +164,7 @@ function renderTutorial(b) {
   return (
     '<section class="learning-block tutor"><span class="micro">Simulasi fiktif · Kejaksaan</span><h3>' +
     esc(b.title) +
-    '</h3><p>' +
-    esc(b.body) +
-    '</p><p>' +
-    esc(b.concept) +
-    '</p>' +
+    '</h3>' + lessonText(b.body) + lessonText(b.concept) +
     panels +
     '<p class="block-example">' +
     esc(b.analogy) +
