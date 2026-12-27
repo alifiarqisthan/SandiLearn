@@ -152,80 +152,24 @@ function connect() {
   })
 }
 function home() {
-  const n = next(),
-    pct = Math.round((complete() / 90) * 100),
-    date = new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long' }).format(
-      new Date(),
-    ),
-    ids = order.filter((i) => state.data.lessons.some((l) => l.moduleId === i))
-  $('#today').textContent = date
-  return (
-    '<section class="hero"><div><div class="eyebrow">Ruang kendali belajar</div><h1>Selamat datang kembali.</h1><p>Bangun kemampuan sedikit demi sedikit, dari bacaan sampai latihan.</p></div><div class="date-chip">BELAJAR MANDIRI</div></section><div class="grid stats"><div class="stat"><div class="stat-label">Progres baca</div><div class="stat-value stat-accent">' +
-    pct +
-    '<em>% selesai</em></div></div><div class="stat"><div class="stat-label">Bab dibaca</div><div class="stat-value">' +
-    complete() +
-    '<em>/ 90 bab</em></div></div><div class="stat"><div class="stat-label">Bidang aktif</div><div class="stat-value">' +
-    new Set(state.data.lessons.filter((l) => rec('progress', l.id).completedAt).map((l) => l.moduleId)).size +
-    '<em>modul</em></div></div><div class="stat"><div class="stat-label">Soal tersedia</div><div class="stat-value">' +
-    state.data.lessons.reduce((a, l) => a + (l.count || 0), 0) +
-    '<em>soal</em></div></div></div><div class="grid dashboard-grid"><section class="card"><div class="card-head"><h2>Perjalanan 90 bab</h2><a class="subtle" href="#roadmap">Lihat roadmap →</a></div><div class="progress-bar"><span style="width:' +
-    pct +
-    '%"></span></div><div class="progress-copy"><span>' +
-    complete() +
-    ' sesi selesai</span><span>Target 90 bab</span></div><div class="lesson-card"><div class="lesson-top"><span class="pill">' +
-    esc(mod(n.moduleId)) +
-    '</span><span class="pill gray">Bacaan terakhir</span></div><h3>' +
-    esc(n.title) +
-    '</h3><p>' +
-    esc(n.task) +
-    '</p><div class="lesson-foot"><span class="micro">' +
-    readCount(n) +
-    ' / ' +
-    n.sections +
-    ' bagian dibaca · ' +
-    draftStatus(n) +
-    '</span><button class="btn" data-open="' +
-    n.day +
-    '">Lanjutkan →</button></div></div><h2 class="section-title">Mulai dari fondasi</h2><div class="week-list">' +
-    state.data.lessons
-      .slice(0, 7)
-      .map(
-        (l) =>
-          '<div class="week-item"><span class="week-num">' +
-          String(l.day).padStart(2, '0') +
-          '</span><div><b>' +
-          esc(l.title) +
-          '</b><small>' +
-          esc(mod(l.moduleId)) +
-          '</small></div><span class="status ' +
-          (rec('progress', l.id).completedAt ? 'done' : '') +
-          '">' +
-          (rec('progress', l.id).completedAt ? '✓ Selesai' : l.day === n.day ? 'Berikutnya' : 'Terjadwal') +
-          '</span></div>',
-      )
-      .join('') +
-    '</div></section><aside class="card"><div class="card-head"><h2>Bidang belajar</h2><span class="subtle">SILABUS</span></div><div class="module-list">' +
-    ids
-      .map((id) => {
-        const a = state.data.lessons.filter((l) => l.moduleId === id),
-          d = a.filter((l) => rec('progress', l.id).completedAt).length
-        return (
-          '<div class="module-row"><div class="module-icon">' +
-          id.slice(1) +
-          '</div><div><div class="module-name">' +
-          esc(mod(id)) +
-          '</div><div class="module-meta">' +
-          d +
-          ' dari ' +
-          a.length +
-          ' sesi selesai</div></div><span class="module-count">' +
-          a.length +
-          ' sesi</span></div>'
-        )
-      })
-      .join('') +
-    '</div><div style="margin-top:18px;border-top:1px solid var(--line);padding-top:13px"><span class="subtle">FOKUS</span><p class="focus-copy">Selesaikan konsep inti dan satu latihan sebelum menandai sesi selesai.</p></div></aside></div>'
-  )
+  const current = next()
+  const total = state.data.lessons.length
+  const done = complete()
+  const pct = Math.round(done / total * 100)
+  const attempts = state.data.lessons.map(l => rec('attempt', 'v3-' + l.id)).filter(a => a.submitted)
+  const numberCorrect = attempts.reduce((sum, a) => sum + (a.correct || 0), 0)
+  const numberAnswered = attempts.reduce((sum, a) => sum + (a.total || 0), 0)
+  $('#today').textContent = new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
+  const modules = order.filter(id => id !== 'MIX').map(id => {
+    const lessons = state.data.lessons.filter(l => l.moduleId === id)
+    const finished = lessons.filter(l => rec('progress', l.id).completedAt).length
+    const percent = Math.round(finished / Math.max(1, lessons.length) * 100)
+    return '<button class="module-tile" data-module-link="' + id + '"><span class="module-icon">' + id.slice(1) + '</span><span class="module-tile-body"><strong>' + esc(mod(id)) + '</strong><small>' + finished + ' dari ' + lessons.length + ' bab</small><span class="progress-bar"><span style="width:' + percent + '%"></span></span></span><b class="tile-arrow">→</b></button>'
+  }).join('')
+  return '<section class="hero"><div><div class="eyebrow">Persiapan SKB Sandiman</div><h1>Selamat datang kembali.</h1><p>Lanjutkan materi, latih pemahaman, dan pantau kemampuanmu.</p></div></section>' +
+    '<section class="welcome-card"><div><span class="welcome-label">Lanjutkan belajar</span><h2>' + esc(current.title) + '</h2><p>' + esc(mod(current.moduleId)) + ' · ' + readCount(current) + ' / ' + current.sections + ' bagian dibaca</p><div class="welcome-actions"><button class="btn" data-open="' + current.day + '">Lanjutkan materi →</button><a href="#roadmap">Lihat seluruh materi</a></div></div><div class="welcome-ring" style="--percent:' + pct + '%"><div><strong>' + pct + '%</strong><small>Progres baca</small></div></div></section>' +
+    '<div class="grid stats"><div class="stat"><div class="stat-label">Bab selesai</div><div class="stat-value">' + done + '<em> / ' + total + '</em></div></div><div class="stat"><div class="stat-label">Latihan selesai</div><div class="stat-value">' + attempts.length + '<em> bab</em></div></div><div class="stat"><div class="stat-label">Akurasi latihan</div><div class="stat-value">' + (numberAnswered ? Math.round(numberCorrect / numberAnswered * 100) + '%' : '—') + '</div></div><div class="stat"><div class="stat-label">Bank soal</div><div class="stat-value">' + state.data.lessons.reduce((sum, l) => sum + (l.count || 0), 0) + '<em> soal</em></div></div></div>' +
+    '<section class="module-section"><div class="section-heading"><h2>Materi pembelajaran</h2><a href="#roadmap">Roadmap →</a></div><div class="module-tiles">' + modules + '</div></section><section class="card quick-practice"><div><h2>Latihan dan evaluasi</h2><p>Kerjakan soal per materi, studi kasus praktik, dan simulasi ujian.</p></div><a class="btn secondary" href="#practice">Buka latihan →</a></section>'
 }
 function roadmap() {
   const ids = ['M01', 'M02', 'M03', 'M04', 'M05', 'M06', 'M07', 'M08', 'M09']
@@ -595,6 +539,7 @@ function render() {
     label = 'Beranda'
   }
   view.innerHTML = html
+  view.dataset.page = where
   $('#crumb').textContent = label
   document
     .querySelectorAll('[data-nav]')
@@ -608,6 +553,12 @@ function render() {
   restoreReading(parts)
 }
 function wire() {
+  view.querySelectorAll('[data-module-link]').forEach(button => {
+    button.onclick = () => {
+      state.roadmapModule = button.dataset.moduleLink
+      location.hash = '#roadmap'
+    }
+  })
   setupBoard()
   view
     .querySelectorAll('[data-open]')
