@@ -5,9 +5,13 @@ Tujuannya agar pembaca S-1 Informatika yang lama tidak menyentuh topik bisa bela
 ## Urutan kerja
 
 1. Mulai dengan D17 subnetting dan D50 mode operasi sebagai contoh kedalaman untuk topik hitungan dan konseptual. Masukkan keduanya ke aplikasi lalu teruskan seluruh cakupan berikut tanpa menunggu persetujuan baru.
-2. Kerjakan D01–14, D15–28, D29–42 lalu D43–60, lewati contoh yang sudah selesai. Pertahankan D61–90 sebagai agenda. Angka ini hanya ID internal.
+2. Kerjakan D01–14, D15–28, D29–42, D43–60, D61–72, D73–85 lalu D86–90, lewati contoh yang sudah selesai. Aktifkan seluruh D01–90 setelah diisi. Lengkapi semua bidang hingga materi terakhir. Sertakan bukti sintetis, contoh laporan, rubrik mandiri, tryout dan evaluasi akhir. Angka ini hanya ID internal.
 3. Simpan bab terpisah per ID di sumber konten. Integrasikan melalui scripts/build-content.js dan renderer public/app.js. public/content.json merupakan hasil build. Periksa bahwa materi panjang tidak membuat halaman awal berat. Muat isi per bab saat dibuka bila perlu.
 4. Laporkan per kelompok ID yang selesai, tautan lokal, kekurangan serta sumber. Commit dan push perubahan konten ke main sesuai izin pemilik. Hindari memasukkan database atau data belajar.
+
+## Alur belajar terpadu
+
+Sediakan semua penjelasan yang diperlukan di dalam aplikasi. Tautan luar hanya untuk pendalaman. Gabungkan bacaan, contoh, latihan langsung dan pembahasan dalam bab yang sama. Simpan posisi terakhir, bagian yang diselesaikan dan draf jawaban. Tombol Lanjutkan membuka kembali posisi tersebut. Bedakan progres baca dari akurasi. Pertahankan data lama.
 
 ## Standar editorial
 
