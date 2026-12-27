@@ -134,7 +134,7 @@ function connection(b) {
   )
 }
 
-function renderTutorial(b) {
+function renderTutorial(b, hasDefinition = false) {
   const panels = b.tables
     .map(
       ({ title, rows, body }, i) =>
@@ -161,16 +161,10 @@ function renderTutorial(b) {
         (body ? '<p>' + esc(body) + '</p>' : ''),
     )
     .join('')
-  return (
-    '<section class="learning-block tutor"><span class="micro">Simulasi fiktif · Kejaksaan</span><h3>' +
-    esc(b.title) +
-    '</h3>' + lessonText(b.body) + lessonText(b.concept) +
-    panels +
-    '<p class="block-example">' +
-    esc(b.analogy) +
-    '</p></section>'
-  )
+  return '<section class="learning-block tutor">' + panels +
+    (hasDefinition ? '<details class="additional-reading"><summary>Penjelasan tambahan</summary>' + lessonText(b.concept) + '</details>' : '') + '</section>'
 }
+
 function transfer(b) {
   return b.transfer
     ? '<section class="learning-block"><h3>Terapkan pada perkara lain</h3><p>' +

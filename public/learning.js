@@ -18,33 +18,55 @@ function lessonText(value) {
   })
   return paragraphs.filter(p => p.trim()).map(p => '<p>' + esc(p.trim()) + '</p>').join('')
 }
-function sectionTitle(block) {
-  if (block.kind === 'diagram') return 'Ilustrasi interaktif'
-  return block.title || 'Pembahasan'
-}
 function chapterOutline(l, qs) {
-  const blocks = l.blocks
-  const groups = [
-    ['Konsep dasar', 0],
-    ['Visualisasi konsep', blocks.findIndex(b => b.kind === 'diagram')],
-    ['Latihan kasus', blocks.findIndex(b => b.kind === 'case')],
-    ['Rangkuman', blocks.length - 1],
-  ].filter(([, index]) => index >= 0)
-  if (qs.length) groups.push(['Latihan pilihan ganda', 'quiz-start'])
-  groups.push(['Catatan pribadi', 'notes'])
-  return '<nav class="chapter-outline" aria-label="Isi materi"><h3>Isi materi</h3>' +
-    groups.map(([label, index]) => '<button type="button" data-jump="' + index + '">' + esc(label) + '<span>↓</span></button>').join('') +
-    '<details class="full-outline"><summary>Semua bagian (' + blocks.length + ')</summary>' +
-    blocks.map((b, i) => '<button type="button" data-jump="' + i + '"><span>' + (i + 1) + '.</span>' + esc(sectionTitle(b)) + '</button>').join('') +
-    '</details></nav>'
+  const targets = [
+    ['Definisi dan penjelasan', 0],
+    ['Infografis', l.blocks.findIndex(b => b.kind === 'diagram')],
+    ['Contoh penerapan', l.blocks.findIndex(b => b.kind === 'case')],
+    ['Latihan soal', qs.length ? 'quiz-start' : -1],
+    ['Catatan pribadi', 'notes']
+  ].filter(([, index]) => index !== -1)
+  return '<nav class="chapter-outline" aria-label="Navigasi materi">' +
+    targets.map(([label,index]) => '<button type="button" data-jump="' + index + '">' + esc(label) + '</button>').join('') +
+    '</nav>'
 }
-function lessonOverview(l) {
-  const diagram = l.blocks.find(b => b.kind === 'diagram')
-  if (!diagram) return ''
-  const icon = (p) => state.data.icons[p.icon] || ''
-  return '<section class="chapter-overview"><h2>Peta konsep</h2><p>Tiga gagasan yang akan digunakan untuk memahami bab ini.</p><div class="concept-map">' +
-    diagram.parts.map(p => '<div class="concept-node"><div class="concept-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + icon(p) + '</svg></div><h3>' + esc(p.label) + '</h3><p>' + esc(p.info) + '</p></div>').join('') +
-    '</div><div class="study-route"><strong>Alur belajar</strong><span>Konsep</span><i>→</i><span>Contoh</span><i>→</i><span>Latihan</span></div></section>'
+
+function chapterReading(l) {
+  const definition = l.definition
+  let examplePlaced = false
+  const tutorial = l.blocks.find(b => b.kind === 'tutorial')
+  const renderExample = () => {
+    examplePlaced = true
+    return '<section class="applied-example"><h2>Contoh penerapan</h2>' +
+      '<h3>' + esc(tutorial.title) + '</h3>' + lessonText(tutorial.body) +
+      '<div class="analogy"><strong>Analogi untuk memahami konsep</strong>' + lessonText(tutorial.analogy) + '</div></section>'
+  }
+  return l.blocks.map((b, i) => {
+    let content
+    if (b.kind === 'tutorial') {
+      content = definition
+        ? '<section class="definition-intro" aria-label="' + esc(definition.title) + '">' + lessonText(definition.body) + '</section>'
+        : '<section class="definition-intro"><h2>Pengertian</h2>' + lessonText(b.concept) + '</section>'
+      content += renderTutorial(b, Boolean(definition))
+    } else if (b.kind === 'diagram') {
+      content = '<h2>Visualisasi konsep</h2>' + topicInfographic(l.day) + board(b, l.day)
+    } else if (b.kind === 'connection') {
+      content = connection(b)
+    } else if (b.kind === 'guide') {
+      content = guide(b)
+    } else if (b.kind === 'case') {
+      content = '<section class="learning-block"><h2>Latihan penerapan</h2>' + lessonText(b.body) +
+        '<details><summary>Lihat penyelesaian</summary>' + lessonText(b.solution) +
+        '</details></section>' + transfer(b) + knowledgeChecks(b)
+    } else {
+      content = '<section class="learning-block"><h3>' + esc(b.title) + '</h3><div class="reading-copy">' +
+        lessonText(b.body) + '</div></section>'
+    }
+    if (!examplePlaced && tutorial && (b.kind === 'example' || b.kind === 'case' || b.workshop || (i > l.blocks.findIndex(block => block.kind === 'diagram') && !b.kind))) {
+      content = renderExample() + content
+    }
+    return '<div class="chapter-reading part-' + esc(b.kind || 'reading') + '" data-section="' + i + '">' + content + '</div>'
+  }).join('') + (!examplePlaced && tutorial ? renderExample() : '')
 }
 function visualGrid(title, items, note) {
   return '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="visual-grid">' +

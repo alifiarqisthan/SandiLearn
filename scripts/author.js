@@ -115,7 +115,7 @@ module.exports = function ({ lessons, questions, modules, icons }) {
           l.parts.map((p) => p.label + ' — ' + p.info).join('\n') +
           '\n\nCoba jawab tanpa membuka tabel. ' +
           tutor.title +
-          ' Gunakan kasus Kejaksaan di awal untuk menjelaskan alasanmu.',
+          ' Gunakan contoh yang dibahas untuk menjelaskan alasanmu.',
       },
     ]
     practice[0].checks = tutor.checks
@@ -143,6 +143,8 @@ module.exports = function ({ lessons, questions, modules, icons }) {
       })
     })
   }
+  const definitions = new Map(fs.readFileSync(path.join(__dirname, 'definitions.txt'), 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/).map(line => { const [id, title, ...body] = line.split('|'); return [Number(id), { title, body: body.join('|').replaceAll('||', '\n\n') }] }))
+  if (definitions.size !== lessons.length || lessons.some(l => !definitions.get(l.day)?.body)) throw Error('Pengantar bab belum lengkap')
   // Embed the relevant worked examples so the reader can stay in this chapter.
   const links = fs.readFileSync(path.join(__dirname, 'connections.txt'), 'utf8').trim().split(/\r?\n/)
   for (const row of links) {
@@ -191,7 +193,7 @@ module.exports = function ({ lessons, questions, modules, icons }) {
     const qs = questions.filter((q) => q.day === l.day)
     fs.writeFileSync(
       path.join(out, 'chapters', l.id + '.json'),
-      JSON.stringify({ blocks: l.blocks, sources: l.sources, qs }),
+      JSON.stringify({ definition: definitions.get(l.day), blocks: l.blocks, sources: l.sources, qs }),
     )
     l.count = qs.length
     l.sections = l.blocks.length

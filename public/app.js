@@ -167,7 +167,7 @@ function home() {
     return '<button class="module-tile" data-module-link="' + id + '"><span class="module-icon">' + id.slice(1) + '</span><span class="module-tile-body"><strong>' + esc(mod(id)) + '</strong><small>' + finished + ' dari ' + lessons.length + ' bab</small><span class="progress-bar"><span style="width:' + percent + '%"></span></span></span><b class="tile-arrow">→</b></button>'
   }).join('')
   return '<section class="hero"><div><div class="eyebrow">Persiapan SKB Sandiman</div><h1>Selamat datang kembali.</h1><p>Lanjutkan materi, latih pemahaman, dan pantau kemampuanmu.</p></div></section>' +
-    '<section class="welcome-card"><div><span class="welcome-label">Lanjutkan belajar</span><h2>' + esc(current.title) + '</h2><p>' + esc(mod(current.moduleId)) + ' · ' + readCount(current) + ' / ' + current.sections + ' bagian dibaca</p><div class="welcome-actions"><button class="btn" data-open="' + current.day + '">Lanjutkan materi →</button><a href="#roadmap">Lihat seluruh materi</a></div></div><div class="welcome-ring" style="--percent:' + pct + '%"><div><strong>' + pct + '%</strong><small>Progres baca</small></div></div></section>' +
+    '<section class="welcome-card"><div><span class="welcome-label">Lanjutkan belajar</span><h2>' + esc(current.title) + '</h2><p>' + esc(mod(current.moduleId)) + ' · ' + (rec('progress', current.id).completedAt ? 'Selesai dibaca' : 'Lanjut dari posisi terakhir') + '</p><div class="welcome-actions"><button class="btn" data-open="' + current.day + '">Lanjutkan materi →</button><a href="#roadmap">Lihat seluruh materi</a></div></div><div class="welcome-ring" style="--percent:' + pct + '%"><div><strong>' + pct + '%</strong><small>Progres baca</small></div></div></section>' +
     '<div class="grid stats"><div class="stat"><div class="stat-label">Bab selesai</div><div class="stat-value">' + done + '<em> / ' + total + '</em></div></div><div class="stat"><div class="stat-label">Latihan selesai</div><div class="stat-value">' + attempts.length + '<em> bab</em></div></div><div class="stat"><div class="stat-label">Akurasi latihan</div><div class="stat-value">' + (numberAnswered ? Math.round(numberCorrect / numberAnswered * 100) + '%' : '—') + '</div></div><div class="stat"><div class="stat-label">Bank soal</div><div class="stat-value">' + state.data.lessons.reduce((sum, l) => sum + (l.count || 0), 0) + '<em> soal</em></div></div></div>' +
     '<section class="module-section"><div class="section-heading"><h2>Materi pembelajaran</h2><a href="#roadmap">Roadmap →</a></div><div class="module-tiles">' + modules + '</div></section><section class="card quick-practice"><div><h2>Latihan dan evaluasi</h2><p>Kerjakan soal per materi, studi kasus praktik, dan simulasi ujian.</p></div><a class="btn secondary" href="#practice">Buka latihan →</a></section>'
 }
@@ -217,11 +217,7 @@ function roadmap() {
           '</p><small>' +
           (!l.available
             ? 'Materi belum aktif'
-            : readCount(l) +
-              ' / ' +
-              l.sections +
-              ' bagian dibaca · ' +
-              draftStatus(l) +
+            : (rec('progress', l.id).completedAt ? 'Selesai dibaca' : 'Belum selesai') + ' · ' + draftStatus(l) +
               (l.weeklyReview ? ' · sesi ulasan' : '')) +
           '</small></div>' +
           (l.available
@@ -258,42 +254,11 @@ function lesson(n) {
     esc(mod(l.moduleId)) +
     ' </div><h1>' +
     esc(l.title) +
-    '</h1><p>' +
-    esc(l.task) +
-    '</p></div><div class="date-chip">' +
-    (p.completedAt ? 'SELESAI' : 'SESI BELAJAR') +
-    '</div></section><div class="lesson-layout"><article class="card lesson-main">' + '<details class="mobile-outline"><summary>Daftar isi bab</summary>' + chapterOutline(l, qs) + '</details>' + lessonOverview(l) +
-    l.blocks
-      .map(
-        (b, i) =>
-          '<div class="chapter-part part-' + esc(b.kind || 'reading') + '" data-section="' +
-          i +
-          '"><div class="part-number">Bagian ' + (i + 1) + '</div>' +
-          (b.kind === 'tutorial'
-            ? renderTutorial(b)
-            : b.kind === 'connection'
-              ? connection(b)
-              : b.kind === 'guide'
-                ? guide(b)
-                : b.kind === 'diagram'
-                  ? board(b, n) + topicInfographic(n)
-                  : b.kind === 'case'
-                    ? '<section class="learning-block"><h3>' +
-                      esc(b.title) +
-                      '</h3><p>' +
-                      esc(b.body) +
-                      '</p><details><summary>Lihat penyelesaian</summary><p>' +
-                      esc(b.solution) +
-                      '</p></details></section>' +
-                      transfer(b) +
-                      knowledgeChecks(b)
-                    : '<section class="learning-block"><h3>' +
-                      esc(b.title) +
-                      '</h3><div class="' + (b.kind === 'example' ? 'block-example' : 'reading-copy') + '">' + lessonText(b.body) + '</div></section>') +
-          mark(l, i) +
-          '</div>',
-      )
-      .join('') +
+    '</h1></div><div class="date-chip">' +
+    (p.completedAt ? 'SELESAI' : 'MATERI BELAJAR') +
+    '</div></section><div class="lesson-layout"><article class="card lesson-main">' +
+    '<details class="mobile-outline"><summary>Menu materi</summary>' + chapterOutline(l, qs) + '</details>' +
+    chapterReading(l) +
     extras(l) +
     studio(l) +
     (qs.length
@@ -373,22 +338,14 @@ function lesson(n) {
     '" placeholder="Tulis catatan pribadi…">' +
     esc(note.text || '') +
     '</textarea></section><div class="lesson-foot"><span class="micro">' +
-    (p.completedAt ? 'Seluruh bacaan sudah ditandai' : 'Status baca terpisah dari nilai') +
+    (p.completedAt ? 'Materi telah selesai dibaca' : 'Tandai setelah memahami materi') +
     '</span><button class="btn" data-complete="' +
     n +
     '">' +
     (p.completedAt ? 'Selesai ✓' : 'Selesai membaca') +
-    '</button></div></article><aside class="card"><div class="card-head"><h2>Target sesi</h2></div><div class="metric-row"><span>Modul</span><b>' +
-    esc(mod(l.moduleId)) +
-    '</b></div><div class="metric-row"><span>Bagian dibaca</span><b id="read-count">' +
-    readCount(l) +
-    ' / ' +
-    l.sections +
-    '</b></div><div class="metric-row"><span>Materi</span><b>' +
-    l.blocks.length +
-    ' bagian</b></div><div class="metric-row"><span>Latihan</span><b>' +
-    qs.length +
-    ' soal</b></div>' + chapterOutline(l, qs) + '</aside></div>'
+    '</button></div></article><aside class="card chapter-aside"><h2>Materi ini</h2><p class="subtle">' +
+    (p.completedAt ? 'Sudah selesai dibaca' : 'Sedang dipelajari') +
+    ' · ' + qs.length + ' soal</p>' + chapterOutline(l, qs) + '</aside></div>'
   )
 }
 function practice() {
@@ -705,8 +662,8 @@ async function loadChapter(l) {
   view.innerHTML = '<p>Memuat bacaan…</p>'
   try {
     const response = await fetch('/chapters/' + l.id + '.json')
-    const { qs, blocks, sources } = await response.json()
-    Object.assign(l, { blocks, sources, parts: blocks.find((b) => b.kind === 'diagram').parts })
+    const { qs, blocks, sources, definition } = await response.json()
+    Object.assign(l, { blocks, sources, definition, parts: blocks.find((b) => b.kind === 'diagram').parts })
     state.data.questions = state.data.questions.filter((q) => q.day !== l.day).concat(qs)
     if (location.hash === '#lesson/' + l.day) render()
   } catch (e) {
@@ -731,15 +688,6 @@ function draftStatus(l) {
 }
 function readCount(l) {
   return rec('reading', l.id).done?.length ?? (rec('progress', l.id).completedAt ? l.sections : 0)
-}
-function mark(l, i) {
-  return (
-    '<label class="read-mark"><input type="checkbox" data-read="' +
-    i +
-    '" ' +
-    ((rec('reading', l.id).done?.includes(i) ?? rec('progress', l.id).completedAt) ? 'checked' : '') +
-    '> Sudah dibaca</label>'
-  )
 }
 function extras(l) {
   const old = rec('attempt', 'v2-' + l.id)
@@ -805,20 +753,8 @@ function restoreReading(parts) {
     if (more) more.open = true
     target.scrollIntoView({ block: 'start' })
   } else window.scrollTo(0, 0)
-  view.querySelectorAll('[data-read]').forEach(
-    (input) =>
-      (input.onchange = () => {
-        const done = [...view.querySelectorAll('[data-read]:checked')].map((el) => Number(el.dataset.read))
-        put('reading', l.id, { done, pos: input.dataset.read })
-        $('#read-count').textContent = done.length + ' / ' + l.sections
-        if (done.length === l.sections || rec('progress', l.id).completedAt)
-          put('progress', l.id, {
-            ...rec('progress', l.id),
-            completedAt: done.length === l.sections ? new Date().toISOString() : null,
-          })
-      }),
-  )
 }
+
 var positionTimer
 window.addEventListener(
   'scroll',
