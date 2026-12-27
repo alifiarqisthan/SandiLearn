@@ -7,9 +7,10 @@ function parse(text) {
  if(v||row.length){row.push(v);rows.push(row)}
  const h=rows.shift();return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]||''])))
 }
-const base=parse(csv).slice(0,7);
+const all=parse(csv);
+const base=all.slice(0,7);
 const modules={M01:{name:'Konsep Dasar TIK'},M02:{name:'Sistem Komputer'},M03:{name:'Jaringan Komputer'},M04:{name:'Sistem Informasi'},M05:{name:'Kriptografi'},M06:{name:'Budaya Keamanan Informasi'},M07:{name:'Penanganan dan Pemulihan Insiden'},M08:{name:'Penerapan Keamanan Informasi'},M09:{name:'Standar dan Regulasi'},MIX:{name:'Evaluasi Terpadu'}};
-const lessons=base.map((r,i)=>({id:'D'+(i+1),day:i+1,week:1,moduleId:r.modul,title:r.topik,task:r.tugas,weeklyReview:r.review_mingguan==='ya',available:true,blocks:[]}));
+const lessons=all.map((r,i)=>({id:'D'+String(i+1).padStart(2,'0'),day:i+1,week:Number(r.minggu),moduleId:r.modul,title:r.topik,task:r.tugas,weeklyReview:r.review_mingguan==='ya',available:i<7,blocks:[]}));
 function block(day,kind,title,body){lessons[day-1].blocks.push({kind,title,body})}
 block(1,'intro','Peta awal belajar','Sesi pembuka. Tulis tujuan belajar 90 hari dan tandai topik yang sudah terasa familiar. Ini bukan penilaian kemampuan resmi.');
 block(1,'exercise','Refleksi singkat','Tulis tiga hal yang sudah kamu kuasai, dua topik yang ingin diperkuat, dan satu kebiasaan belajar yang realistis.');
@@ -40,4 +41,4 @@ const questions=[
  {id:'q07a',day:7,prompt:'Pernyataan mana yang paling tepat tentang RAM?',options:[['a','RAM umumnya menyimpan isi tanpa daya','RAM umumnya bersifat volatil.'],['b','RAM menyediakan ruang kerja sementara bagi proses','Proses menggunakan RAM untuk data dan instruksi yang aktif.'],['c','RAM adalah jenis CPU','RAM dan CPU adalah komponen dengan fungsi berbeda.']],answer:'b'}
 ];
 fs.writeFileSync(path.join(__dirname,'../public/content.json'),JSON.stringify({modules,lessons,questions}));
-console.log('Built '+lessons.length+' lessons and '+questions.length+' questions');
+console.log('Built '+lessons.length+' roadmap days, '+lessons.slice(0,7).length+' lessons and '+questions.length+' questions');
