@@ -20,3 +20,10 @@ Siapkan database sementara, dua dua profil browser A dan B dengan penyimpanan te
 | U14 | Periksa lalu lintas sebelum persetujuan, saat evaluasi, timeout dan skor di luar batas | Nol panggilan AI pada CAT atau sebelum persetujuan. Kesalahan tidak menghapus jawaban atau menghasilkan nilai palsu |
 
 Kegagalan akses privat, kehilangan data, penghitungan ganda atau sinkronisasi dua perangkat menahan rilis penggunaan pribadi. Tandai pengujian tanpa perangkat sebagai belum diuji.
+
+## Verifikasi alur belajar terpadu · 90 bab
+
+- Jalankan `npm run content:build`, `node scripts/check-content.js` dan `node scripts/check-progress.js`. Pemeriksaan meliputi cakupan bab, ilustrasi, kasus, sumber, keunikan soal, lima opsi, satu kunci, alasan yang diajarkan, posisi, akurasi dan kompatibilitas nilai v2.
+- Pada salinan aplikasi dengan database kosong, buka server yang sama dalam dua profil terpisah. Di profil pertama buka tryout pribadi, pilih lima soal, centang satu bagian dan jawab satu soal. Setelah sinkronisasi, buka Beranda di profil kedua dan pilih Lanjutkan. Pastikan bab, posisi soal, centang serta pilihan kembali. Muat ulang profil pertama, lengkapi jawaban dan periksa hasil. Gunakan Coba lagi lalu lihat riwayat.
+- Pada kasus insiden, isi laporan lalu kirim untuk membuka contoh. Pilih nilai 20 untuk identifikasi dan biarkan kriteria lain nol. Pastikan total 20/100. Pastikan nilai itu tidak menambah akurasi pilihan ganda.
+- Hasil uji lokal pada dua konteks Chrome terisolasi terhadap server Express dan SQLite uji yang sama memenuhi langkah di atas. Pada lebar 390 piksel seluruh 90 halaman menampilkan tiga kartu dan sedikitnya lima soal tanpa halaman melebar. Sampel versi lama dua benar dari tiga tampil 67%. Pengujian ini belum mencakup perangkat HP fisik, penyuntingan bersamaan pada rekaman sama, seluruh skenario U01–U14 atau telaah ahli terhadap isi.

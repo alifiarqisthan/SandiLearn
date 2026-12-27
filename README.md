@@ -16,12 +16,12 @@ Sembilan bidang dan evaluasi terpadu mencakup 90 bab aktif. Mulai dari [diagnost
 
 - Setiap bab mempunyai lima soal A–E. Tryout dan tes akhir memakai kembali 36 soal lintas topik, sehingga tersedia 450 soal dasar dan 486 penempatan. [Tryout pribadi](http://localhost:4173/#lesson/88) menyediakan pilihan 5, 14 atau 23 soal.
 - [Log](http://localhost:4173/#lesson/28), [risiko](http://localhost:4173/#lesson/72), [insiden](http://localhost:4173/#lesson/86) dan [pemulihan](http://localhost:4173/#lesson/87) memuat bukti sintetis, editor laporan serta rubrik mandiri. Contoh laporan muncul setelah pengiriman lokal. [Evaluasi akhir](http://localhost:4173/#lesson/90) merangkum hasil versi baru.
-- Catatan dan status baca lama tetap dipakai. Jawaban versi lama disimpan dengan ID v2. Bank baru memakai v3 agar perubahan kunci tidak mengubah skor lama. Akurasi keseluruhan mengambil hasil terkirim versi baru atau hasil lama bila belum ada kiriman baru.
+- Coba lagi mengarsipkan hasil sebelumnya dalam riwayat bab. Catatan dan status baca lama tetap dipakai. Jawaban versi lama disimpan dengan ID v2. Bank baru memakai v3 agar perubahan kunci tidak mengubah skor lama. Akurasi keseluruhan mengambil hasil terkirim versi baru atau hasil lama bila belum ada kiriman baru.
 - Materi merupakan latihan penulis. Kedalaman bacaan bervariasi dan belum mendapat tinjauan ahli. Contoh aturan menggunakan sumber publik, dengan batas verifikasi dicantumkan di bab. Nilai dan skenario latihan bersifat pribadi.
 
 ## Menyunting dan memeriksa
 
-Sumber tambahan berada di `scripts/chapters/Dxx.txt`. Pisahkan paragraf memakai dua garis tegak, lalu tulis lima kelompok pilihan, pembahasan dan pertanyaan menggunakan pola `|pilihan=alasan=soal`. Papan dan contoh awal tetap memakai atlas dan reading. Kasus lanjutan berada di cases.txt dan referensi di sources.json. Jalankan `npm run content:build` dan `node scripts/check-content.js`. Versikan hasil public/content.json beserta public/chapters.
+Sumber tambahan berada di `scripts/chapters/Dxx.txt`. Pisahkan paragraf memakai dua garis tegak, lalu tulis lima kelompok pilihan, pembahasan dan pertanyaan menggunakan pola `|pilihan=alasan=soal`. Setiap baris berikutnya memuat judul dan paragraf contoh terbimbing yang dipisahkan dengan garis tegak. connections.txt memilih dua contoh lintas topik yang ikut dimuat di dalam setiap bab inti. Pembaca tidak perlu berpindah halaman. Pemeriksaan 600 kata menghitung bacaan, pembahasan kasus, panduan pilihan dan kedua contoh terkait, termasuk teks yang bisa dibuka. Papan dan contoh awal tetap memakai atlas dan reading. Kasus lanjutan berada di cases.txt dan referensi di sources.json. Jalankan `npm run content:build`, `node scripts/check-content.js` dan `node scripts/check-progress.js`. Versikan hasil public/content.json beserta public/chapters.
 
 ## Batas pengembangan lokal
 

@@ -1,0 +1,84 @@
+2|31|65|Periksa penyebut ketika membandingkan laju transfer dan ketika menafsirkan ukuran risiko.
+3|5|16|Gunakan bobot bit untuk mengelompokkan digit dan membaca penulisan alamat.
+4|35|70|Pisahkan keputusan siapa boleh membaca dari perlindungan isi ketika berpindah tempat.
+5|3|54|Ikuti perubahan satuan dari bit ke digit lalu periksa panjang penyimpanan hasil hash.
+6|9|10|Ikuti pekerjaan cetak sampai ke identitas layanan dan cara proses memperoleh sumber daya.
+7|10|13|Uji apakah keterbatasan memori terjadi pada satu program atau pada seluruh mesin yang berbagi host.
+8|31|85|Gunakan satuan per waktu untuk menilai transfer jaringan dan kapasitas pelayanan saat gangguan.
+9|12|68|Periksa hak proses sistem operasi lalu bedakan perangkat yang melapor dari perangkat yang belum dinilai.
+10|7|13|Bandingkan memori proses dengan kapasitas fisik dan kapasitas yang dijanjikan ke mesin virtual.
+11|12|79|Telusuri izin direktori sebelum membaca berkas dan periksa apa yang dibutuhkan saat memulihkannya.
+12|9|36|Cari identitas proses terlebih dahulu lalu bedakan hak berkas dengan gabungan peran aplikasi.
+13|7|85|Kaitkan sumber daya fisik dengan skenario ketika kapasitas layanan utama tidak tersedia.
+14|68|71|Periksa cakupan konfigurasi pada armada dan cara membuktikan perbaikannya dalam audit.
+15|19|24|Telusuri perjalanan paket melalui router sampai ke keputusan protokol aplikasi.
+16|5|17|Perluas digit heksa terlebih dahulu lalu bandingkan cara mengambil keputusan jaringan pada IPv4.
+17|3|19|Periksa bobot bit pada mask dan keputusan penerusan setelah subnet diketahui.
+18|17|19|Pastikan batas alokasi selaras lalu uji pemilihan jalur ketika ada beberapa prefiks.
+19|17|22|Bedakan batas pengalamatan dengan batas komunikasi yang diizinkan.
+20|48|59|Lihat bagaimana byte dikemas dan berapa lama kunci pembaca perlu tersedia.
+21|3|44|Bedakan bobot pada sistem posisi dari perhitungan yang kembali ke awal alfabet.
+22|19|30|Periksa jalur yang meneruskan paket dan pengelompokan perangkat tanpa kabel.
+23|19|15|Temukan penerus lokal yang diperlukan lalu periksa lapisan terakhir yang memberi jawaban.
+24|58|25|Bandingkan tahap pembentukan kanal dengan peran perantara yang menerima permintaan.
+25|22|67|Tentukan batas jaringan lalu periksa keputusan yang masih diperlukan pada setiap sumber daya.
+26|31|75|Pahami apa yang dicatat sensor dan kapan lebih dari satu baris log mewakili kejadian sama.
+27|33|77|Bandingkan bukti pekerjaan pengujian dengan bukti tanggung jawab saat penyerahan barang bukti.
+28|75|77|Bedakan urutan kejadian dengan urutan penerimaan lalu tentukan bagaimana menjaga catatan asli.
+29|39|69|Petakan layanan pemerintah yang dinilai kemudian telusuri hubungan kebijakan dengan bukti.
+30|22|37|Tentukan batas kelompok perangkat dan kekuatan pemeriksaan identitas yang dipakai.
+31|8|75|Ubah jumlah byte menjadi laju dan periksa apakah sumber pengukuran menggandakan rekaman.
+32|34|35|Ikuti data tersimpan sampai cara pengambilan dan keputusan siapa boleh melihat hasil.
+33|32|38|Ubah masalah pengiriman ganda dan pengendalian akses menjadi syarat yang dapat diuji.
+34|2|71|Tentukan populasi dan kelompok pembanding sebelum mempercayai agregat hasil kueri.
+35|36|37|Pisahkan pemberian peran dari pembuktian identitas termasuk saat pemulihan akun.
+36|12|67|Bandingkan aturan hak berkas dengan keputusan izin per tindakan dalam layanan.
+37|35|63|Tempatkan faktor tambahan dalam alur login dan pelajari keputusan ketika pengguna menerima permintaan mencurigakan.
+38|34|35|Lihat bagaimana parameter digunakan dalam kueri dan mengapa objek yang dipilih tetap memerlukan pemeriksaan izin.
+39|32|29|Hubungkan proses pemerintahan dengan rancangan layanan dan bukti pengamanan operasional.
+40|28|60|Periksa keandalan garis waktu dan batas kesimpulan yang dapat didukung dokumen elektronik.
+41|21|46|Pahami sisa pembagian terlebih dahulu lalu lihat penggunaan syarat koprima pada latihan matriks.
+43|5|59|Periksa representasi bahan kunci dan cara membuktikan rotasi berhasil.
+44|21|41|Gunakan perhitungan siklus dan pembagi bersama untuk memeriksa aturan pemetaan alfabet.
+45|44|21|Tinjau pergeseran tunggal dan cara menempatkan indeks pada siklus kunci.
+46|41|45|Kaitkan syarat matriks dengan FPB dan bandingkan pengelompokan dengan perubahan posisi.
+47|43|55|Bedakan sumber keacakan dari jaminan keaslian pesan.
+48|47|50|Ikuti penggabungan bit dan perhatikan apa yang ditambahkan oleh mode terautentikasi.
+49|48|59|Hubungkan ukuran blok dengan pengemasan pesan dan pengelolaan arsip saat pergantian kunci.
+50|48|55|Lihat batas blok pada data pendek dan mengapa autentikasi bergantung pada susunan byte.
+51|56|57|Bandingkan tujuan tanda tangan dengan enkripsi dan tentukan dari mana kepercayaan pada kunci publik berasal.
+52|51|58|Bedakan pengiriman kunci dari kesepakatan dan tempatkan prosesnya dalam negosiasi kanal.
+53|54|56|Periksa format ringkasan dan cara penerbit memberi bukti asal pembanding.
+54|5|53|Hitung banyak digit berdasarkan representasi lalu periksa byte yang sebenarnya diolah.
+55|53|60|Pisahkan keutuhan byte dari atribusi individual saat sebuah rahasia dimiliki bersama.
+56|53|57|Tentukan objek yang diperiksa dan bagaimana kunci pemeriksa dapat dipercaya.
+57|56|58|Hubungkan tanda tangan penerbit dengan identitas yang diperiksa ketika membuat koneksi.
+58|52|57|Telusuri pembentukan bahan kunci hingga pemeriksaan rantai identitas.
+59|51|79|Perhatikan tujuan tiap kunci dan ketergantungan cadangan pada bahan yang diperlukan untuk membukanya.
+60|56|77|Bandingkan bukti matematis tentang dokumen dengan riwayat penguasaan objek pemeriksaan.
+61|64|69|Ubah batas organisasi menjadi skenario risiko lalu tentukan bukti pengendalian yang diperlukan.
+62|2|70|Pahami arti pengelompokan data dan apa yang terjadi pada salinan setelah diekspor.
+63|37|73|Tinjau jalur pemulihan identitas dan cara meneruskan laporan tanpa kehilangan konteks.
+64|65|66|Bandingkan risiko sebelum dan sesudah tindakan lalu periksa apakah kontrol bergantung pada sumber yang sama.
+65|64|74|Susun skenario yang dapat diukur dan periksa pilihan ketika ada tujuan yang saling bertentangan.
+66|14|67|Lihat bagaimana pembatasan konfigurasi dan keputusan akses dapat saling mendukung.
+67|35|36|Tinjau perbedaan identitas dan izin serta periksa gabungan hak yang dibawa pengguna.
+68|14|71|Hubungkan perubahan perangkat dengan pengecualian yang disetujui dan verifikasi temuan.
+69|61|71|Periksa apa yang diukur organisasi dan batas kesimpulan berdasarkan sampel audit.
+70|50|59|Tinjau perlindungan data per paket dan keberlanjutan akses ketika versi kunci berganti.
+71|68|65|Periksa penyebut laporan perangkat dan bukti yang diperlukan sebelum menurunkan nilai risiko.
+72|62|65|Periksa apakah rincian data dibutuhkan lalu tentukan apa yang membuktikan risiko turun.
+73|26|78|Ikuti sinyal dari sensor hingga keputusan membuka kembali layanan.
+74|64|65|Susun peristiwa yang jelas dan uji apakah rencana mengubah kemungkinan atau dampaknya.
+75|28|26|Periksa selisih jam antarsumber dan pengaruh alarm keliru pada pekerjaan petugas.
+76|73|78|Tentukan informasi yang perlu diteruskan dan syarat layanan dapat dipakai kembali.
+77|53|28|Uji objek yang dihitung digest-nya dan cara mengoreksi waktu tanpa mengubah bukti awal.
+78|76|79|Ukur dampak sebelum bertindak lalu pastikan salinan pemulihan benar-benar dapat digunakan.
+79|59|80|Periksa ketergantungan pada kunci lama dan bandingkan hasil restore dengan toleransi organisasi.
+80|79|85|Telusuri waktu pemulihan teknis dan beban pekerjaan yang tersisa setelah sistem kembali.
+81|36|62|Ikuti perubahan hak saat mutasi dan tentukan kebutuhan data setiap penerima.
+82|61|73|Hubungkan ukuran tata kelola dengan koordinasi tim penanganan insiden.
+83|39|85|Petakan ketergantungan layanan pemerintahan dan cara menjaga operasi selama gangguan.
+85|80|79|Hitung sasaran layanan dan pastikan jalur teknis untuk mencapainya tersedia.
+86|76|77|Latih pengukuran dampak dan penjagaan bukti sebelum menyusun laporan sendiri.
+87|80|85|Pisahkan pemenuhan sasaran teknis dari kemampuan menyelesaikan antrean warga.

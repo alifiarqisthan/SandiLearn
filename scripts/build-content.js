@@ -12,7 +12,7 @@ const all=parse(csv);
 const modules={M01:{name:'Konsep Dasar TIK'},M02:{name:'Sistem Komputer'},M03:{name:'Jaringan Komputer'},M04:{name:'Sistem Informasi'},M05:{name:'Kriptografi'},M06:{name:'Budaya Keamanan Informasi'},M07:{name:'Penanganan dan Pemulihan Insiden'},M08:{name:'Penerapan Keamanan Informasi'},M09:{name:'Standar dan Regulasi'},MIX:{name:'Evaluasi Terpadu'}};
 const lessons=all.map((r,i)=>({id:'D'+String(i+1).padStart(2,'0'),day:i+1,week:Number(r.minggu),moduleId:r.modul,title:r.topik,task:r.tugas,weeklyReview:r.review_mingguan==='ya',available:false,blocks:[]}));
 function block(day,kind,title,body){lessons[day-1].blocks.push({kind,title,body})}
-block(1,'intro','Peta awal belajar','Sesi pembuka. Tulis tujuan belajar 90 hari dan tandai topik yang sudah terasa familiar. Ini bukan penilaian kemampuan resmi.');
+block(1,'intro','Peta awal belajar','Sesi pembuka. Tulis tujuan belajarmu dan tandai topik yang sudah terasa familiar. Ini bukan penilaian kemampuan resmi.');
 block(1,'exercise','Refleksi singkat','Tulis tiga hal yang sudah kamu kuasai, dua topik yang ingin diperkuat, dan satu kebiasaan belajar yang realistis.');
 block(2,'intro','Data dan informasi','Data adalah simbol atau catatan mentah. Informasi adalah data yang diberi konteks sehingga membantu menjawab pertanyaan atau mengambil keputusan.');
 block(2,'example','Contoh sederhana','Catatan “08:14, 12 kegagalan login” adalah data. Setelah dibandingkan dengan pola normal dan dikaitkan ke akun serta sistem, catatan itu menjadi informasi untuk penyelidikan.');
