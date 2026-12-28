@@ -139,3 +139,17 @@
 .signal-wave .high i { top: 13px; }
 .signal-wave .rise::before,.signal-wave .fall::before { content: ""; position: absolute; top: 13px; height: 58px; left: 0; border-left: 4px solid #1d4ed8; }
 .signal-wave b { position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; color: #1d4ed8; font-size: 18px; }
+
+.cpu-timeline { display:flex; gap:3px; margin:16px 0; }
+.cpu-segment { display:grid; min-width:0; text-align:center; padding:14px 2px; border:1px solid #cbd5e1; border-radius:5px; background:#dbeafe; color:#1e40af; }
+.cpu-segment strong { font-size:16px; }
+.cpu-segment span { font-size:12px; }
+.cpu-segment.process-P2 { background:#e0f2fe; color:#075985; }
+.cpu-segment.process-P3 { background:#fef3c7; color:#92400e; }
+.address-mapping { max-width:470px; margin:16px auto; display:grid; gap:8px; }
+.address-mapping small { font-size:13px; color:#475569; }
+.address-pair { display:grid; grid-template-columns:1fr 1fr; border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; }
+.address-pair > * { padding:14px 5px; text-align:center; }
+.address-pair strong { background:#dbeafe; color:#1e40af; }
+.address-pair span { background:#eef2f6; color:#334155; }
+.address-arrow { text-align:center; font-size:13px; color:#475569; }

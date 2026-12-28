@@ -3,7 +3,7 @@ const path = require('node:path')
 
 const chapters = new Map()
 let blocks
-for (const line of fs.readFileSync(path.join(__dirname, 'tik-depth.txt'), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/)) {
+for (const line of ['tik-depth.txt', 'computer-depth.txt'].map(file => fs.readFileSync(path.join(__dirname, file), 'utf8').replace(/^\uFEFF/, '')).join('\n').split(/\r?\n/)) {
   if (!line.trim()) continue
   const [kind, title, ...fields] = line.split('|')
   if (kind.startsWith('@')) {
@@ -17,7 +17,7 @@ for (const line of fs.readFileSync(path.join(__dirname, 'tik-depth.txt'), 'utf8'
     table.rows.push([title, ...fields])
   } else if (kind === '=') {
     blocks.push({ kind: 'table', title, headers: fields, rows: [] })
-  } else if (['%', '~', '!', 'B', 'G', 'H', 'S'].includes(kind)) {
+  } else if (['%', '~', '!', 'B', 'G', 'H', 'S', 'T', 'M'].includes(kind)) {
     blocks.push({ kind, title, fields })
   } else {
     let current = blocks.at(-1)

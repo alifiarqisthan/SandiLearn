@@ -227,6 +227,17 @@ function depthReading(l) {
       content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="group-strip">' +
         groups.map(group => '<div><div class="group-bits">' + group.split('').map(bit => '<b>' + bit + '</b>').join('') + '</div><span aria-hidden="true">↓</span><strong>' + parseInt(group, 2).toString(size === 3 ? 8 : 16).toUpperCase() + '</strong></div>').join('') +
         '</div><div class="math-expression">' + esc(fields[2]) + '</div><p class="visual-note">' + esc(fields[3]) + '</p></figure>'
+    } else if (kind === 'T') {
+      const segments = fields[0].split(';').map(step => step.split('~'))
+      let time = 0
+      content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="cpu-timeline">' +
+        segments.map(([process, duration]) => {
+          const start = time
+          time += Number(duration)
+          return '<div class="cpu-segment process-' + esc(process) + '" style="flex:' + Number(duration) + '"><strong>' + esc(process) + '</strong><span>' + start + '–' + time + '</span></div>'
+        }).join('') + '</div><p class="visual-note">' + esc(fields[1]) + '</p></figure>'
+    } else if (kind === 'M') {
+      content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="address-mapping"><small>Alamat virtual</small><div class="address-pair"><strong>' + esc(fields[0]) + '</strong><span>' + esc(fields[1]) + '</span></div><div class="address-arrow">↓ MMU / Page table</div><small>Alamat fisik</small><div class="address-pair"><strong>' + esc(fields[2]) + '</strong><span>' + esc(fields[3]) + '</span></div></div><p class="visual-note">' + esc(fields[4]) + '</p></figure>'
     } else if (kind === 'S') {
       content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="signal-diagram" role="img" aria-label="Sinyal logika rendah pada bit 0, tinggi pada bit 1, tinggi pada bit 1, kemudian rendah pada bit 0"><div class="signal-labels"><span>HIGH</span><span>LOW</span></div><div class="signal-wave"><div class="low"><i></i><b>0</b></div><div class="high rise"><i></i><b>1</b></div><div class="high"><i></i><b>1</b></div><div class="low fall"><i></i><b>0</b></div></div></div><p class="visual-note">Empat interval waktu membawa pola 0110. Level tinggi dan rendah dibaca sesuai batas tegangan teknologi rangkaian. Diagram ideal ini menyederhanakan transisi fisik.</p></figure>'
     } else if (kind === 'H') {
