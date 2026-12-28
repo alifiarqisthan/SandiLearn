@@ -227,6 +227,48 @@ function depthReading(l) {
       content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="group-strip">' +
         groups.map(group => '<div><div class="group-bits">' + group.split('').map(bit => '<b>' + bit + '</b>').join('') + '</div><span aria-hidden="true">↓</span><strong>' + parseInt(group, 2).toString(size === 3 ? 8 : 16).toUpperCase() + '</strong></div>').join('') +
         '</div><div class="math-expression">' + esc(fields[2]) + '</div><p class="visual-note">' + esc(fields[3]) + '</p></figure>'
+    } else if (kind === 'K') {
+      const units = fields[0].split(';').map(row => row.split('~'))
+      content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="encapsulation-stack">' +
+        units.map(([layer], i) => '<div><span>' + esc(layer) + '</span><div class="encapsulation-parts">' +
+          units.slice(0,i+1).reverse().map(([name, description], j) => '<b class="encap-' + (i-j) + '">' + esc(i-j === 3 ? 'MAC' : description) + '</b>').join('') +
+          (i === 3 ? '<b class="encap-3">FCS</b>' : '') + '</div></div>').join('') + '</div><p class="visual-note">' + esc(fields[1]) + '</p></figure>'
+    } else if (kind === 'O') {
+      const rows = fields[0].split(';').map(row => row.split('~'))
+      content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="osi-stack">' +
+        rows.map(([number, name, pdu, examples, purpose]) => '<div class="osi-layer"><b>' + esc(number) + '</b><div><strong>' + esc(name) + '</strong><span>' + esc(purpose) + '</span><small>' + esc(examples) + '</small></div><em>' + esc(pdu) + '</em></div>').join('') +
+        '</div><p class="visual-note">' + esc(fields[1]) + '</p></figure>'
+    } else if (kind === 'E') {
+      const steps = fields[0].split(';').map(row => row.split('~'))
+      content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="packet-flow">' +
+        steps.map(([name, detail], index) => '<div><span class="packet-step">' + (index + 1) + '</span><div><strong>' + esc(name) + '</strong><p>' + esc(detail) + '</p></div></div>').join('') +
+        '</div><p class="visual-note">' + esc(fields[1]) + '</p></figure>'
+    } else if (kind === 'P') {
+      const octets = fields.slice(0, 4), prefix = Number(fields[4])
+      content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="ip-octets">' +
+        octets.map((octet, j) => '<div><strong>' + esc(octet) + '</strong><div class="ip-bit-row">' + Number(octet).toString(2).padStart(8, '0').split('').map((bit, i) => '<b class="' + (j * 8 + i < prefix ? 'prefix-bit' : 'suffix-bit') + '">' + bit + '</b>').join('') + '</div></div>').join('') +
+        '</div><div class="ip-legend"><span>Prefix jaringan</span><span>Bagian host</span></div><p class="visual-note">' + esc(fields[5]) + '</p></figure>'
+    } else if (kind === 'A') {
+      const rows = [['IP', fields[0]], ['AND mask', fields[1]], ['Network', fields[2]]]
+      content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="ip-and-grid">' +
+        rows.map(([label, bits]) => '<div><span>' + label + '</span>' + bits.split('').map((bit, i) => '<b class="' + (fields[1][i] === '1' ? 'prefix-bit' : 'suffix-bit') + '">' + bit + '</b>').join('') + '</div>').join('') +
+        '</div><div class="math-expression">Hasil: ' + esc(fields[3]) + '</div><p class="visual-note">' + esc(fields[4]) + '</p></figure>'
+    } else if (kind === 'R') {
+      const segments = fields[0].split(';').map(step => step.split('~'))
+      content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="subnet-map">' +
+        segments.map(([name, size], index) => '<div class="subnet-segment subnet-color-' + index % 4 + '" style="flex:' + Number(size) + '" title="' + esc(name) + ' · ' + esc(size) + ' alamat"><span>' + esc(name) + '</span></div>').join('') +
+        '</div><div class="subnet-key">' + segments.map(([name, size, range], i) => '<div><i class="subnet-color-' + i % 4 + '"></i><span>' + esc(name) + ' · ' + esc(range) + '</span><b>' + esc(size) + ' alamat</b></div>').join('') +
+        '</div><p class="visual-note">' + esc(fields[1]) + '</p></figure>'
+    } else if (kind === 'Q') {
+      const events = fields[0].split(';').map(row => row.split('~'))
+      content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="sequence-diagram"><div class="sequence-head"><strong>Client</strong><strong>' + (title.includes('WPA2') ? 'Access point' : 'Server') + '</strong></div>' +
+        events.map(([sender, message]) => '<div class="sequence-event ' + (sender === 'Client' ? 'to-server' : 'to-client') + '"><span>' + esc(message) + '</span><div aria-hidden="true"></div></div>').join('') +
+        '</div><p class="visual-note">' + esc(fields[1]) + '</p></figure>'
+    } else if (kind === 'N') {
+      content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="topology-grid">' + fields[0].split(';').map(row => {
+        const [name, description] = row.split('~')
+        return '<div class="topology-card"><strong>' + esc(name) + '</strong>' + topologyDrawing(name) + '<span>' + esc(description) + '</span></div>'
+      }).join('') + '</div><p class="visual-note">' + esc(fields[1]) + '</p></figure>'
     } else if (kind === 'T') {
       const segments = fields[0].split(';').map(step => step.split('~'))
       let time = 0
@@ -259,4 +301,21 @@ function depthPractice(l) {
   return '<section class="chapter-reading depth-reading" data-section="depth-practice"><h2>Latihan penerapan</h2>' +
     lessonText(example.body) + '<details><summary>Lihat penyelesaian</summary>' + lessonText(example.solution) +
     '</details>' + transfer(example) + knowledgeChecks(example) + '</section>'
+}
+function topologyDrawing(name) {
+  const layouts = {
+    Star: { nodes: [[50,50],[15,15],[85,15],[15,85],[85,85]], edges: [[0,1],[0,2],[0,3],[0,4]] },
+    Bus: { nodes: [[15,20],[38,20],[62,80],[85,80]], edges: [], bus: true },
+    Ring: { nodes: [[50,10],[90,50],[50,90],[10,50]], edges: [[0,1],[1,2],[2,3],[3,0]] },
+    Mesh: { nodes: [[15,15],[85,15],[15,85],[85,85]], edges: [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]] }
+  }
+  const layout = layouts[name]
+  if (!layout) return ''
+  const drawing = layout.edges.map(([a, b]) => {
+    const [x, y] = layout.nodes[a], [endX, endY] = layout.nodes[b]
+    const distance = Math.hypot(endX-x, endY-y), angle = Math.atan2(endY-y, endX-x) * 180 / Math.PI
+    return '<i style="left:' + x + '%;top:' + y + '%;width:' + distance + '%;transform:rotate(' + angle + 'deg)"></i>'
+  }).join('')
+  const bus = layout.bus ? '<i style="left:10%;top:50%;width:80%"></i>' + layout.nodes.map(([x,y]) => '<i style="left:' + x + '%;top:' + y + '%;width:30%;transform:rotate(' + (y < 50 ? 90 : -90) + 'deg)"></i>').join('') : ''
+  return '<div class="topology-drawing" aria-hidden="true">' + drawing + bus + layout.nodes.map(([x,y], i) => '<b class="' + (name === 'Star' && i === 0 ? 'switch-node' : '') + '" style="left:' + x + '%;top:' + y + '%"></b>').join('') + '</div>'
 }

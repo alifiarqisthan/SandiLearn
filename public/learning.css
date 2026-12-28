@@ -153,3 +153,67 @@
 .address-pair strong { background:#dbeafe; color:#1e40af; }
 .address-pair span { background:#eef2f6; color:#334155; }
 .address-arrow { text-align:center; font-size:13px; color:#475569; }
+
+.osi-stack { display:grid; gap:5px; }
+.osi-layer { display:grid; grid-template-columns:40px minmax(0,1fr) 112px; gap:12px; align-items:center; background:#eff6ff; border:1px solid #cbd5e1; border-radius:9px; padding:12px; }
+.osi-layer:nth-child(n+5) { background:#eef2f6; }
+.osi-layer > b { color:#1d4ed8; text-align:center; font-size:23px; }
+.osi-layer > div { display:grid; gap:4px; }
+.osi-layer strong { color:#0f172a; font-size:16px; }
+.osi-layer span, .osi-layer small { color:#475569; font-size:13px; line-height:1.45; }
+.osi-layer em { color:#1e40af; font-size:12px; font-style:normal; text-align:right; }
+.packet-flow { display:grid; gap:15px; margin:12px 0; }
+.packet-flow > div { display:grid; grid-template-columns:35px minmax(0,1fr); gap:10px; position:relative; align-items:center; }
+.packet-step { background:#1d4ed8; color:white; font-weight:600; border-radius:50%; display:grid; place-items:center; width:32px; height:32px; }
+.packet-flow > div:not(:last-child)::after { content:""; width:2px; height:16px; display:block; position:absolute; left:15px; bottom:-15px; background:#94a3b8; }
+.packet-flow > div > div { border:1px solid #cbd5e1; border-left:4px solid #1d4ed8; border-radius:7px; padding:10px; background:#fff; }
+.lesson-main .packet-flow p { font-size:14px; margin:4px 0 0; }
+.ip-octets { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.ip-octets > div { display:grid; text-align:center; gap:8px; }
+.ip-octets strong { color:#1e40af;font-size:21px; }
+.ip-bit-row { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:1px; }
+.ip-bit-row b,.ip-and-grid b { padding:6px 0;text-align:center;border-radius:3px;font-family:monospace;font-size:13px; }
+.prefix-bit { background:#dbeafe; color:#1d4ed8; }
+.suffix-bit { background:#fef3c7; color:#92400e; }
+.ip-legend { display:flex; gap:12px; font-size:13px; margin:12px 0; justify-content:center; }
+.ip-legend span:first-child { color:#1d4ed8; }
+.ip-legend span:last-child { color:#92400e; }
+.ip-and-grid { display:grid; gap:6px; max-width:510px; margin:10px auto; }
+.ip-and-grid > div { display:grid; grid-template-columns:85px repeat(8,minmax(0,1fr)); gap:4px; align-items:center; }
+.ip-and-grid span { font-size:13px; }
+.subnet-map { display:flex; gap:3px; height:58px; border-radius:7px; overflow:hidden; }
+.subnet-segment { min-width:0; display:grid; place-items:center; overflow:hidden; text-align:center; font-size:11px; font-weight:600; }
+.subnet-color-0 { background:#bfdbfe; color:#1e3a8a; }
+.subnet-color-1 { background:#dbeafe; color:#1d4ed8; }
+.subnet-color-2 { background:#fef3c7; color:#92400e; }
+.subnet-color-3 { background:#d1fae5; color:#166534; }
+.subnet-key { display:grid; gap:8px; margin:14px 0; }
+.subnet-key > div { display:grid; grid-template-columns:14px 1fr auto; align-items:center; gap:8px; font-size:13px; }
+.subnet-key i { height:12px; border-radius:3px; }
+.sequence-diagram { margin:12px 8px; position:relative; border-left:2px dashed #cbd5e1; border-right:2px dashed #cbd5e1; }
+.sequence-head { display:flex; justify-content:space-between; color:#1e40af; padding:8px; background:#eef2f6; border-radius:6px; }
+.sequence-event { text-align:center; margin:25px 12px; position:relative; }
+.sequence-event span { display:block; font-size:14px; color:#334155; font-weight:600; }
+.sequence-event > div { position:relative; background:#1d4ed8; height:2px; margin-top:8px; }
+.sequence-event > div::after { position:absolute; content:""; width:8px; height:8px; border-top:2px solid #1d4ed8; border-right:2px solid #1d4ed8; top:-3px; }
+.to-server > div::after { right:0; transform:rotate(45deg); }
+.to-client > div::after { left:0; transform:rotate(-135deg); }
+.topology-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px; }
+.topology-card { display:grid; justify-items:center; gap:8px; padding:12px; border:1px solid #cbd5e1; border-radius:9px; background:#fff; }
+.topology-card > span { font-size:13px; text-align:center; color:#475569; }
+.topology-drawing { width:min(100%,140px); aspect-ratio:1/1; position:relative; }
+.topology-drawing i { height:2px; background:#94a3b8; position:absolute; transform-origin:left center; }
+.topology-drawing b { position:absolute; width:17px; height:17px; background:#dbeafe; border:2px solid #1d4ed8; border-radius:5px; transform:translate(-50%,-50%); }
+.topology-drawing .switch-node { width:23px; background:#1d4ed8; border-radius:3px; }
+@media(max-width:600px) { .osi-layer{grid-template-columns:30px minmax(0,1fr);gap:8px;padding:9px;} .osi-layer em{grid-column:2;text-align:left;} .ip-octets{grid-template-columns:repeat(2,minmax(0,1fr));} .subnet-segment span{font-size:9px;} .topology-card{padding:8px;} }
+
+.encapsulation-stack { display:grid; gap:10px; }
+.encapsulation-stack > div { display:grid; grid-template-columns:80px minmax(0,1fr); gap:8px; align-items:center; }
+.encapsulation-stack > div > span { font-size:13px;font-weight:600; }
+.encapsulation-parts { display:flex; justify-content:flex-end; gap:2px; }
+.encapsulation-parts b { display:grid; place-items:center; min-width:0; padding:12px 4px; font-size:12px; border:1px solid #cbd5e1; border-radius:5px; text-align:center; line-height:1.2; }
+.encap-0 { flex:2; background:#e0f2fe; color:#075985; }
+.encap-1 { flex:1; background:#dbeafe; color:#1e40af; }
+.encap-2 { flex:1; background:#fef3c7; color:#92400e; }
+.encap-3 { flex:.65; background:#d1fae5; color:#166534; }
+@media(max-width:600px) { .encapsulation-stack > div{grid-template-columns:1fr;} .encapsulation-parts b{font-size:11px;padding:9px 2px;} }

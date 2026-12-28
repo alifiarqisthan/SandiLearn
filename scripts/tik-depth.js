@@ -3,7 +3,7 @@ const path = require('node:path')
 
 const chapters = new Map()
 let blocks
-for (const line of ['tik-depth.txt', 'computer-depth.txt', 'computer-deeper.txt'].map(file => fs.readFileSync(path.join(__dirname, file), 'utf8').replace(/^\uFEFF/, '')).join('\n').split(/\r?\n/)) {
+for (const line of ['tik-depth.txt', 'computer-depth.txt', 'computer-deeper.txt', 'network-depth.txt', 'network-deeper.txt'].map(file => fs.readFileSync(path.join(__dirname, file), 'utf8').replace(/^\uFEFF/, '')).join('\n').split(/\r?\n/)) {
   if (!line.trim()) continue
   const [kind, title, ...fields] = line.split('|')
   if (kind.startsWith('@')) {
@@ -26,7 +26,7 @@ for (const line of ['tik-depth.txt', 'computer-depth.txt', 'computer-deeper.txt'
     table.rows.push([title, ...fields])
   } else if (kind === '=') {
     blocks.push({ kind: 'table', title, headers: fields, rows: [] })
-  } else if (['%', '~', '!', 'B', 'G', 'H', 'S', 'T', 'M'].includes(kind)) {
+  } else if (['%', '~', '!', 'B', 'G', 'H', 'S', 'T', 'M', 'N', 'O', 'E', 'P', 'A', 'R', 'Q', 'K'].includes(kind)) {
     blocks.push({ kind, title, fields })
   } else {
     let current = blocks.at(-1)

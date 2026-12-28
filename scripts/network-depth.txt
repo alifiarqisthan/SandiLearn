@@ -1,0 +1,399 @@
+@D15
+#|Apa itu jaringan komputer dan mengapa memerlukan model komunikasi?
+Jaringan komputer adalah kumpulan perangkat yang saling terhubung melalui media dan aturan komunikasi agar dapat bertukar data serta menggunakan layanan. Sebuah host merupakan perangkat yang mempunyai kemampuan komunikasi, misalnya komputer, server, atau ponsel. Node juga mencakup perangkat perantara seperti switch dan router. Link adalah hubungan antara titik komunikasi; interface adalah titik sambungan perangkat ke link. Paket merupakan satuan data yang digunakan untuk membawa informasi dalam jaringan. Protokol adalah kesepakatan format, makna dan urutan pesan, misalnya bagaimana mengenali penerima atau menangani kesalahan.
+Jaringan memungkinkan berbagi data, layanan, perangkat dan sumber daya komputasi. Namun perangkat yang berkomunikasi harus memecahkan beberapa persoalan berbeda: bagaimana bit dibawa melalui media, bagaimana satu perangkat mengenali tetangga pada jaringan lokal, bagaimana data melewati beberapa jaringan, bagaimana aplikasi penerima dipilih, dan bagaimana pesan dipahami. Mengelompokkan fungsi tersebut menjadi lapisan membuat teknologi dari berbagai vendor dapat bekerja sama melalui interface dan protokol yang disepakati. Model berlapis juga mempermudah diagnosis: koneksi fisik dapat sehat meskipun DNS atau aplikasi gagal.
+#|Jenis jaringan dan susunan topologi
+PAN mencakup area personal, LAN menghubungkan perangkat pada area lokal, WLAN merupakan LAN nirkabel, MAN mencakup jaringan skala metropolitan, WAN menghubungkan area yang luas. Internet merupakan jaringan dari berbagai jaringan yang saling terhubung menggunakan keluarga protokol IP. Intranet menyediakan akses layanan internal organisasi, sedangkan extranet memberikan akses terbatas kepada pihak luar tertentu. Istilah tersebut menjelaskan lingkup atau akses, bukan selalu satu teknologi tertentu.
+Topologi fisik menjelaskan susunan hubungan perangkat, sementara topologi logis menunjukkan cara lalu lintas mengalir. Bus menggunakan media bersama; ring menghubungkan node membentuk lingkaran; star menghubungkan titik akhir ke perangkat pusat; mesh menyediakan banyak jalur; tree membentuk susunan hierarki; hybrid menggabungkan beberapa bentuk. Ethernet LAN modern sering menggunakan star secara fisik melalui switch. Mesh penuh untuk n node membutuhkan sambungan antara setiap pasangan, sehingga jumlah link meningkat cepat.
+!|Jumlah sambungan full mesh|L = n(n−1)/2|Enam node membutuhkan 6×5÷2 = 15 sambungan. Satu link menghitung satu pasangan, sehingga pembagi dua menghindari hitung ganda.
+N|Empat contoh topologi jaringan|Star~Satu titik pusat;Bus~Media bersama;Ring~Lingkaran logis atau fisik;Mesh~Banyak jalur antar-node|Garis menunjukkan hubungan antar-node. Topologi implementasi nyata dapat memadukan beberapa bentuk.
+#|Model referensi OSI
+Open Systems Interconnection (OSI) adalah model konseptual tujuh lapis untuk memisahkan fungsi komunikasi. Lapisan bawah berhubungan dengan pengiriman fisik dan jaringan, lapisan atas berhubungan dengan bentuk dan penggunaan informasi oleh aplikasi. Setiap lapisan menggunakan layanan lapisan bawah dan memberikan layanan kepada lapisan atas. Protokol pada perangkat berbeda seolah-olah berkomunikasi dengan peer layer sejenis, tetapi bit sebenarnya melewati jaringan melalui lapisan bawah. Model OSI membantu pemahaman serta troubleshooting; implementasi protokol Internet tidak selalu sesuai satu-satu pada ketujuh lapisan.
+O|Model OSI dari aplikasi hingga media|7~Application~Data aplikasi~HTTP, DNS, SMTP~Layanan komunikasi untuk aplikasi;6~Presentation~Representasi data~Encoding, serialisasi, kompresi, enkripsi konseptual~Ubah format agar dapat dipahami;5~Session~Data dan sesi~Pengelolaan dialog, checkpoint konseptual~Atur konteks pertukaran;4~Transport~Segmen TCP / datagram UDP~TCP, UDP~Komunikasi antar endpoint aplikasi;3~Network~Paket IP~IPv4, IPv6, ICMP~Pengalamatan logis dan penerusan lintas jaringan;2~Data Link~Frame~Ethernet, Wi-Fi MAC, VLAN~Pengiriman satu link;1~Physical~Bit atau simbol~Kabel, serat, radio, PHY~Representasi dan transmisi sinyal|Urutan ini dibaca dari atas saat mengirim dan dari bawah saat menerima. Contoh protokol dapat melibatkan lebih dari satu lapisan dalam praktik.
+#|Layer 1 — Physical
+Lapisan fisik mendefinisikan cara simbol atau bit diwujudkan sebagai sinyal serta dikirim melalui media. Aspek yang relevan meliputi konektor, karakteristik listrik/optik/radio, modulasi, line coding, clocking, laju data dan batas jarak. Bit tidak harus selalu diwujudkan sebagai satu pulsa sederhana; teknologi bisa menggunakan sejumlah simbol yang masing-masing merepresentasikan beberapa bit. Repeater dan hub Ethernet tradisional bekerja terutama pada fungsi fisik, sedangkan network interface memiliki komponen fisik serta fungsi data link. Gangguan layer 1 dapat muncul sebagai putus link, sinyal lemah, error transmisi atau negosiasi laju yang tidak sesuai.
+#|Layer 2 — Data Link
+Lapisan data link memindahkan unit data dalam satu link atau domain layer 2. Framing mengelompokkan data dalam frame. Ethernet dan Wi-Fi memiliki format frame, mekanisme pengalamatan MAC dan aturan akses media masing-masing. MAC adalah alamat pada konteks link, sedangkan FCS (Frame Check Sequence) membantu mendeteksi kerusakan frame melalui CRC. Switch layer 2 mempelajari alamat MAC sumber dan meneruskan frame menurut MAC tujuan dalam VLAN terkait. Broadcast layer 2 dapat menjangkau perangkat dalam domain tertentu. VLAN memisahkan domain logis pada infrastruktur Ethernet. Kesalahan umum berupa MAC tidak ditemukan, VLAN salah, loop atau frame error.
+#|Layer 3 — Network
+Lapisan jaringan menyediakan pengalamatan logis serta forwarding antarnetwork. IP membawa source dan destination address yang membantu router memilih next hop sesuai tabel routing. Router membaca header IP, menurunkan TTL (IPv4) atau Hop Limit (IPv6), lalu membentuk frame baru untuk link berikutnya. IP sendiri memberikan layanan best effort: pengiriman paket tidak dijamin tiba, tidak dijamin urut dan dapat mengalami duplikasi. ICMP membantu pelaporan kondisi jaringan dan diagnostik. IPv4 serta IPv6 menggunakan format alamat dan header berbeda. Subnet mask/prefix menentukan bagian alamat yang digunakan sebagai network prefix.
+#|Layer 4 — Transport
+Transport menghubungkan endpoint aplikasi melalui jaringan IP. TCP menyediakan aliran byte andal dan berurutan dengan sequence number, acknowledgment, retransmission, flow control dan congestion control. TCP membangun koneksi sebelum pertukaran data normal. UDP membawa datagram dengan header ringkas dan tidak menyediakan jaminan reliabilitas/urutan bawaan. Aplikasi dapat membangun mekanisme sendiri di atas UDP, misalnya QUIC. Port TCP dan UDP membantu memilih endpoint aplikasi, dan port yang sama pada TCP maupun UDP merupakan ruang penomoran berbeda. Satu koneksi TCP biasanya dibedakan dengan pasangan IP dan port sumber serta tujuan.
+#|Layer 5 — Session
+Layer session secara konseptual mengatur dialog atau hubungan logis antar aplikasi, termasuk pembentukan, pemeliharaan, penghentian dan pemulihan konteks komunikasi. Contoh abstraksi adalah aplikasi yang menjaga status pertukaran atau checkpoint untuk melanjutkan pekerjaan setelah gangguan. Dalam Internet modern, fungsi sesi banyak diimplementasikan pada layer aplikasi, library maupun protokol keamanan. Session aplikasi, koneksi TCP dan sesi login merupakan konsep berbeda: satu login dapat bertahan ketika koneksi TCP berganti, dan satu koneksi dapat membawa beberapa pertukaran aplikasi.
+#|Layer 6 — Presentation
+Lapisan presentation berkaitan dengan cara data direpresentasikan sehingga penerima dapat memahami isi. Fungsi konseptualnya mencakup pengodean karakter (UTF-8), serialisasi (misalnya JSON), kompresi, dan transformasi terkait kriptografi. JSON mendefinisikan struktur representasi; UTF-8 mengodekan karakter; kompresi mengurangi ukuran; enkripsi melindungi kerahasiaan dengan mekanisme yang sesuai. TLS sering ditempatkan secara pedagogis di sekitar lapisan presentation/session karena melindungi pertukaran data aplikasi, namun dalam TCP/IP ia berada di atas transport dan implementasinya tidak terikat satu lapis OSI yang kaku.
+#|Layer 7 — Application
+Lapisan aplikasi menyediakan protokol yang digunakan aplikasi untuk berkomunikasi. HTTP mengatur request-response web, DNS menyediakan resolusi nama, SMTP mengirim pesan email antar sistem, DHCP memberi konfigurasi jaringan, dan SSH menyediakan akses remote terlindungi. Browser adalah program yang menggunakan protokol HTTP/HTTPS, sedangkan HTTP adalah aturan komunikasi. Respons seperti HTTP 403 atau 500 menunjukkan bahwa sebagian jalur komunikasi mungkin telah berjalan dan masalah berada pada aplikasi, otorisasi atau layanan, bukan otomatis pada kabel.
+#|Model TCP/IP dan pemetaan ke OSI
+Keluarga TCP/IP sering dijelaskan dengan empat lapisan: link, internet, transport dan application. Model pembelajaran lima lapis memisahkan physical dari data link. Internet layer membawa IP dan memungkinkan forwarding lintas jaringan. Transport menghubungkan endpoint, application mencakup fungsi yang pada OSI dibagi menjadi application, presentation dan session. Model TCP/IP menggambarkan arsitektur praktis keluarga protokol Internet; OSI membantu memecah fungsi secara lebih terperinci.
+=|Peta OSI dan TCP/IP|OSI|TCP/IP empat lapis|Contoh
+:|7, 6, 5|Application|HTTP, DNS, encoding, TLS di atas transport
+:|4|Transport|TCP, UDP
+:|3|Internet|IP, ICMP
+:|2, 1|Link|Ethernet, Wi-Fi dan media
+#|Enkapsulasi, dekapsulasi dan alamat
+Ketika aplikasi membuat pesan HTTP, transport menambahkan informasi port dan kontrol TCP; IP menambahkan alamat dan informasi forwarding; Ethernet menambahkan header MAC serta trailer FCS; media membawa bit/simbol. Proses penambahan informasi pengendali disebut encapsulation. Tujuan akhir melakukan decapsulation dan menyerahkan payload pada protokol sesuai informasi header. Router biasanya memproses frame dan paket IP untuk forwarding, membuang framing link masuk lalu menggunakan frame baru pada link keluar. Alamat MAC next hop berubah per link; alamat IP end-to-end biasanya tetap apabila tidak ada NAT, tunneling atau mekanisme lain yang mengubahnya.
+E|Enkapsulasi HTTP melalui TCP/IP dan Ethernet|HTTP request~GET /arsip;TCP~Port sumber 51000 → tujuan 80;IPv4~192.168.1.10 → 198.51.100.20;Ethernet~MAC host → MAC gateway;Physical~Bit dan simbol pada media|Header bertambah saat turun ke lapisan bawah; penerima menghapus informasi sesuai lapisan.
+K|Bagaimana header membungkus data|HTTP data~Data aplikasi;TCP~Header TCP;IPv4~Header IP;Ethernet~Header MAC dan FCS|Setiap warna mewakili header pada lapisan bersangkutan. FCS ditambahkan di akhir frame Ethernet.
+!|Menghitung overhead paket sederhana|Ukuran IP packet = header IPv4 + header TCP + payload|20 B IPv4 tanpa opsi + 20 B TCP tanpa opsi + payload 1.460 B = 1.500 B. Ethernet header/trailer standar tanpa VLAN menambah 18 B menjadi 1.518 B frame; preamble dan inter-frame gap merupakan overhead media terpisah.
+#|MTU, MSS, fragmentasi dan reliabilitas
+MTU adalah batas ukuran payload layer yang dapat dikirim pada satu link sesuai teknologi, sering 1.500 B untuk paket IP pada Ethernet standar. MSS TCP menyatakan ukuran maksimum payload TCP yang diterima untuk arah tertentu. Pada contoh IPv4 tanpa opsi dan TCP tanpa opsi, 1.500−20−20=1.460 B. Path MTU adalah MTU terkecil sepanjang jalur. IPv4 dapat difragmentasi jika kondisi memungkinkan; jika DF disetel, router melaporkan kebutuhan ukuran lebih kecil sesuai mekanisme. Pada IPv6 router tidak melakukan fragmentasi, sumber menyesuaikan berdasarkan informasi Packet Too Big atau mekanisme terkait. Fragmentasi bukan pengganti segmentasi TCP, dan hilangnya satu fragmen dapat mengganggu rekonstruksi paket.
+#|Troubleshooting berdasarkan lapisan
+Mulai identifikasi gejala, lingkup pengguna, waktu dan perubahan terakhir. Periksa link fisik, konfigurasi VLAN/MAC, alamat IP serta gateway, routing, resolusi DNS, port transport dan respons aplikasi. Jika link tidak aktif, diagnosis layer fisik lebih relevan. Jika dapat mencapai IP tetapi domain gagal, periksa DNS. Jika ping berhasil tetapi web port tidak terbuka, periksa firewall, service listener dan jalur transport. Ping menggunakan ICMP dan tidak membuktikan otomatis bahwa layanan TCP tertentu berhasil.
+=|Contoh gejala serta pemeriksaan|Gejala|Kemungkinan lapis|Pemeriksaan
+:|Link down|1|Media, interface, sinyal
+:|Host satu VLAN tidak terhubung|2/3|VLAN, MAC, IP/mask, ARP
+:|Gateway dapat dijangkau tetapi jaringan lain gagal|3|Route, next hop, kebijakan
+:|TCP gagal pada port tertentu|4 atau kebijakan|Listener, firewall, handshake
+:|Nama domain atau HTTP gagal|Application|DNS, status HTTP, konfigurasi layanan
+@D16
+#|Apa itu alamat IP?
+Internet Protocol menyediakan pengalamatan logis dan pengiriman paket antarjaringan. Alamat IP biasanya diberikan pada interface, sehingga satu perangkat dapat memiliki beberapa alamat. Alamat menunjukkan identitas dan lokasi logis dalam jaringan menurut prefix, bukan identitas permanen perangkat atau manusia. IP address berbeda dengan MAC: MAC digunakan pada link tertentu, sementara IP dipakai untuk forwarding lintas network. Ketika tujuan berada di subnet lokal, host mengirim pada link lokal; jika di luar subnet, host memilih gateway atau rute sesuai tabel.
+#|IPv4: struktur 32 bit dan representasi
+IPv4 terdiri dari 32 bit, ditulis sebagai empat oktet desimal 0–255. Contoh 192.168.1.10 memiliki representasi 11000000.10101000.00000001.00001010₂. Prefix /24 menyatakan 24 bit pertama bagian network prefix. Bit sisanya menyediakan ruang alamat dalam subnet. Mask /24 adalah 255.255.255.0. Pada jaringan broadcast konvensional, alamat dengan bit host seluruhnya nol merupakan network, seluruhnya satu broadcast, dan alamat lain dapat dialokasikan sesuai kebijakan.
+!|Jumlah kombinasi IPv4|2³² = 4.294.967.296|Ruang ini mencakup alamat khusus, private, multicast dan berbagai penggunaan; tidak seluruhnya dapat dipakai sebagai alamat host publik.
+P|Struktur alamat IPv4 /24|192|168|1|10|24|Tiga oktet pertama (24 bit) adalah prefix. Oktet terakhir (8 bit) memuat bagian host.
+#|Alamat publik, private, dan khusus IPv4
+Alamat publik dapat dirutekan secara global bila dialokasikan dan diumumkan sesuai kebijakan. Alamat private RFC 1918 dipakai pada jaringan internal dan tidak dirutekan secara global di Internet. Rentangnya 10.0.0.0/8, 172.16.0.0/12 dan 192.168.0.0/16. NAT sering memungkinkan komunikasi keluar melalui alamat publik. Loopback 127.0.0.0/8 merujuk host sendiri; link-local 169.254.0.0/16 digunakan dalam kondisi konfigurasi lokal tertentu; 0.0.0.0 memiliki makna menurut konteks seperti alamat unspecified; default route 0.0.0.0/0 mencakup semua alamat IPv4. Multicast IPv4 memakai 224.0.0.0/4.
+=|Rentang IPv4 umum|Prefix|Rentang atau contoh|Fungsi
+:|10/8|10.0.0.0–10.255.255.255|Private
+:|172.16/12|172.16.0.0–172.31.255.255|Private
+:|192.168/16|192.168.0.0–192.168.255.255|Private
+:|127/8|127.0.0.1|Loopback
+:|169.254/16|169.254.x.x|Link-local
+:|224/4|224.0.0.0–239.255.255.255|Multicast
+#|Header IPv4
+Header IPv4 minimal 20 byte, dapat bertambah karena opsi. Version menentukan 4; IHL menyatakan panjang header; Total Length menyatakan panjang paket; Identification, Flags dan Fragment Offset berkaitan dengan fragmentasi; TTL dibatasi hop; Protocol menentukan protokol lapisan berikutnya, misalnya TCP=6, UDP=17, ICMP=1; header checksum memeriksa header. Source dan destination masing-masing 32 bit. DSCP/ECN digunakan untuk fungsi kualitas layanan serta penandaan kemacetan. Router menurunkan TTL, dan jika habis dapat mengirim ICMP Time Exceeded sesuai kondisi.
+=|Field header IPv4 inti|Field|Fungsi
+:|IHL dan Total Length|Panjang header dan paket
+:|ID, Flags, Offset|Identifikasi dan pemrosesan fragmen
+:|TTL|Batasi pemrosesan lintas hop
+:|Protocol|Jenis payload IP
+:|Header checksum|Deteksi error header
+:|Source/destination|Alamat IP pengirim serta tujuan
+#|Mengapa IPv6 dibuat?
+Pertumbuhan perangkat dan jaringan membuat ruang alamat IPv4 terbatas. IPv6 memakai alamat 128 bit dan memperbarui desain protokol IP. IPv6 menggunakan header dasar tetap 40 byte, dengan extension header untuk fungsi tambahan, tidak memiliki checksum header IP bawaan, menggunakan Next Header dan Hop Limit. IPv6 tetap memerlukan routing, kontrol akses, pengalamatan, monitoring dan pengelolaan risiko. Besarnya ruang alamat bukan alasan mengabaikan kebijakan keamanan.
+!|Ruang alamat IPv6|2¹²⁸ ≈ 3,4 × 10³⁸ alamat|Satu prefix /64 memiliki 2⁶⁴ kemungkinan bagian interface ID. Alamat yang dapat dialokasikan mengikuti kebijakan serta tipe alamat.
+#|Notasi IPv6 dan aturan pemendekan
+IPv6 ditulis menjadi delapan kelompok heksa 16 bit, dipisah tanda titik dua. Nol di depan suatu kelompok dapat dihilangkan. Satu rangkaian kelompok nol berurutan dapat disingkat menggunakan ::, yang hanya boleh muncul sekali agar panjang asli tidak ambigu. Contoh 2001:0db8:0000:0000:0000:ff00:0042:8329 dapat ditulis 2001:db8::ff00:42:8329. Prefix /64 berarti 64 bit pertama dari alamat. Pada alamat 2001:db8:abcd:12::34/64, empat kelompok awal menunjukkan prefix 2001:db8:abcd:12::/64.
+!|Memperluas bentuk singkat|2001:db8::1 → 2001:0db8:0000:0000:0000:0000:0000:0001|Tiga kelompok eksplisit membutuhkan lima kelompok nol untuk mencapai delapan.
+#|Jenis alamat dan konfigurasi IPv6
+Unicast mengarah satu interface. Anycast memberikan alamat yang sama pada lebih dari satu interface, dengan routing menentukan tujuan sesuai topologi. Multicast mengirim ke anggota grup; IPv6 tidak memiliki broadcast seperti IPv4. Global unicast menggunakan ruang yang dialokasikan untuk routing global; 2000::/3 merupakan rentang global unicast umum. Link-local fe80::/10 digunakan untuk komunikasi lokal; unique local fc00::/7 menyediakan penggunaan lokal sesuai alokasi, dan fd00::/8 umum untuk locally assigned. ::1 adalah loopback dan :: alamat unspecified. 2001:db8::/32 dicadangkan untuk dokumentasi.
+Router Advertisement (RA) melalui ICMPv6 menyampaikan parameter seperti prefix dan default router. SLAAC memungkinkan host membentuk alamat berdasarkan informasi prefix dan mekanisme interface identifier. DHCPv6 menyediakan konfigurasi sesuai mode, tetapi default router biasanya dipelajari dari RA. Neighbor Discovery menggunakan ICMPv6 untuk menemukan tetangga, router, resolusi alamat link-layer serta deteksi duplikasi. NDP menggantikan peran ARP dan beberapa fungsi lain IPv4 pada IPv6.
+=|Membandingkan IPv4 dan IPv6|Aspek|IPv4|IPv6
+:|Panjang alamat|32 bit|128 bit
+:|Header dasar|20 B minimum|40 B tetap
+:|Resolusi lokal|ARP|ICMPv6 Neighbor Discovery
+:|Broadcast|Ada pada konteks tertentu|Tidak ada, memakai multicast
+:|Fragmentasi router|Dapat terjadi sesuai kondisi|Tidak; sumber menangani
+:|Konfigurasi|Manual atau DHCPv4|Manual, SLAAC, DHCPv6 dan RA
+#|Dual stack, tunneling dan translasi
+Dual stack mengoperasikan IPv4 dan IPv6 pada sistem yang sama. Tunneling membungkus paket suatu protokol dalam paket lain untuk melewati jalur tertentu. Translasi seperti NAT64 membantu komunikasi IPv6 dengan tujuan IPv4 melalui desain terkait. Dalam dual stack, firewall, log, DNS dan scanning perlu mencakup kedua keluarga alamat. AAAA pada DNS menyimpan alamat IPv6; A menyimpan IPv4. Keamanan IPv6 tetap memerlukan kebijakan NDP/RA, segmentasi, hardening dan monitoring.
+#|Latihan analisis keputusan jaringan
+Host IPv4 192.168.10.20/24 hendak mengirim ke 192.168.10.88. Prefix keduanya adalah 192.168.10.0/24, sehingga host dapat mencari alamat MAC tujuan pada jaringan lokal. Jika tujuan 192.168.20.88, prefix berbeda; host menggunakan rute melalui gateway jika tersedia. Pada IPv6 2001:db8:10:1::20/64 dan 2001:db8:10:2::88/64 memiliki prefix berbeda meskipun tiga kelompok pertama sama. Keputusan tetap bergantung pada prefix, route dan keadaan jaringan.
+@D17
+#|Apa itu subnetting dan mengapa diperlukan?
+Subnetting membagi satu ruang alamat IP menjadi jaringan logis yang lebih kecil. Tujuannya mencakup efisiensi alokasi alamat, pembentukan batas layer 3, pengelolaan broadcast IPv4 dalam desain terkait, penerapan kebijakan akses serta penyederhanaan routing. Dalam satu subnet biasa, host dapat berkomunikasi melalui link lokal; komunikasi antar subnet memerlukan perangkat layer 3 atau mekanisme routing. Subnet adalah ruang alamat/prefix, sedangkan VLAN adalah segmentasi layer 2. Keduanya sering dipasangkan, tetapi tidak identik.
+#|Dari classful menuju CIDR
+Pengalamatan classful historis menggunakan kelas A, B dan C dengan default /8, /16, /24. Cara ini menghasilkan pembagian yang kaku. CIDR (Classless Inter-Domain Routing) menyatakan network prefix melalui panjang /p tanpa bergantung kelas historis. Prefix menentukan jumlah bit paling kiri yang digunakan sebagai network. Sisa bit digunakan untuk membedakan alamat dalam blok. CIDR memungkinkan alokasi fleksibel dan agregasi route.
+=|Kelas historis dan mask default|Kelas|Oktet awal historis|Default
+:|A|1–126|/8
+:|B|128–191|/16
+:|C|192–223|/24
+:|D|224–239|Multicast
+:|E|240–255|Ruang khusus/reserved secara historis
+#|Subnet mask dan operasi bitwise AND
+Mask IPv4 valid memiliki rangkaian bit 1 dari kiri, lalu bit 0 hingga akhir. Untuk memperoleh network address, lakukan AND antara alamat IP dengan mask. AND menghasilkan satu hanya jika kedua bit satu. Bagian host menjadi nol. Wildcard mask adalah komplemen bit mask, sehingga bit host menjadi satu; broadcast jaringan konvensional dapat dihitung network OR wildcard. Prefix /26 berarti 26 bit network, 6 bit host. Mask 255.255.255.192 berasal dari dua bit satu pada oktet terakhir yaitu 128+64.
+!|Rumus dasar alamat subnet|Network = IP AND mask; Broadcast = network OR wildcard; wildcard = NOT mask|Pada /26, mask oktet terakhir 11000000₂=192; wildcard 00111111₂=63.
+A|Bedah IP 192.168.10.150/26|10010110|11000000|10000000|128|Oktet terakhir: 150 AND 192 = 128. IP network adalah 192.168.10.128/26.
+#|Menghitung jumlah alamat, usable host dan blok
+Untuk prefix /p IPv4, jumlah bit host h=32−p. Jumlah alamat dalam satu blok adalah 2ʰ. Umumnya subnet broadcast konvensional menyediakan 2ʰ−2 alamat host setelah network dan broadcast. Prefix /31 memiliki perlakuan khusus yang memungkinkan dua endpoint pada link point-to-point; /32 menyatakan satu alamat/rute host. Bila parent /24 dibagi menjadi /26, bit yang dipinjam dua sehingga terbentuk 2²=4 subnet. Masing-masing memiliki 64 alamat dan 62 host konvensional.
+!|Rumus kapasitas subnet|Total alamat = 2^(32−p); host konvensional = 2^(32−p)−2|/26: h=6 → 64 alamat, 62 host biasa. /27: h=5 → 32 alamat, 30 host biasa.
+=|Peta prefix IPv4 umum|Prefix|Mask|Jumlah alamat|Host biasa
+:|/24|255.255.255.0|256|254
+:|/25|255.255.255.128|128|126
+:|/26|255.255.255.192|64|62
+:|/27|255.255.255.224|32|30
+:|/28|255.255.255.240|16|14
+:|/29|255.255.255.248|8|6
+:|/30|255.255.255.252|4|2
+:|/31|255.255.255.254|2|2 pada point-to-point
+:|/32|255.255.255.255|1|Satu alamat
+#|Metode block size dengan contoh lengkap
+Pilih oktet mask yang tidak penuh 255 dan tidak nol. Ukuran blok dalam oktet tersebut adalah 256 dikurangi nilai mask. Contoh /26 mempunyai mask 192 pada oktet keempat, sehingga lompatan 64: blok 0–63, 64–127, 128–191, 192–255. IP .150 berada pada blok .128–.191. Network .128, broadcast .191, host pertama .129, host terakhir .190. Gateway dapat dipilih dari alamat host sesuai kebijakan; tidak otomatis harus host pertama.
+R|Ruang 192.168.10.0/24 dibagi /26|0–63~64~.1–.62;64–127~64~.65–.126;128–191~64~.129–.190;192–255~64~.193–.254|Host 192.168.10.150 berada pada blok ketiga; batas blok adalah 128 dan 191.
+#|Subnetting yang menyeberangi batas oktet
+Contoh 172.16.35.200/20. Mask adalah 255.255.240.0. Oktet menarik adalah ketiga dengan ukuran blok 256−240=16. Oktet 35 termasuk 32–47. Network 172.16.32.0, broadcast 172.16.47.255, host pertama 172.16.32.1, host terakhir 172.16.47.254. Bit host 12 sehingga 2¹²=4096 alamat dan 4094 host konvensional. Periksa menggunakan AND: 35=00100011 dan mask 240=11110000 menghasilkan 00100000=32. Oktet keempat seluruhnya menjadi nol untuk network.
+!|Periksa 172.16.35.200/20|35 AND 240 = 32; 200 AND 0 = 0|Network 172.16.32.0/20. Broadcast 172.16.47.255. Kapasitas 4096 alamat.
+#|Menentukan prefix dari kebutuhan host
+Tentukan jumlah host H yang harus ditampung. Untuk subnet broadcast biasa, cari h terkecil sehingga 2ʰ−2 ≥ H. Kemudian prefix p=32−h. Contoh 58 host: 2⁵−2=30 tidak cukup, 2⁶−2=62 cukup, sehingga /26. Jika kebutuhan 120 host, /25 menyediakan 126 host. Jumlah host yang dihitung harus mencakup gateway, server, perangkat jaringan dan cadangan jika kebijakan membutuhkannya.
+!|Rumus kebutuhan host|h = ceil(log₂(H+2)); prefix = 32−h|100 host → ceil(log₂102)=7, /25, kapasitas 126 host.
+#|Route summarization dan prefix yang sejajar
+Agregasi menggabungkan beberapa prefix bertetangga ke prefix yang lebih pendek apabila batas dan rentang sesuai. Contoh jaringan 192.168.0.0/24 hingga 192.168.3.0/24 membentuk satu blok /22 dengan mask 255.255.252.0. Empat subnet /24 memiliki 1024 alamat yang berurutan dan sejajar pada batas prefix /22. Jaringan .1.0/24 hingga .4.0/24 tidak dapat diwakili tepat oleh satu /22 karena tidak sejajar. Agregasi yang terlalu luas dapat mencakup tujuan yang tidak benar-benar tersedia dan menghasilkan blackhole.
+#|Subnetting IPv6
+IPv6 menggunakan prefix serupa. Jaringan /48 dapat membentuk 2^(64−48)=65.536 subnet /64. Contoh alokasi 2001:db8:abcd::/48 dapat memiliki subnet 2001:db8:abcd:1::/64, :2::/64 dan seterusnya. IPv6 tidak menggunakan konsep network/broadcast host IPv4 yang mengurangi dua alamat untuk setiap subnet. Pemilihan prefix mengikuti arsitektur, mekanisme konfigurasi dan kebijakan.
+@D18
+#|Apa itu VLSM?
+Variable Length Subnet Mask (VLSM) adalah penggunaan panjang prefix berbeda pada bagian ruang alamat yang sama, sesuai kebutuhan masing-masing jaringan. Fixed Length Subnet Mask (FLSM) membagi semua subnet menjadi ukuran sama. VLSM memungkinkan jaringan besar memakai prefix pendek dengan kapasitas lebih banyak, sementara jaringan kecil memakai prefix panjang. Tujuannya mengurangi pemborosan alamat sekaligus menjaga pembagian logis serta ruang pertumbuhan.
+#|Prinsip alokasi dari kebutuhan terbesar
+Catat kebutuhan host termasuk perangkat infrastruktur dan margin yang memang dibutuhkan. Untuk setiap subnet konvensional, pilih h terkecil sehingga 2ʰ−2 mencukupi, kemudian prefix 32−h. Urutkan dari blok terbesar ke terkecil agar mengurangi fragmentasi. Tempatkan setiap blok pada network boundary yang sejajar dan pastikan seluruhnya berada dalam parent prefix. Blok /26 memiliki 64 alamat sehingga di oktet terakhir mulai pada kelipatan 64, /27 mulai kelipatan 32, /28 mulai kelipatan 16. Alamat network tidak bisa dipilih sewenang-wenang hanya karena merupakan alamat kosong.
+#|Contoh desain VLSM /24 dengan empat kebutuhan
+Parent 192.168.50.0/24 memiliki 256 alamat. Divisi A perlu 100 host, B 50 host, C 25 host, dan D 10 host. A membutuhkan /25 kapasitas 126, B /26 kapasitas 62, C /27 kapasitas 30, D /28 kapasitas 14. Urutkan A, B, C, D. Alokasikan A .0–.127, B .128–.191, C .192–.223, D .224–.239. Sisa .240–.255 tersedia sebagai satu /28 yang sejajar.
+=|Tabel hasil desain lengkap|Unit|Host diminta|Prefix dan network|Usable host|Broadcast
+:|A|100|192.168.50.0/25|.1–.126|.127
+:|B|50|192.168.50.128/26|.129–.190|.191
+:|C|25|192.168.50.192/27|.193–.222|.223
+:|D|10|192.168.50.224/28|.225–.238|.239
+:|Cadangan|—|192.168.50.240/28|.241–.254|.255
+R|Peta pemakaian 256 alamat|A /25~128~.0–.127;B /26~64~.128–.191;C /27~32~.192–.223;D /28~16~.224–.239;Cadangan~16~.240–.255|Lebar blok sebanding dengan jumlah alamat. Setiap network berada pada batas prefix yang benar.
+!|Validasi kapasitas total|128+64+32+16 = 240 alamat; sisa 256−240 = 16 alamat|Hitung ukuran blok, bukan hanya jumlah host yang diminta (185). Setiap subnet memiliki overhead network/broadcast pada model konvensional.
+#|Mengapa FLSM dapat boros?
+Jika semua divisi menggunakan ukuran berdasarkan kebutuhan terbesar A, semua membutuhkan blok /25. Empat blok /25 memerlukan 512 alamat sehingga tidak muat dalam parent /24. VLSM memilih ukuran yang berbeda dan hanya membutuhkan 240 alamat. Jika membagi parent /24 menjadi empat /26 secara FLSM, tiap subnet hanya mampu 62 host biasa, sehingga A tidak memenuhi kebutuhan. Pemilihan prefix harus mengikuti kebutuhan aktual dan batas jaringan.
+#|Contoh parent yang lebih besar dan jaringan point-to-point
+Parent 10.10.0.0/23 memiliki ruang oktet ketiga 0–1 dengan total 512 alamat. Kantor utama 200 host memerlukan /24; kantor cabang 100 host /25; jaringan server 50 host /26; link router 2 host konvensional /30. Alokasi dari awal: 10.10.0.0/24; 10.10.1.0/25; 10.10.1.128/26; 10.10.1.192/30. Link point-to-point dapat memakai /31 bila didukung sesuai desain dan konteks; penggunaan /30 menyediakan dua host biasa serta alamat network/broadcast.
+=|Alokasi parent 10.10.0.0/23|Unit|Network|Rentang alamat|Host biasa
+:|Utama|10.10.0.0/24|10.10.0.0–10.10.0.255|254
+:|Cabang|10.10.1.0/25|10.10.1.0–10.10.1.127|126
+:|Server|10.10.1.128/26|10.10.1.128–10.10.1.191|62
+:|Link|10.10.1.192/30|10.10.1.192–10.10.1.195|2
+#|Mendeteksi overlap dan alignment
+Interval subnet dapat ditulis dari network hingga broadcast. Dua blok overlap bila awal salah satu tidak lebih besar dari akhir yang lain dan sebaliknya. Misalnya 192.168.50.160/27 mencakup .160–.191, yang seluruhnya berada di blok B .128/26, sehingga tidak boleh dialokasikan sebagai subnet independen pada desain tersebut. Alamat 192.168.50.170/27 bukan network boundary karena /27 melompat 32; network yang benar untuk alamat itu adalah .160/27. Gunakan AND atau metode blok sebagai pemeriksaan.
+#|Pertumbuhan, reservasi dan pengamanan
+VLSM harus memasukkan pertumbuhan perangkat sesuai kebutuhan. Jika jaringan A sudah 100 host dan tumbuh menjadi 140, /25 tidak cukup; perlu /24 atau desain ulang yang dapat melibatkan renumbering. Simpan IP address plan berisi VLAN, network, gateway, range DHCP, reservasi server, pemilik dan tujuan. Pembagian alamat memudahkan routing serta kebijakan, tetapi akses antar subnet harus benar-benar dikendalikan firewall atau ACL jika ingin segmentasi keamanan. Jangan memasukkan dua subnet dengan prefix overlap ke tabel desain yang sama tanpa mekanisme khusus. Untuk lab, uji network address, host range, broadcast, gateway dan route sebelum menguji aplikasi.
+@D19
+#|Apa yang dimaksud switching dan routing?
+Switching dan routing adalah mekanisme memilih arah penerusan data. Ethernet switching umumnya bekerja pada layer 2 dengan frame dan MAC address. IP routing bekerja pada layer 3 dengan paket dan prefix IP. Switch membangun konektivitas dalam domain layer 2, sedangkan router menghubungkan jaringan IP berbeda. Multilayer switch dapat melakukan kedua fungsi. Perangkat tidak harus selalu berupa kotak fisik berbeda; software virtual network dapat mengimplementasikan fungsi serupa.
+#|Frame Ethernet dan MAC address
+Ethernet frame membawa destination MAC 6 B, source MAC 6 B, EtherType/Length 2 B, payload dan FCS 4 B. IEEE 802.1Q dapat menambahkan tag 4 B. MAC address yang umum digunakan panjangnya 48 bit. Unicast mengarah satu interface, broadcast FF:FF:FF:FF:FF:FF menjangkau domain broadcast, dan multicast mengarah grup tertentu. FCS memakai CRC untuk mendeteksi kesalahan, bukan autentikasi kriptografis. Switch memproses frame dan menyimpan pemetaan MAC ke port per konteks VLAN.
+#|MAC learning dan forwarding
+Misalkan A pada port 1, B port 2 dan C port 3, tabel MAC awal kosong. A mengirim frame ke B. Switch belajar source MAC A → port 1. Karena destination B belum diketahui, switch melakukan unknown unicast flooding ke port lain dalam VLAN yang memenuhi syarat. B menerima dan menjawab. Switch belajar B → port 2, lalu dapat meneruskan jawaban hanya ke port 1 karena A telah dikenal. Frame berikutnya A ke B dapat diteruskan port 2 saja. Entry dapat berumur dan dihapus jika tidak diperbarui.
+N|Switch learning pada topologi star|Star~Switch pusat, host pada port terpisah|Pada unknown unicast, frame dikirim ke port lain yang sesuai; setelah MAC B dikenal, penerusan diarahkan ke port B.
+=|Perubahan tabel MAC|Tahap|MAC sumber dipelajari|Keputusan tujuan
+:|A ke B|A → port 1|B belum dikenal, flood
+:|B ke A|B → port 2|A dikenal, port 1
+:|A ke B lagi|A diperbarui|B dikenal, port 2
+#|Broadcast domain, collision domain dan loop
+Hub tradisional mengulang sinyal ke beberapa port, sehingga perangkat berbagi media dan dapat mengalami collision dalam mode yang relevan. Ethernet switched full-duplex memisahkan link per port dan tidak memakai CSMA/CD dalam operasi full-duplex. Broadcast domain adalah lingkup penerimaan broadcast layer 2 menurut VLAN. Loop layer 2 dapat menyebabkan frame berulang, broadcast storm dan MAC table flapping karena Ethernet frame tidak memiliki TTL IP. Spanning Tree Protocol (STP) membentuk topologi forwarding bebas loop dengan menentukan root bridge, jalur dan port yang tidak meneruskan dalam topologi tertentu. RSTP mempercepat konvergensi dibanding STP klasik. Redundansi juga dapat memakai link aggregation yang mengelompokkan link sesuai mekanisme.
+#|Bagaimana router memilih rute?
+Routing adalah proses menentukan jalur atau next hop untuk tujuan, dan forwarding adalah menerapkan keputusan pada paket tertentu. Tabel routing memuat destination prefix, next hop/interface dan informasi preferensi/metric. Connected route berasal dari network yang terhubung; static route dikonfigurasi; dynamic route dipelajari melalui protokol. Default route /0 cocok semua tujuan, digunakan jika tidak ada rute lebih spesifik yang terpilih. Longest prefix match memilih prefix cocok yang paling panjang.
+=|Contoh routing table|Prefix|Next hop/interface
+:|192.168.10.0/24|LAN A langsung
+:|192.168.20.0/24|LAN B langsung
+:|10.0.0.0/8|Router X
+:|10.20.0.0/16|Router Y
+:|0.0.0.0/0|Gateway ISP
+!|Contoh longest prefix match|Tujuan 10.20.3.5 cocok /8, /16 dan /0. Pilih 10.20.0.0/16.|Prefix /16 lebih spesifik. Preferensi administratif dan metric digunakan untuk pemilihan rute menurut mekanisme saat kandidat relevan, bukan menggantikan longest prefix match.
+#|Perjalanan paket antara dua LAN
+Host A 192.168.10.10/24 menuju host B 192.168.20.20/24. A membandingkan prefix dan memilih gateway 192.168.10.1. A melakukan ARP untuk MAC gateway lalu membentuk frame dengan destination MAC gateway tetapi destination IP B. Switch meneruskan frame ke router. Router melepaskan frame, memeriksa IP tujuan, menurunkan TTL, memilih LAN B, mencari MAC B dan membuat frame baru. B menerima paket dengan IP tujuan miliknya. Saat B membalas, proses serupa berjalan di arah sebaliknya. Alamat MAC sumber dan tujuan pada frame berubah di router, sedangkan IP biasanya tetap tanpa NAT.
+E|Alamat dari LAN A ke LAN B|Paket IP~192.168.10.10 → 192.168.20.20;Frame link A~MAC A → MAC router interface A;Router~TTL turun, pilih LAN B;Frame link B~MAC router interface B → MAC B;Penerima~B menerima IP tujuan miliknya|ARP dilakukan untuk next hop di link masing-masing, bukan mencari MAC host jauh langsung di LAN A.
+#|Routing statis dan dinamis
+Static routing cocok untuk jalur sederhana yang dikelola manual; perubahan topologi memerlukan penyesuaian. Dynamic routing bertukar informasi dan menyesuaikan jalur menurut protokol. RIP memakai pendekatan distance vector dan metrik hop count; OSPF memakai link-state, mengumpulkan informasi topologi dan menghitung shortest path berbasis cost; BGP adalah protokol antar autonomous system yang menggunakan atribut jalur dan kebijakan. OSPF dan RIP sering dikategorikan IGP; BGP digunakan antar-domain dan juga dapat berjalan internal (iBGP). Convergence adalah kondisi perangkat mencapai keputusan rute yang konsisten setelah perubahan.
+=|Protokol routing umum|Protokol|Pendekatan|Lingkup
+:|RIP|Distance vector, hop count|Interior
+:|OSPF|Link-state, shortest path|Interior
+:|BGP|Path vector dan kebijakan|Antar-AS, juga iBGP
+#|Contoh cost jalur dan keamanan routing
+Dalam graf sederhana, jalur A–B–D memiliki cost 2+3=5, jalur A–C–D cost 1+7=8. Algoritma shortest path berdasarkan cost memilih A–B–D. Cost bukan selalu jarak fisik atau jumlah hop, melainkan metric yang ditetapkan protokol/desain. Routing loop, rute yang salah, spoofing informasi routing dan pemadaman link dapat mengganggu availability. Kontrol mencakup autentikasi protokol bila didukung, filtering prefix, pembatasan akses management plane, monitoring perubahan dan konfigurasi yang diuji.
+!|Cost total jalur|Cost = jumlah cost link pada jalur|A→B→D = 5, A→C→D = 8, pilih cost 5 pada contoh.
+@D22
+#|Apa itu segmentasi jaringan?
+Segmentasi memisahkan perangkat atau layanan menjadi kelompok logis yang mempunyai kebutuhan serta tingkat kepercayaan berbeda. Tujuannya membatasi broadcast, memudahkan administrasi, mengontrol aliran data dan mengurangi pergerakan lateral jika satu perangkat terkompromi. Segmentasi dapat melibatkan VLAN pada layer 2, subnet/route pada layer 3, firewall/ACL, virtual network dan kebijakan aplikasi. Pemisahan alamat atau VLAN saja belum menjamin pemisahan keamanan jika inter-VLAN routing mengizinkan seluruh traffic.
+#|VLAN dan port access/trunk
+VLAN (Virtual LAN) membentuk broadcast domain logis terpisah pada switch. Misalnya VLAN 10 untuk staf, VLAN 20 untuk server, VLAN 30 untuk tamu. Access port biasanya membawa traffic satu VLAN ke endpoint dan frame dikirim tanpa tag sesuai konfigurasi. Trunk membawa beberapa VLAN antar perangkat dengan tag IEEE 802.1Q. Tag mencakup priority, DEI dan VLAN ID (12 bit). VLAN ID 1–4094 dapat digunakan secara umum, sementara 0 dan 4095 memiliki fungsi khusus/reserved. Native VLAN atau aturan untagged bergantung konfigurasi; kedua ujung trunk harus konsisten.
+=|Contoh desain VLAN|VLAN|Subnet|Fungsi
+:|10|192.168.10.0/24|Staf
+:|20|192.168.20.0/24|Server
+:|30|192.168.30.0/24|Tamu
+:|99|192.168.99.0/24|Manajemen
+%|VLAN melintasi dua switch|Host staf~Access VLAN 10;Switch A~Frame masuk konteks VLAN 10;Trunk~Frame ditandai VLAN 10;Switch B~Teruskan pada VLAN 10;Host staf lain~Terima frame sesuai tujuan|Tag pada trunk menjaga konteks VLAN. Frame access port terkait VLAN endpoint sesuai konfigurasi.
+#|Inter-VLAN routing dan ACL
+Dua endpoint dalam VLAN berbeda umumnya memerlukan routing untuk berkomunikasi. Router-on-a-stick menggunakan satu sambungan trunk dengan subinterface per VLAN. Multilayer switch dapat menggunakan SVI (Switched Virtual Interface) untuk fungsi gateway layer 3. Firewall dapat berada di jalur antar zona agar kebijakan diperiksa. ACL memilih traffic berdasarkan parameter seperti source/destination IP, protokol dan port. Urutan match, arah penerapan dan default action bergantung implementasi. Kebijakan harus mengizinkan dependency yang diperlukan seperti DNS atau akses database dari aplikasi yang sah.
+=|Contoh kebijakan antarzona|Sumber|Tujuan|Layanan|Keputusan
+:|Staf|Web server internal|TCP 443|Allow
+:|Tamu|Internet|Sesuai kebijakan|Allow
+:|Tamu|Server internal|Semua|Deny
+:|Admin|Management network|SSH/HTTPS terkelola|Allow
+#|NAT — alasan dan mekanisme
+Network Address Translation mengubah alamat IP pada paket sesuai aturan. NAT membantu penggunaan alamat private dan keterbatasan IPv4 serta menyediakan pemetaan antar ruang alamat. SNAT mengubah alamat sumber; DNAT mengubah alamat tujuan. Static NAT memakai pemetaan tetap satu-ke-satu, dynamic NAT memilih dari kumpulan alamat, PAT/NAPT juga mengubah port sehingga banyak koneksi dapat menggunakan satu alamat publik. NAT perangkat yang memodifikasi header harus menyesuaikan informasi checksum yang relevan.
+#|Contoh PAT dalam dua koneksi
+Host A 192.168.10.10:50000 dan host B 192.168.10.11:50000 menghubungi server 198.51.100.20:443. Router NAT memiliki IP publik ilustratif 203.0.113.5. Ia dapat memetakan A ke 203.0.113.5:40001 dan B ke :40002. Ketika jawaban tiba, tabel translasi mengembalikan tujuan dan port internal yang benar. Pemetaan memiliki state serta timeout sesuai protokol dan implementasi.
+=|Tabel translasi PAT ilustratif|Inside local|Inside global|Destination
+:|192.168.10.10:50000|203.0.113.5:40001|198.51.100.20:443
+:|192.168.10.11:50000|203.0.113.5:40002|198.51.100.20:443
+E|Perjalanan koneksi melalui NAT|Host A~192.168.10.10:50000;NAT keluar~203.0.113.5:40001;Server~198.51.100.20:443;NAT kembali~Cari mapping 40001;Host A~Tujuan dipulihkan menjadi 192.168.10.10:50000|Alamat publik contoh menggunakan rentang dokumentasi. NAT tidak otomatis mengenkripsi atau mengautentikasi traffic.
+#|Port forwarding, state, dan batas NAT
+Port forwarding merupakan penggunaan DNAT/pemetaan untuk meneruskan akses ke layanan internal tertentu, misalnya alamat luar TCP 443 menuju reverse proxy internal. Akses harus tetap dibatasi melalui firewall, autentikasi dan hardening. NAT tidak menggantikan firewall; adanya mapping atau aturan NAT dapat memberi akses sesuai desain. NAT juga mempersulit penelusuran karena satu IP publik dapat dipakai banyak perangkat; log translasi, port, timestamp dan sumber identitas lain diperlukan.
+#|DMZ, microsegmentation dan validasi
+DMZ adalah zona terpisah untuk layanan yang perlu menerima komunikasi dari zona lebih tidak tepercaya, dengan kebijakan akses terbatas ke internal. Microsegmentation menerapkan batas lebih rinci antar workload sesuai identitas, grup atau kebijakan. Prinsip zero trust mengarahkan verifikasi akses berdasarkan identitas, konteks dan kebijakan, bukan kepercayaan hanya karena sumber berada di jaringan internal. Uji segmentasi dari tiap zona: akses yang diizinkan harus berhasil, yang dilarang harus gagal, dan log dapat ditelusuri. Pemantauan perlu mencakup east-west (antar workload) serta north-south (masuk/keluar lingkungan) sesuai desain.
+@D23
+#|Mengapa protokol pendukung jaringan dibutuhkan?
+IP menyediakan pengalamatan dan forwarding tetapi host membutuhkan informasi tambahan untuk beroperasi. DNS memetakan nama ke record, DHCP memberikan konfigurasi dinamis, ARP menemukan alamat MAC next hop IPv4 di link lokal, dan ICMP menyampaikan pesan kontrol serta diagnostik. Keempatnya berbeda fungsi dan bekerja bersama saat perangkat baru masuk jaringan atau membuka suatu layanan.
+#|DNS: domain, resolver dan hierarki
+Domain Name System adalah sistem penamaan hierarkis terdistribusi. Nama seperti www.example.com memiliki bagian label; root berada di puncak, TLD misalnya .com, authoritative server menyimpan atau melayani data zona. Stub resolver pada host mengirim pertanyaan ke recursive resolver. Jika cache belum ada, resolver dapat melakukan iterasi ke root, mendapat referral server TLD, kemudian referral authoritative server dan meminta record. Resolver mengembalikan jawaban serta menyimpannya sesuai TTL dan aturan. DNS tidak selalu hanya mengembalikan alamat IP.
+%|Alur resolusi tanpa cache|Host~Tanya recursive resolver;Recursive resolver~Tanya root;Root~Referral ke TLD;TLD~Referral ke authoritative;Authoritative~Berikan record;Resolver~Simpan sesuai TTL lalu jawab host|Jika jawaban valid masih di cache, sebagian tahap tidak diperlukan.
+=|Record DNS|Record|Fungsi
+:|A|Alamat IPv4
+:|AAAA|Alamat IPv6
+:|CNAME|Alias nama kanonis
+:|MX|Server penerima email berdasarkan preferensi
+:|NS|Name server zona
+:|TXT|Teks untuk berbagai tujuan termasuk kebijakan email
+:|PTR|Reverse lookup
+:|SOA|Informasi otoritas dan parameter zona
+DNS klasik biasanya memakai UDP 53 dan TCP 53 untuk kondisi seperti transfer zona atau respons tertentu. EDNS memperluas kemampuan DNS. DNS over TLS lazim memakai TCP 853; DNS over HTTPS membawa DNS melalui HTTPS. DNSSEC menggunakan tanda tangan untuk autentikasi asal data DNS dan integritas rantai validasi; DNSSEC sendiri tidak mengenkripsi pertanyaan. DNS spoofing/cache poisoning, domain berbahaya dan DNS tunneling adalah bentuk risiko yang dapat dipantau melalui query, tipe record, volume, pola nama serta konteks.
+#|DHCP: konfigurasi alamat otomatis
+Dynamic Host Configuration Protocol menyediakan parameter jaringan melalui mekanisme lease. Pada DHCPv4, alur awal umum disebut DORA: Discover, Offer, Request, Acknowledge. Klien belum mengetahui server dan dapat memakai broadcast awal. Server menawarkan alamat dan opsi; klien memilih tawaran dan meminta; server memastikan lease melalui ACK. DHCP menggunakan UDP server 67 dan client 68. Jika server berada pada subnet lain, relay dapat meneruskan pesan sesuai konfigurasi. Opsi dapat mencakup subnet mask, default gateway, DNS server dan lease time.
+%|DORA DHCPv4|Discover~Klien mencari server;Offer~Server menawarkan alamat;Request~Klien meminta tawaran yang dipilih;ACK~Server mengonfirmasi lease|Setelah mendapat lease, klien dapat melakukan renewal sesuai timer dan kondisi.
+#|Perhitungan pool dan masa sewa
+Pool 192.168.10.50–192.168.10.150 mempunyai 150−50+1=101 alamat kandidat. Bila 10 alamat dikecualikan dan 70 lease aktif dari sisanya, alamat bebas sederhana 101−10−70=21 dengan asumsi tidak ada kondisi tambahan. Reservasi dapat mengaitkan identitas klien tertentu dengan alamat sesuai mekanisme. Konflik IP dapat terjadi karena alamat statis bertabrakan dengan pool atau alokasi lain. Rogue DHCP server dapat memberi gateway atau DNS palsu; DHCP snooping pada switch yang mendukung dapat membatasi pesan server dari port tidak tepercaya.
+!|Hitung pool inklusif|Jumlah alamat = akhir − awal +1|Oktet .50–.150: 101 alamat sebelum pengurangan reservasi/pengecualian sesuai konfigurasi.
+#|ARP: mencari MAC pada link IPv4
+Address Resolution Protocol memetakan alamat IPv4 next hop menjadi alamat link-layer pada link yang sesuai. Host A ingin mengirim IP lokal B, memeriksa ARP cache. Jika belum tahu MAC B, A mengirim ARP request (umumnya broadcast). B menjawab bahwa alamat IPv4 B berada pada MAC B. A menyimpan mapping sementara. Untuk tujuan di subnet lain, A mencari MAC gateway, bukan MAC server jauh. ARP tidak memiliki autentikasi kriptografis bawaan; ARP spoofing dapat memalsukan mapping. Kontrol seperti Dynamic ARP Inspection, binding tepercaya dan segmentasi dapat membantu sesuai platform.
+E|Contoh ARP sebelum paket IP|A~192.168.1.10 tidak tahu MAC .20;ARP Request~Who has 192.168.1.20?;B~Menjawab MAC miliknya;Cache A~Simpan mapping .20 ke MAC B;Ethernet frame~Kirim paket ke MAC B|ARP bekerja pada link IPv4. IPv6 menggunakan Neighbor Discovery melalui ICMPv6.
+#|ICMP: kontrol, ping dan traceroute
+Internet Control Message Protocol mengirim informasi seperti Echo Request/Reply, Destination Unreachable dan Time Exceeded. Ping umumnya mengirim Echo Request dan mengukur balasan serta RTT. Traceroute memanfaatkan TTL/Hop Limit yang dinaikkan bertahap, sehingga router yang menghabiskan nilai dapat mengirim Time Exceeded. Implementasi dapat memakai UDP, ICMP atau TCP sebagai probe. Jika sebuah router tidak membalas, belum tentu paket tidak diteruskan karena kebijakan rate limit atau filtering.
+!|Menghitung packet loss probe|Loss = (jumlah dikirim − balasan) ÷ jumlah dikirim × 100%|10 probe dikirim, 8 balasan → 20% kehilangan balasan. Belum tentu 20% seluruh traffic aplikasi mengalami kehilangan yang sama.
+#|Alur saat pertama membuka situs
+Perangkat mendapat lease dari DHCP, termasuk IP, mask, gateway dan DNS. Browser meminta resolusi nama melalui resolver. Jika tujuan DNS atau server di luar subnet, host menemukan MAC gateway melalui ARP. Paket IP diteruskan router; browser membuka TCP/TLS atau QUIC sesuai layanan. ICMP dapat membantu memberi informasi kondisi jalur. Kegagalan pada setiap tahap menimbulkan gejala berbeda. Jika DHCP gagal, periksa lease; jika domain tidak terurai, periksa DNS; jika ARP tidak menemukan gateway, periksa konektivitas layer 2; jika TCP/HTTP gagal, evaluasi jalur serta aplikasi.
+@D24
+#|Apa itu protokol aplikasi dan port?
+Protokol aplikasi menetapkan format serta makna pesan antara program, misalnya HTTP untuk web dan SMTP untuk pengiriman email. Protokol transport membawa pesan melalui endpoint yang dikenali berdasarkan alamat IP dan port. Port adalah bilangan 16 bit (0–65535). Port layanan standar membantu klien menemukan layanan, tetapi administrator dapat mengubah port. Nomor port saja tidak membuktikan protokol atau keaslian layanan. Port ephemeral adalah port lokal sementara yang dipilih dari rentang konfigurasi sistem untuk koneksi klien.
+#|TCP dan UDP sebagai fondasi
+TCP memberikan aliran byte (byte stream) yang andal dan urut. TCP membangun koneksi melalui three-way handshake SYN, SYN-ACK, ACK. Sequence number menyatakan posisi byte, ACK menunjukkan sequence berikutnya yang diharapkan, retransmisi menangani kehilangan, receive window mengendalikan flow terhadap kapasitas penerima, congestion control menyesuaikan pengiriman terhadap kondisi jaringan. FIN digunakan untuk penutupan teratur dan RST untuk reset koneksi dalam kondisi tertentu. UDP memberikan datagram dengan header 8 byte, tidak mempunyai handshake atau mekanisme keandalan bawaan. Penggunaan UDP pada DNS, streaming tertentu atau QUIC bergantung kebutuhan aplikasi.
+Q|TCP three-way handshake|Client~SYN, seq=1000~Server;Server~SYN+ACK, seq=7000, ack=1001~Client;Client~ACK, seq=1001, ack=7001~Server|SYN mengonsumsi satu sequence number. Setelah tahap ini kedua sisi mengetahui initial sequence number dan koneksi terbentuk secara normal.
+!|Contoh ACK setelah mengirim data|ACK berikutnya = seq awal data + jumlah byte|TCP segmen pertama setelah handshake memakai seq 1001 dan membawa 500 byte, penerima mengakui ACK 1501 jika semua byte sampai berurutan.
+#|HTTP: struktur request dan response
+Hypertext Transfer Protocol adalah protokol pertukaran representasi resource. Request memiliki metode, target, header dan body opsional. GET mengambil representasi; HEAD meminta header tanpa body respons; POST mengirim data untuk diproses; PUT mengganti atau membuat representasi pada target menurut semantik; PATCH melakukan perubahan sebagian; DELETE meminta penghapusan asosiasi resource sesuai kebijakan. Status 2xx menunjukkan keberhasilan, 3xx pengalihan atau kondisi cache, 4xx masalah dari perspektif request, 5xx kesalahan server. Contoh 200 OK, 201 Created, 301 Moved Permanently, 401 Unauthorized (autentikasi diperlukan/gagal), 403 Forbidden, 404 Not Found, 500 Internal Server Error.
+=|Contoh HTTP konseptual|Request|Response
+:|GET /arsip HTTP/1.1|HTTP/1.1 200 OK
+:|Host: example.com|Content-Type: application/json
+:|Accept: application/json|Body: {"status":"ok"}
+HTTP pada dasarnya stateless dalam semantik permintaan: aplikasi dapat menjaga state melalui cookie, token atau session backend. HTTP/1.1 memakai framing pesan pada koneksi TCP, HTTP/2 menyediakan multiplexing stream dalam koneksi, HTTP/3 menggunakan QUIC di atas UDP. HTTP tanpa TLS tidak melindungi kerahasiaan isi terhadap pihak yang dapat mengamati jalur.
+#|HTTPS dan TLS
+HTTPS adalah HTTP melalui perlindungan TLS (atau pada HTTP/3, TLS diintegrasikan dalam QUIC). TLS menegosiasikan parameter, membentuk kunci trafik dan menyediakan autentikasi sesuai mode. Pada HTTPS biasa, server menunjukkan sertifikat, klien memvalidasi rantai sertifikat, nama layanan dan kondisi yang relevan, lalu komunikasi aplikasi dilindungi mekanisme AEAD. Sertifikat mengikat kunci publik dengan identitas menurut CA dan kebijakan; tidak membuktikan bahwa setiap isi situs aman. HTTPS dapat memakai mutual TLS dengan autentikasi klien jika dikonfigurasi.
+%|Alur HTTPS konseptual|Resolusi DNS~Temukan alamat server;Transport~Bentuk TCP atau QUIC;TLS~Negosiasi, autentikasi dan kunci trafik;HTTP~Pertukaran request/response terlindungi;Aplikasi~Evaluasi izin dan tampilkan hasil|Enkripsi jalur tidak menggantikan otorisasi aplikasi atau keamanan endpoint.
+#|FTP, FTPS dan SFTP
+FTP adalah protokol transfer berkas yang memisahkan control connection dan data connection. Control lazim memakai TCP 21. Active FTP menggunakan koneksi data yang diprakarsai server sesuai mekanisme; passive FTP membuat klien menghubungi port data yang diinformasikan server. FTP tradisional tidak mengenkripsi kredensial maupun data. FTPS adalah FTP dengan TLS; SFTP adalah protokol transfer berkas yang memakai kanal SSH, bukan FTP biasa. Penggunaan protokol harus mengikuti kebutuhan autentikasi, integritas, kerahasiaan serta kompatibilitas firewall.
+#|SSH: akses remote terlindungi
+Secure Shell menyediakan komunikasi remote melalui kanal terenkripsi, biasa TCP 22. SSH melakukan negosiasi algoritma dan pertukaran kunci, mengautentikasi server dengan host key, dan mengautentikasi pengguna melalui metode seperti public key atau password sesuai kebijakan. Host key perlu diverifikasi agar klien tidak tersambung ke server penyamar. Private key pengguna harus dijaga; public key dapat dipasang pada server sesuai prosedur. SSH dapat menyediakan shell, eksekusi perintah, forwarding atau SFTP sesuai izin.
+#|Email: SMTP, IMAP dan POP3
+SMTP mentransfer email dari client pengirim ke submission server atau antar mail server. Port TCP 25 umum untuk relay antar server, 587 untuk submission, 465 untuk submission melalui implicit TLS sesuai konfigurasi. SMTP bukan protokol utama membaca mailbox; IMAP mengakses dan menyinkronkan pesan yang disimpan server, POP3 mengambil pesan menurut aturan client. DNS MX membantu menemukan mail server tujuan. STARTTLS dapat meningkatkan koneksi yang awalnya tidak terenkripsi ketika didukung dan dinegosiasikan sesuai kebijakan. SPF menunjuk sumber pengiriman domain, DKIM memberi tanda tangan domain pada pesan, dan DMARC mengaitkan alignment serta kebijakan berdasarkan hasil autentikasi. Kontrol tersebut membantu menangani pemalsuan domain tetapi tidak menghilangkan phishing.
+%|Perjalanan email|Mail user agent~Aplikasi pengirim;Submission server~SMTP dan autentikasi;DNS MX~Temukan server penerima;Mail transfer agent~Relay SMTP;Mailbox~Simpan pesan;IMAP/POP3~Klien penerima mengakses|Proteksi antar server dan end-to-end merupakan kebutuhan berbeda.
+=|Port umum untuk persiapan SKB|Protokol|Port lazim|Fungsi
+:|HTTP|TCP 80|Web
+:|HTTPS|TCP 443 atau UDP 443 untuk HTTP/3|Web terlindungi
+:|FTP|TCP 21 kontrol; 20 pada active data klasik|Transfer FTP
+:|SSH/SFTP|TCP 22|Remote dan transfer terlindungi
+:|SMTP|TCP 25/587/465|Pengiriman email
+:|IMAP|TCP 143/993|Akses mailbox
+:|POP3|TCP 110/995|Pengambilan mailbox
+#|Diagnosis layanan dan keamanan
+Jika DNS berhasil tetapi TCP timeout, periksa listener, firewall, rute dan kehilangan paket. Jika TCP berhasil tetapi TLS gagal, periksa sertifikat, hostname, waktu, versi dan kebijakan. Jika HTTP 403, evaluasi otorisasi dan kebijakan aplikasi. Jika SMTP menolak relay, periksa autentikasi, konfigurasi serta kebijakan. Jangan menganggap port terbuka berarti layanan sah atau transport terenkripsi berarti isi aman. Prinsip minimalkan layanan yang tidak diperlukan, gunakan protokol yang sesuai, kelola secret dan pantau log.
+@D25
+#|Mengapa firewall, proxy dan VPN digunakan?
+Ketiganya membantu pengelolaan komunikasi, dengan fungsi berbeda. Firewall mengendalikan traffic menurut kebijakan; proxy bertindak sebagai perantara yang menerima dan meneruskan komunikasi di tingkat yang sesuai; VPN membentuk hubungan virtual terlindungi atau terisolasi melalui jaringan bersama sesuai teknologinya. Satu organisasi mungkin membutuhkan ketiganya, misalnya firewall membatasi jalur, reverse proxy menangani akses web dan VPN memberi akses remote terkelola.
+#|Firewall dan aturan paket
+Firewall mengevaluasi traffic berdasarkan informasi yang dapat dilihat. Packet filtering stateless memeriksa setiap paket menurut header serta aturan, tanpa mengingat state koneksi. Stateful firewall melacak aliran atau koneksi, sehingga traffic balasan yang sesuai state dapat diizinkan sesuai kebijakan. Application firewall atau next-generation firewall dapat menganalisis protokol/identitas, tergantung kemampuan serta konfigurasi. Web application firewall (WAF) berfokus pada permintaan HTTP dan ancaman aplikasi web, bukan pengganti firewall jaringan atau perbaikan kode.
+=|Contoh rule firewall berurutan|Prioritas|Sumber|Tujuan|Layanan|Aksi
+:|1|Admin|Management|TCP 22|Allow
+:|2|Staf|Web internal|TCP 443|Allow
+:|3|Established sesuai state|Sesuai koneksi|Sesuai state|Allow
+:|4|Semua|Semua|Semua|Deny
+Pada sistem first-match, rule pertama yang cocok menentukan aksi. Sistem nyata dapat memakai prioritas, zone, chain dan implicit rule berbeda. Default deny artinya akses hanya diberikan ketika diizinkan oleh kebijakan yang relevan. Egress filtering juga penting untuk mengendalikan koneksi keluar, misalnya ke layanan eksternal dari server internal.
+#|Stateful inspection dan arah traffic
+Koneksi TCP client 10.0.10.5:52000 menuju server 10.0.20.10:443 memiliki tuple alamat, port serta protokol. Firewall mengizinkan SYN jika cocok dengan rule. SYN-ACK balasan dapat dikaitkan dengan state, lalu ACK membentuk koneksi. Firewall dapat menghapus state setelah penutupan atau timeout. Untuk UDP, firewall sering melacak state semu berdasarkan traffic dan timer, bukan handshake. NAT dan firewall dapat berada pada perangkat sama tetapi mempunyai fungsi berbeda.
+Q|Koneksi melewati firewall stateful|Client~SYN menuju TCP 443~Server;Server~SYN-ACK sesuai state~Client;Client~ACK~Server;Client~Data sesuai koneksi~Server|Stateful firewall dapat memungkinkan jawaban hanya dalam konteks arus yang disetujui.
+#|Forward proxy dan reverse proxy
+Forward proxy mewakili client untuk mengakses tujuan. Ia dapat melakukan filtering URL tertentu, kebijakan akses, logging dan caching sesuai protokol serta konfigurasi. Reverse proxy mewakili server di hadapan client. Ia dapat menangani routing request, load balancing, TLS termination, caching, rate limiting dan integrasi WAF. Reverse proxy menyembunyikan sebagian topologi backend tetapi tidak otomatis mengamankan aplikasi; header identitas seperti X-Forwarded-For harus diperlakukan sesuai trust boundary. TLS termination berarti proxy membuka perlindungan TLS pada titik itu dan jalur berikutnya perlu dilindungi sesuai desain.
+%|Forward proxy|Client internal~Meminta akses;Proxy organisasi~Evaluasi kebijakan dan koneksi;Server tujuan~Memberi respons;Proxy~Kembalikan respons ke client|Tujuan biasanya berinteraksi dengan koneksi dari proxy.
+%|Reverse proxy|Client~HTTPS ke alamat layanan;Reverse proxy~Terminasi/penerusan dan pilihan backend;Backend~Menjalankan logika aplikasi;Reverse proxy~Teruskan respons|Backend sebaiknya hanya menerima jalur yang memang disetujui.
+#|VPN dan tunneling
+Virtual Private Network menyediakan hubungan virtual melalui jaringan lain. VPN site-to-site menghubungkan dua netwerk melalui gateway, sedangkan remote access menghubungkan perangkat pengguna ke jaringan atau layanan melalui endpoint VPN. Tunneling mengenkapsulasi paket asli dalam paket luar. Enkripsi/autentikasi bergantung protokol: IPsec ESP dapat melindungi paket IP, dengan IKE membantu negosiasi parameter dan kunci; VPN berbasis TLS memakai mekanisme TLS sesuai implementasi; WireGuard memakai protokol tunnel terenkripsi berbasis UDP dengan konfigurasi kunci dan peer. Remote access membutuhkan autentikasi pengguna/perangkat, kebijakan akses serta monitoring.
+E|Paket VPN site-to-site|Paket internal~10.1.0.10 → 10.2.0.20;Gateway A~Tambahkan perlindungan dan header luar;Internet~Paket luar antar gateway;Gateway B~Verifikasi/dekapsulasi;Host tujuan~Terima paket internal sesuai route|Pihak luar dapat melihat metadata header luar tertentu. Isi dilindungi menurut mekanisme VPN.
+#|Full tunnel, split tunnel dan MTU
+Full tunnel mengarahkan traffic yang dimaksud melalui VPN sehingga kebijakan organisasi dapat diterapkan pada jalur tersebut. Split tunnel hanya mengarahkan prefix atau traffic tertentu, mengurangi beban tetapi memerlukan evaluasi risiko endpoint dan routing. Enkapsulasi menambah overhead dan mengurangi payload yang dapat dikirim tanpa fragmentasi/resegmentation. Jika jalur luar MTU 1.500 B dan total overhead contoh 80 B, MTU efektif internal sekitar 1.420 B. Overhead aktual berubah menurut protokol, alamat, opsi dan mekanisme kriptografi.
+!|Perkiraan MTU internal tunnel|MTU internal ≈ MTU luar − overhead tunnel|1.500−80=1.420 byte (contoh ilustratif). Konfigurasi harus diuji terhadap protokol yang digunakan.
+#|Perbandingan dan validasi
+Firewall memilih komunikasi yang diizinkan, proxy menjadi endpoint perantara, VPN menyediakan jalur virtual. Kontrol akses pada VPN tetap harus membatasi user ke resource yang dibutuhkan. Forward proxy tidak identik NAT karena proxy dapat membuat koneksi tingkat aplikasi tersendiri. Uji aturan dengan traffic sah dan traffic yang harus ditolak, periksa state, DNS, routing, sertifikat serta log. Perhatikan waktu dan identitas karena satu IP VPN dapat berubah atau dipakai melalui pemetaan.
+@D26
+#|Apa itu IDS dan IPS?
+Intrusion Detection System (IDS) mengamati aktivitas dan menghasilkan alert ketika aturan atau analisis menemukan indikasi mencurigakan. Intrusion Prevention System (IPS) memiliki kemampuan memblokir atau mencegah traffic tertentu sesuai kebijakan, sering ditempatkan inline. Keduanya mendukung deteksi dan penanganan, tetapi satu alert bukan bukti lengkap serangan berhasil. Kemampuan dipengaruhi posisi sensor, kualitas aturan, visibilitas, enkripsi dan konteks lingkungan.
+#|NIDS, HIDS, NIPS dan HIPS
+Network-based IDS melihat traffic pada segmen jaringan, misalnya melalui TAP atau SPAN. Host-based IDS mengamati log, proses, file atau telemetry dari host. Network IPS berada pada jalur yang dapat memblokir traffic; host IPS dapat mencegah tindakan pada endpoint sesuai fungsi. EDR menyediakan telemetry serta respons endpoint dengan kemampuan yang bergantung produk. SIEM mengumpulkan, menormalisasi dan menghubungkan event beberapa sumber; bukan sekadar sensor jaringan. SOC memantau dan menjalankan triage; CSIRT mengoordinasikan respons sesuai mandat.
+%|IDS pasif|Traffic jaringan~Frame melewati segmen;TAP/SPAN~Salinan traffic;IDS~Analisis dan cocokkan aturan;Alert~Dikirim ke monitoring atau SOC|Sensor pasif tidak otomatis memblokir paket asli.
+%|IPS inline|Traffic masuk~Paket menuju tujuan;IPS~Analisis aturan dan kebijakan;Keputusan~Allow atau block;Tujuan~Terima traffic yang diizinkan|Mode fail-open/fail-closed dan kapasitas dapat memengaruhi ketersediaan.
+#|Signature, anomaly dan analisis protokol
+Signature-based detection menggunakan pola atau aturan yang cocok dengan aktivitas diketahui. Efektif untuk indikator tertentu tetapi dapat melewatkan variasi baru. Anomaly-based detection membandingkan perilaku terhadap baseline atau model; mampu menemukan penyimpangan tetapi dapat menghasilkan alert dari perubahan sah. Stateful protocol analysis menilai apakah traffic cocok dengan aturan dan keadaan protokol. Deteksi bisa memakai kombinasi metadata, isi payload, reputasi dan korelasi. Rule yang terlalu luas meningkatkan false positive; rule terlalu sempit mengurangi sensitivitas.
+#|Confusion matrix: menilai kualitas deteksi
+True Positive (TP) adalah kejadian berbahaya yang terdeteksi, False Positive (FP) aktivitas sah yang ditandai, True Negative (TN) aktivitas sah yang tidak ditandai, False Negative (FN) kejadian berbahaya yang terlewat. Precision mengukur proporsi alert yang benar; recall mengukur proporsi kejadian berbahaya yang terdeteksi; false positive rate mengukur proporsi aktivitas sah yang salah ditandai. Accuracy dapat menyesatkan bila mayoritas traffic normal.
+=|Contoh confusion matrix|Kondisi aktual|Alert|Tidak alert
+:|Berbahaya|TP = 40|FN = 10
+:|Sah|FP = 20|TN = 930
+!|Menghitung precision, recall dan FPR|Precision = TP/(TP+FP); Recall = TP/(TP+FN); FPR = FP/(FP+TN)|Precision 40/60=66,67%; recall 40/50=80%; FPR 20/950≈2,11%. Accuracy (40+930)/1000=97%, namun 10 kejadian berbahaya terlewat.
+#|Visibilitas traffic terenkripsi
+Jika traffic memakai TLS atau VPN, sensor yang tidak memiliki akses plaintext tidak dapat melihat isi aplikasi terlindungi. Metadata seperti IP, port, waktu, jumlah byte, pola koneksi dan beberapa informasi handshake sesuai protokol masih dapat memberi petunjuk. Sensor host atau titik terminasi yang diizinkan dapat menyediakan konteks tambahan. TLS interception memerlukan desain trust, otorisasi, perlindungan privasi dan manajemen sertifikat sesuai kebijakan; tidak dapat diasumsikan tersedia.
+#|Triage dan korelasi alert
+Sebuah IDS menghasilkan alert beberapa koneksi ke port administrasi. Analisis harus memeriksa sumber/tujuan, waktu, rule, frekuensi, apakah sumber memiliki kewenangan, apakah koneksi berhasil, dan log host. Aktivitas scan terjadwal bisa sah; pola yang sama dari sumber tak dikenal dapat menjadi indikasi. Prioritaskan berdasarkan nilai aset, kemungkinan insiden, dampak dan bukti. IPS blocking perlu diuji supaya tidak mengganggu transaksi sah. Dokumentasikan rule, alasan keputusan, evidence, eskalasi dan hasil tuning.
+=|Contoh sinyal dan sumber tambahan|Alert|Sumber tambahan|Data yang dicari
+:|Banyak login gagal|Log autentikasi|Akun, hasil sukses/gagal, sumber
+:|Traffic ke tujuan langka|DNS, proxy, EDR|Domain, proses, tujuan, kebutuhan sah
+:|Transfer besar|Flow data, log aplikasi|Byte, waktu, identitas dan alasan transaksi
+#|Tuning dan pemeliharaan
+Baseline berubah saat aplikasi dirilis atau jam operasional berubah. Review alert secara berkala, memperbarui rule dari sumber yang disetujui, menguji pada lingkungan yang berwenang dan mencatat pengecualian. Suppression membatasi alert yang berulang, tetapi pengecualian terlalu lebar dapat menyembunyikan kejadian penting. Sensor harus dipantau kapasitas, packet drop, sinkronisasi waktu dan status konektivitas. Pada IPS inline, rencanakan mekanisme high availability serta kebijakan kegagalan sesuai kebutuhan operasional.
+@D30
+#|Apa itu jaringan nirkabel?
+WLAN menggunakan gelombang radio untuk menghubungkan perangkat tanpa kabel pada media akses. IEEE 802.11 merupakan keluarga standar Wi-Fi. Access point (AP) menghubungkan klien Wi-Fi dengan jaringan distribusi sesuai mode. SSID merupakan nama jaringan yang diperlihatkan atau dikonfigurasi; BSSID mengidentifikasi basic service set dan pada umumnya berupa alamat MAC interface terkait. Station adalah perangkat yang berpartisipasi pada WLAN. Infrastruktur Wi-Fi dapat menggunakan beberapa AP dengan SSID yang sama untuk cakupan; roaming memindahkan asosiasi klien sesuai dukungan dan kebijakan.
+#|Frekuensi, channel, interferensi dan cakupan
+Wi-Fi sering menggunakan pita 2,4 GHz, 5 GHz dan 6 GHz pada perangkat serta wilayah yang mendukung. Channel membagi spektrum dan dapat menggunakan lebar tertentu. Pita 2,4 GHz sering lebih crowded dan memiliki lebih sedikit channel yang tidak tumpang tindih, sedangkan pita lebih tinggi memiliki karakteristik cakupan, aturan dan kapasitas berbeda. Lebar channel yang lebih besar dapat meningkatkan kapasitas dalam kondisi sesuai, tetapi meningkatkan kebutuhan spektrum. RSSI memberikan indikasi kekuatan sinyal, SNR mengukur perbandingan sinyal dan noise dalam dB. Interferensi, penghalang, jarak, daya dan antena memengaruhi kualitas.
+!|Menghitung SNR dari level dBm|SNR (dB) = level sinyal (dBm) − level noise (dBm)|Sinyal −60 dBm, noise −90 dBm → SNR 30 dB. Nilai yang makin rendah dapat membuat modulasi/laju berubah tergantung perangkat.
+#|Akses media radio dan asosiasi
+Wi-Fi menggunakan media bersama. CSMA/CA berusaha menghindari collision melalui pengecekan channel, backoff dan mekanisme acknowledgment. Berbeda dengan Ethernet switched full-duplex, klien pada channel yang sama bersaing waktu airtime. Hidden node dapat muncul ketika dua station tidak saling mendengar tetapi keduanya menjangkau AP. RTS/CTS membantu kondisi tertentu. Frame management mendukung discovery, autentikasi/asosiasi dan pengelolaan koneksi; frame control membantu operasi media; frame data membawa payload. Tahap asosiasi tidak sama dengan memperoleh alamat IP; DHCP atau konfigurasi lain terjadi setelah konektivitas yang diperlukan tersedia.
+%|Koneksi klien ke Wi-Fi|Discovery~Scan/beacon/probe;Autentikasi dan asosiasi~Pilih AP dan bentuk hubungan link;Keamanan~Pertukaran sesuai mode WPA;Konfigurasi IP~DHCP atau konfigurasi lain;Aplikasi~Akses layanan sesuai jaringan|Urutan pertukaran keamanan spesifik bergantung mode serta standar.
+#|Evolusi WEP, WPA, WPA2 dan WPA3
+WEP memakai RC4 dengan desain IV dan integritas yang memiliki kelemahan serius sehingga tidak sesuai penggunaan aman modern. WPA generasi awal memakai TKIP sebagai transisi. WPA2 menggunakan mekanisme CCMP berbasis AES dalam konfigurasi yang sesuai, dengan mode Personal maupun Enterprise. WPA3-Personal memakai SAE (Simultaneous Authentication of Equals) untuk autentikasi berbasis password, memberikan perlindungan lebih baik terhadap jenis serangan tebak password offline dibanding WPA2-Personal tradisional. WPA3-Enterprise memakai mekanisme enterprise sesuai profil. Pemilihan mode, cipher, patch dan konfigurasi perangkat sangat penting; mode transisi dapat memiliki trade-off kompatibilitas dan risiko.
+=|Perbandingan keamanan Wi-Fi|Mekanisme|Prinsip umum|Catatan
+:|WEP|RC4 dan desain lama|Kelemahan serius
+:|WPA/TKIP|Mekanisme transisi|Tidak sesuai kebutuhan modern
+:|WPA2-Personal|PSK dan CCMP bila dikonfigurasi|Kualitas passphrase penting
+:|WPA3-Personal|SAE dan proteksi sesuai standar|Mengurangi jenis serangan tebak offline tradisional
+:|Enterprise|802.1X/EAP dan autentikasi individu|Perlu validasi sertifikat serta konfigurasi
+#|Personal, Enterprise dan 802.1X
+Personal biasanya menggunakan secret bersama (PSK/password sesuai mode). Enterprise menggunakan autentikasi per identitas melalui 802.1X: supplicant pada client, authenticator pada AP/switch dan authentication server seperti RADIUS. EAP mendukung metode autentikasi berbeda. EAP-TLS menggunakan sertifikat untuk autentikasi, dengan verifikasi kepercayaan dan pengelolaan sertifikat penting. Keuntungan enterprise adalah akses dapat dikelola per akun/perangkat tanpa membagi satu secret ke seluruh pengguna. Kesalahan validasi sertifikat dapat membuat client mempercayai server penyamar.
+%|802.1X Enterprise|Supplicant~Client meminta akses;Authenticator~AP meneruskan pertukaran autentikasi;Authentication server~Validasi metode EAP;Authenticator~Terapkan hasil otorisasi;Client~Akses jaringan sesuai kebijakan|RADIUS sering digunakan antara authenticator dan server autentikasi.
+#|Ancaman dan pertahanan WLAN
+Evil twin adalah AP penyamar yang meniru jaringan asli untuk menarik client; rogue AP adalah titik akses yang tidak disetujui. Deauthentication/disassociation abuse dapat mengganggu koneksi; Protected Management Frames membantu melindungi frame management tertentu. Password lemah meningkatkan risiko akses tanpa hak. WPS tertentu memiliki risiko sesuai implementasi. MAC filtering dan hidden SSID bukan mekanisme autentikasi yang kuat karena informasi link dapat diamati atau ditiru. Gunakan konfigurasi WPA yang sesuai, kredensial unik, validasi sertifikat enterprise, patch, inventory AP, segmentasi guest dan monitoring RF. Evaluasi jangkauan radio karena sinyal dapat meluas melampaui ruang fisik yang dikendalikan.
+#|Guest network dan diagnosis
+Jaringan tamu sebaiknya berada pada zona yang tidak dapat mengakses layanan internal tanpa kebutuhan sah. Client isolation dapat membatasi komunikasi langsung antarklien sesuai implementasi. Captive portal menyajikan kebijakan/akses setelah koneksi, namun tidak otomatis menyediakan enkripsi radio. Jika client terhubung SSID tetapi tidak akses Internet, periksa asosiasi, autentikasi, DHCP, DNS, gateway, portal serta firewall. Jika koneksi lambat, cek utilisasi airtime, RSSI/SNR, channel, roaming dan kapasitas jalur uplink. Gunakan beberapa metrik serta konteks, bukan hanya indikator kuat sinyal.
+@D31
+#|Apa itu network monitoring dan packet analysis?
+Network monitoring mengumpulkan informasi tentang ketersediaan, performa, konfigurasi dan peristiwa komunikasi. Packet analysis memeriksa frame atau paket pada titik pengamatan tertentu untuk memahami protokol dan mendiagnosis aktivitas. Monitoring dapat menggunakan SNMP/telemetry untuk status interface, flow data untuk ringkasan koneksi, log firewall/DNS untuk kejadian, synthetic probe untuk ketersediaan dan capture untuk detail paket. Setiap sumber memiliki cakupan dan batas. Packet capture hanya menggambarkan traffic yang terlihat sensor, bukan otomatis seluruh jaringan.
+#|Metrik dasar: throughput, utilisation, RTT, loss dan jitter
+Throughput adalah laju data yang diamati. Utilisation membandingkan throughput terhadap kapasitas interface dengan asumsi arah dan interval pengukuran konsisten. RTT adalah waktu perjalanan bolak balik probe atau pertukaran. Packet loss mengukur bagian paket atau balasan yang hilang menurut metode. Jitter menjelaskan variasi delay dengan metode pengukuran tertentu. Error, discard dan retransmission dapat mengindikasikan gangguan yang berbeda; discard karena antrean tidak identik error fisik.
+!|Utilisasi link|Utilisation = throughput ÷ bandwidth × 100%|Pada link 100 Mbps, laju terukur 72 Mbps pada arah tertentu → 72%. Full-duplex perlu memperhatikan arah pengukuran.
+!|Menghitung throughput dari counter byte|R = Δbyte × 8 ÷ Δt|Counter naik 75 MB selama 10 detik → 75.000.000×8÷10 = 60 Mbps (satuan desimal). Perhatikan reset/wrap counter.
+#|Flow record dibanding packet capture
+Flow record merangkum traffic menurut tuple, interval, byte, paket, waktu dan field lain sesuai exporter. NetFlow dan IPFIX merupakan contoh teknologi export flow. Capture menyimpan data paket sesuai filter, snaplen, retensi dan kapasitas. Full packet capture dapat memuat konten sensitif sehingga pengumpulan harus mengikuti otorisasi dan minimisasi. SNMP/telemetry membantu status perangkat dan interface tanpa melihat setiap paket. Korelasi ketiganya dapat membantu mengetahui kapan traffic meningkat, perangkat mana yang terlibat, dan protokol apa yang digunakan.
+=|Sumber observasi|Sumber|Memuat|Kegunaan
+:|Interface counter|Byte, paket, error, discard|Kapasitas dan kondisi link
+:|Flow|5-tuple, byte, waktu|Pola antar endpoint
+:|Packet capture|Header/payload yang terlihat|Analisis detail komunikasi
+:|DNS/firewall log|Query, keputusan, waktu|Korelasi tujuan dan kebijakan
+:|EDR/host log|Proses, akun, event|Konteks aktivitas endpoint
+#|Membaca paket secara bertahap
+Capture Ethernet dapat memperlihatkan source dan destination MAC, EtherType. Header IPv4 memperlihatkan alamat, TTL, protocol dan panjang. Header TCP berisi port, sequence, ack, flags, window dan informasi lain; UDP berisi port, panjang dan checksum. Aplikasi mungkin dapat diidentifikasi dari decoding payload atau metadata, tetapi port sendiri bukan bukti. Jika titik capture berada sebelum NAT, alamat berbeda dari sisi sesudah NAT. Perbedaan timestamp, retransmisi, packet offloading dan capture packet drop dapat memengaruhi interpretasi.
+E|Bedah paket sintetis|Ethernet~MAC A → MAC gateway, IPv4 EtherType;IPv4~10.0.1.10 → 198.51.100.20, TTL 64;TCP~51000 → 443, SYN, seq 1000;Payload~Tidak ada data aplikasi dalam SYN contoh|Dari header terlihat percobaan koneksi. Belum membuktikan bahwa TLS atau HTTP berhasil.
+#|Analisis koneksi TCP sintetis
+Perhatikan rekaman berikut. SYN pertama tidak diikuti SYN-ACK selama satu detik, lalu client mengirim ulang SYN. Setelah jawaban, handshake selesai dan traffic aplikasi muncul. Retransmisi SYN dapat berkaitan dengan paket hilang, policy, server tidak siap atau capture tidak melihat jawaban. Untuk menyimpulkan sebab, korelasikan kedua sisi, log firewall dan metric jalur.
+=|Trace sintetis|Waktu (s)|Arah|Flag/sequence|Interpretasi
+:|0,000|Client → Server|SYN seq 1000|Inisiasi
+:|1,000|Client → Server|SYN seq 1000|Retransmisi contoh
+:|1,040|Server → Client|SYN-ACK ack 1001 seq 7000|Jawaban terlihat
+:|1,041|Client → Server|ACK ack 7001|Handshake lengkap
+:|1,055|Client → Server|PSH/ACK payload|Data aplikasi mulai
+!|Perkiraan RTT handshake sukses|RTT ≈ waktu SYN-ACK − waktu SYN ulang|1,040−1,000 = 0,040 s = 40 ms dari titik capture contoh. Delay aplikasi lebih besar dapat berasal dari tahap lain.
+#|Filter tampilan dan capture
+Wireshark menyediakan display filter untuk memilih paket yang tampil (misalnya ip.addr == 192.0.2.10, tcp.port == 443, dns, tcp.flags.syn == 1), sedangkan capture filter memilih traffic saat pengambilan dan memiliki sintaks berbeda yang lazim berkaitan dengan libpcap (contoh host 192.0.2.10, tcp port 443). Display filter tidak menghapus paket yang sudah tertangkap. Gunakan filter sesuai tujuan dan kewenangan; filter terlalu sempit dapat menyembunyikan bukti hubungan lain.
+#|Contoh investigasi traffic mencurigakan
+Log memperlihatkan host staf mengirim 500 MB ke satu tujuan eksternal pada pukul 02.00. Ini merupakan anomali terhadap baseline, bukan bukti otomatis eksfiltrasi. Periksa apakah aktivitas backup dijadwalkan, proses pemilik koneksi, domain DNS, flow sebelum/sesudah NAT, identitas akun, serta log aplikasi. Tentukan apakah tujuan sesuai kebijakan dan apakah ada keberhasilan upload. Jika TLS digunakan, isi payload umumnya tidak terlihat sensor jaringan tanpa mekanisme akses yang sah; bukti endpoint dan log aplikasi menjadi penting. Simpan rekaman asli, catat waktu dan zona, filter yang dipakai, lokasi sensor, checksum berkas bukti serta serah terima sesuai prosedur.
+#|Membaca log dan menghasilkan kesimpulan
+Mulai dari hipotesis yang dapat diuji dan batas waktu kejadian. Normalisasi timestamp ke zona yang konsisten. Hubungkan tuple, session ID serta host berdasarkan log NAT dan DHCP jika alamat dinamis. Bedakan observasi langsung (jumlah paket, status code, alamat) dari interpretasi (diduga scan, dugaan credential abuse). Verifikasi dengan sumber lain sebelum menetapkan kesimpulan. Setelah tindakan mitigasi, ukur ulang metrik dan transaksi normal; simpan hasil untuk laporan. Monitoring yang baik mengurangi waktu deteksi dan memberi bukti yang dapat ditelusuri.
