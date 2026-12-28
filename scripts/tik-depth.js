@@ -3,12 +3,21 @@ const path = require('node:path')
 
 const chapters = new Map()
 let blocks
-for (const line of ['tik-depth.txt', 'computer-depth.txt'].map(file => fs.readFileSync(path.join(__dirname, file), 'utf8').replace(/^\uFEFF/, '')).join('\n').split(/\r?\n/)) {
+for (const line of ['tik-depth.txt', 'computer-depth.txt', 'computer-deeper.txt'].map(file => fs.readFileSync(path.join(__dirname, file), 'utf8').replace(/^\uFEFF/, '')).join('\n').split(/\r?\n/)) {
   if (!line.trim()) continue
   const [kind, title, ...fields] = line.split('|')
   if (kind.startsWith('@')) {
-    blocks = []
-    chapters.set(kind.slice(1), blocks)
+    const id = kind.slice(1)
+    if (title) {
+      const chapter = chapters.get(id)
+      const anchor = chapter.findIndex(block => block.kind === 'text' && block.title === title)
+      if (anchor < 0) throw Error('Missing anchor: ' + id + ' ' + title)
+      blocks = []
+      chapter.splice(anchor, 0, blocks)
+    } else {
+      blocks = []
+      chapters.set(id, blocks)
+    }
   } else if (kind === '#') {
     blocks.push({ kind: 'text', title, body: '' })
   } else if (kind === ':') {
@@ -28,4 +37,5 @@ for (const line of ['tik-depth.txt', 'computer-depth.txt'].map(file => fs.readFi
     current.body += (current.body ? '\n\n' : '') + line
   }
 }
+for (const [id, chapter] of chapters) chapters.set(id, chapter.flat())
 module.exports = chapters

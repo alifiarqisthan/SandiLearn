@@ -1,0 +1,230 @@
+@D06|Model input, proses, output dan penyimpanan
+#|Dari kebutuhan menghitung sampai komputer stored-program
+Sistem komputer berkembang karena manusia membutuhkan perhitungan yang cepat, akurat dan dapat diulang. Mesin hitung mekanis mengolah besaran melalui mekanisme fisik, sedangkan komputer elektronik memakai keadaan listrik. Komputer yang diprogram dengan pengaturan rangkaian memerlukan perubahan fisik untuk pekerjaan baru. Stored-program menyimpan instruksi seperti data sehingga mesin dapat menjalankan banyak jenis pekerjaan secara otomatis. Pada tingkat konsep, komputer modern memerlukan representasi digital, logika, memori, unit eksekusi, dan cara mengendalikan urutan operasi.
+#|Bagaimana rangkaian fisik menghasilkan logika digital?
+Transistor adalah komponen semikonduktor yang dapat mengendalikan aliran arus. Pada rangkaian digital CMOS, transistor MOSFET disusun untuk membentuk gerbang yang menghasilkan level tegangan tertentu berdasarkan input. Sebuah bit menyatakan salah satu dari dua keadaan logika. Tegangan nyata tidak harus tepat suatu nilai tunggal: perangkat menetapkan rentang LOW dan HIGH dan wilayah yang tidak dijamin. Sifat ini membantu membuat operasi digital andal meskipun ada gangguan kecil.
+Gerbang NOT membalik input. AND menghasilkan 1 hanya jika kedua input 1; OR menghasilkan 1 jika ada minimal satu input 1; XOR menghasilkan 1 apabila pasangan bit berbeda. Gerbang NAND adalah NOT dari AND dan dapat dipakai menyusun fungsi logika lain. Rangkaian kombinasi menghasilkan keluaran berdasarkan input saat ini. Rangkaian sekuensial menyimpan keadaan, misalnya flip-flop yang menjadi dasar sejumlah register.
+=|Gerbang logika dua input|A|B|AND|OR|XOR|NAND
+:|0|0|0|0|0|1
+:|0|1|0|1|1|1
+:|1|0|0|1|1|1
+:|1|1|1|1|0|0
+%|Dari komponen menjadi CPU|Transistor~Kendalikan arus;Gerbang~Hitung fungsi Boolean;Rangkaian kombinasi~Rangkaikan operasi aritmetika dan seleksi data;Flip-flop/register~Pertahankan keadaan;Unit eksekusi~Gabungkan operasi sesuai instruksi|Komponen dasar yang kecil dapat digabung menjadi rangkaian dengan fungsi lebih kompleks.
+#|ALU dan penjumlahan dari gerbang logika
+Half adder menjumlahkan dua bit A dan B. Hasilnya terdiri atas Sum dan Carry. Sum = A XOR B; Carry = A AND B. Jika A=B=1, Sum=0, Carry=1, sehingga hasil 10₂. Full adder menambahkan juga carry dari posisi yang lebih rendah: Sum = A XOR B XOR Cin dan Cout = (A AND B) OR (Cin AND (A XOR B)). Rangkaian beberapa full adder dapat menjumlahkan bilangan multi-bit. ALU menggabungkan operasi aritmetika, logika, pergeseran bit dan pembandingan sesuai desain. Unit khusus menangani operasi lain seperti floating-point.
+!|Contoh penjumlahan oleh ALU|A = 0111₂; B = 0011₂; A+B = 1010₂|Dari kanan ke kiri: 1+1 menghasilkan 0 carry 1; 1+1+1 menghasilkan 1 carry 1; 1+0+1 menghasilkan 0 carry 1; 0+0+1 menghasilkan 1. Hasil 10₁₀.
+@D06|Lebar alamat dan performa prosesor
+#|ISA, instruksi mesin, assembly dan bahasa pemrograman
+ISA (Instruction Set Architecture) adalah kontrak antara perangkat lunak dan prosesor. ISA menentukan instruksi, format instruksi, mode pengalamatan, jenis register, ukuran operand, dan aturan mengenai hasil operasi. Instruksi mesin tersusun dari bit; opcode menyatakan operasi, operand menunjuk register, nilai langsung atau lokasi sesuai format. Assembly menyediakan bentuk mnemonik agar manusia dapat membaca instruksi. Assembler menerjemahkannya menjadi kode mesin. Compiler dapat menerjemahkan kode bahasa tingkat tinggi menjadi kode mesin atau bentuk perantara yang kemudian dijalankan; interpreter menjalankan program menurut mekanismenya.
+=|Contoh instruksi konseptual dengan register R1 dan R2|Instruksi|Operasi|Hasil
+:|LOAD R1, [100]|Baca isi memori di alamat 100|R1 menerima 12
+:|LOAD R2, [104]|Baca isi memori di alamat 104|R2 menerima 7
+:|ADD R3, R1, R2|Jumlahkan kedua register|R3 menjadi 19
+:|STORE [108], R3|Tulis hasil ke memori|Alamat 108 berisi 19
+:|HALT|Hentikan contoh eksekusi|Tidak ada instruksi berikutnya
+Nama instruksi di atas adalah pseudo-assembly untuk pembelajaran. Berbagai ISA menggunakan format dan nama berbeda. Instruction pointer mengarahkan pengambilan instruksi; control unit memilih operasi; register dan jalur data membawa operand. Jika instruksi bercabang, alamat berikutnya dapat berubah dari urutan biasa.
+#|RISC, CISC, x86 dan ARM
+RISC (Reduced Instruction Set Computer) menekankan instruksi yang relatif teratur dan model load/store yang memisahkan banyak operasi memori dari operasi ALU. CISC (Complex Instruction Set Computer) memiliki instruksi lebih beragam dan dapat menggabungkan operasi pada tingkat ISA. Klasifikasi tidak secara otomatis menentukan performa. Prosesor modern dapat memakai decoding ke micro-operations, pipeline, eksekusi spekulatif dan teknik optimalisasi lain.
+x86 berkembang dari keluarga ISA x86 dan x86-64 untuk dukungan eksekusi 64-bit. ARM merupakan keluarga arsitektur yang meliputi berbagai profil dan ISA, seperti AArch64. x86 sering dikaitkan dengan CISC dan ARM dengan RISC. Kompatibilitas aplikasi bergantung pada ISA, ABI (aturan interaksi biner), OS, library dan format executable. Emulasi atau translasi biner dapat membantu menjalankan kode lintas ISA dengan konsekuensi performa dan keterbatasan.
+=|Perbandingan konseptual ISA|Aspek|RISC|CISC
+:|Format instruksi|Cenderung lebih teratur|Bervariasi menurut instruksi
+:|Akses memori|Umumnya load/store|Dapat terintegrasi pada instruksi tertentu
+:|Contoh keluarga|ARM, RISC-V|x86
+:|Kinerja aktual|Bergantung implementasi dan workload|Bergantung implementasi dan workload
+#|Clock, pipeline dan bottleneck
+Clock menyediakan referensi waktu bagi rangkaian sinkron. Siklus clock memungkinkan elemen keadaan menangkap hasil pada saat yang ditentukan. Pipeline membagi pekerjaan menjadi tahap yang dapat ditempati instruksi berbeda secara bersamaan. Misalnya lima instruksi dengan lima tahap yang masing-masing memerlukan satu siklus, tanpa tumpang tindih memerlukan 25 siklus. Pipeline ideal memerlukan 9 siklus (5+5−1). Instruksi pertama tetap menyelesaikan lima tahap, tetapi throughput meningkat setelah pipeline penuh.
+!|Pipeline ideal|Siklus = k + n − 1; speedup = (k × n) ÷ (k+n−1)|k=5 tahap, n=5 instruksi. 9 siklus, speedup 25÷9 ≈ 2,78. Asumsi tiap tahap berdurasi sama tanpa stall.
+Data hazard terjadi ketika instruksi membutuhkan hasil yang belum tersedia; control hazard ketika jalur eksekusi bergantung pada cabang; structural hazard ketika sumber daya diperlukan bersamaan. Forwarding, stall dan branch prediction membantu menangani kondisi tersebut. Prediksi salah dapat membuang pekerjaan spekulatif. Superscalar memungkinkan lebih dari satu instruksi atau micro-operation diproses pada sumber daya yang tersedia. Performa aktual tetap dipengaruhi dependensi instruksi, memori dan workload.
+=|Ilustrasi pipeline ideal lima instruksi|Instruksi|1|2|3|4|5|6|7|8|9
+:|I1|F|D|E|M|W|—|—|—|—
+:|I2|—|F|D|E|M|W|—|—|—
+:|I3|—|—|F|D|E|M|W|—|—
+:|I4|—|—|—|F|D|E|M|W|—
+:|I5|—|—|—|—|F|D|E|M|W
+F = Fetch, D = Decode, E = Execute, M = Memory access, W = Write-back. Tiap kolom adalah satu siklus; beberapa tahap berjalan bertumpang tindih.
+#|Interrupt, exception dan DMA
+Interrupt adalah pemberitahuan kepada CPU untuk menangani kejadian, misalnya perangkat menyelesaikan I/O atau timer mengirim sinyal. Exception muncul sehubungan dengan instruksi yang dijalankan, misalnya pembagian nol atau page fault. CPU menyimpan keadaan yang diperlukan, beralih ke handler yang ditentukan OS, kemudian dapat melanjutkan eksekusi atau mengambil tindakan lain. Mekanisme persis bergantung arsitektur.
+Polling membuat CPU aktif memeriksa keadaan perangkat; interrupt dapat mengurangi pemeriksaan berulang. DMA (Direct Memory Access) memungkinkan pengendali perangkat memindahkan data antara perangkat dan memori tanpa CPU harus menyalin tiap unit secara langsung. CPU/driver menyiapkan transfer, perangkat bekerja, dan notifikasi menandai penyelesaian. IOMMU dapat membatasi pemetaan alamat yang boleh diakses oleh perangkat DMA sesuai konfigurasi, penting untuk isolasi.
+%|Contoh I/O dengan interrupt dan DMA|Aplikasi~Meminta baca berkas;OS dan driver~Siapkan buffer serta transfer;Pengendali~Pindahkan data ke memori;Interrupt~Beritahu CPU ketika transfer selesai;OS~Bangunkan pekerjaan dan kembalikan hasil|CPU dapat menjalankan pekerjaan lain ketika menunggu I/O.
+@D07|SSD, HDD, media optik dan satuan performa
+#|Bagaimana memori fisik menyimpan bit?
+Pada DRAM, sel umumnya menggunakan transistor dan kapasitor. Muatan memberi representasi bit, namun bocor seiring waktu sehingga data harus direfresh. Akses DRAM melibatkan aktivasi baris, pemilihan kolom dan pengiriman data melalui pengendali. SRAM memakai rangkaian bistabil yang mempertahankan keadaan selama diberi daya. Flash NAND menyimpan keadaan melalui perubahan muatan pada sel tertentu; sel multilevel menyatakan beberapa bit melalui beberapa rentang keadaan. Semakin banyak tingkat per sel, ada trade-off dalam performa, ketahanan dan penanganan kesalahan.
+#|Mengapa cache memiliki beberapa tingkat?
+Register menyimpan operand eksplisit ISA. Cache L1 biasanya dekat dengan core dan dapat terpisah untuk instruksi serta data; L2 dan L3 biasanya lebih besar dan mempunyai latensi berbeda, dengan organisasi yang bergantung desain. Cache terdiri atas line, tag dan informasi validitas. Tag membantu memeriksa apakah alamat yang diminta berada pada line cache. Mapping menentukan lokasi line pada cache: direct-mapped memetakan ke satu tempat, set-associative ke beberapa tempat dalam set, fully associative dapat menempatkan pada sembarang line secara konseptual. Replacement policy memilih line yang diganti ketika ruang diperlukan.
+Write-through menulis perubahan ke tingkat berikutnya ketika cache ditulis, sementara write-back mengelola perubahan di cache hingga diperlukan penulisan balik. Dirty bit menandai line yang telah berubah pada model write-back. Data cache berbeda dari backup karena cache menyimpan salinan sementara untuk performa. Cache juga dapat menimbulkan pola waktu yang menjadi indikator side channel; mitigasi tergantung perangkat, sistem operasi dan implementasi perangkat lunak.
+=|Urutan akses memori ilustratif|Tingkat|Latensi contoh|Fungsi
+:|L1|1 ns|Data dekat core
+:|L2|4 ns|Cache lebih besar
+:|RAM|80 ns|Memori kerja utama
+:|SSD|100 μs|Penyimpanan nonvolatil
+Angka merupakan ilustrasi untuk memahami orde besaran, bukan spesifikasi perangkat. Satu mikrodetik sama dengan 1.000 nanodetik. Karena itu cache hit sangat penting bagi workload yang sering mengakses memori.
+!|AMAT dengan dua tingkat|T = t₁ + m₁ × (t₂ + m₂ × t_mem)|L1=1 ns, miss L1=5%, L2 tambahan=4 ns, miss L2 lokal=20%, RAM tambahan=80 ns → 1+0,05×(4+0,2×80)=2 ns.
+#|ECC, channel dan bandwidth RAM
+Error-correcting code (ECC) menambahkan informasi redundan agar kelas kesalahan tertentu dapat dideteksi atau dikoreksi; dukungan tergantung platform, modul dan pengendali. Contoh umum SECDED dapat mengoreksi kesalahan satu bit dan mendeteksi kesalahan dua bit dalam unit kode sesuai konstruksi. Memory channel menyediakan jalur data independen antara pengendali memori dan modul. DDR mentransfer data pada dua sisi clock I/O. Laju transfer sering dinyatakan MT/s (juta transfer per detik) sehingga harus dibedakan dari frekuensi clock.
+!|Bandwidth teoritis RAM|Bandwidth = MT/s × 10⁶ × lebar data (bit) ÷ 8 × jumlah channel|DDR dengan 3.200 MT/s, lebar 64 bit dan 2 channel → 3.200×10⁶×8×2 = 51,2 GB/s teoritis. Overhead dan pola akses menurunkan bandwidth aktual.
+@D07|RAID, backup, dan perlindungan media
+#|NAND flash, TRIM dan ketahanan SSD
+NAND menyusun page untuk baca/tulis dan block yang lebih besar untuk penghapusan. Karena pengubahan isi tertentu memerlukan penghapusan pada level block, Flash Translation Layer memetakan alamat logis host ke lokasi fisik dan mengelola garbage collection. Wear leveling menyebarkan siklus program/erase pada sel. TRIM memberi tahu perangkat bahwa blok logis tidak lagi digunakan sehingga perangkat dapat mengelola ruang sesuai implementasinya. Over-provisioning menyediakan kapasitas cadangan untuk pengelolaan internal. Akibatnya, penghapusan data dan pengambilan bukti pada SSD berbeda dari HDD.
+!|Perkiraan write amplification|WA = byte yang ditulis ke NAND ÷ byte yang ditulis host|Jika host menulis 10 GB dan pengelolaan internal menyebabkan 15 GB ditulis fisik, WA=1,5. Nilai bergantung pola workload, kondisi drive dan pengendali.
+#|RAID dan dampak kegagalan secara bertahap
+RAID 0 menyebar blok ke beberapa drive untuk menggabungkan kapasitas; kehilangan satu drive dapat merusak data susunan. RAID 1 menyimpan salinan cermin; dengan dua drive sama besar, kapasitas usable setara satu drive. RAID 5 menyebar data serta parity; RAID 6 memakai dua informasi parity sehingga menoleransi dua drive gagal sesuai desain. RAID 10 menggabungkan pasangan mirror dan striping; kemampuan bertahan dari beberapa kegagalan bergantung pada pasangan yang terkena.
+=|Kapasitas empat drive 2 TB (asumsi drive sama)|Level|Kapasitas nominal|Redundansi
+:|RAID 0|8 TB|Tidak ada
+:|RAID 1 (empat cermin)|2 TB|Salinan beberapa drive
+:|RAID 5|6 TB|Satu drive
+:|RAID 6|4 TB|Dua drive
+:|RAID 10|4 TB|Satu drive per pasangan
+Saat satu drive pada RAID 5 gagal, data dapat direkonstruksi dari drive lain dan parity. Rebuild meningkatkan beban I/O, menghabiskan waktu dan mempunyai risiko jika drive tambahan gagal. Backup terpisah yang diuji tetap dibutuhkan untuk insiden seperti kerusakan logis, penghapusan atau serangan.
+@D09|Windows dan Linux
+#|Jenis sistem operasi dan desain kernel
+OS dapat diklasifikasikan menurut lingkungan dan tujuan. Batch OS menjalankan pekerjaan tanpa interaksi terus-menerus; time-sharing memberikan bagian waktu kepada banyak pengguna atau pekerjaan; real-time OS dirancang agar tanggapan memenuhi batas waktu tertentu; embedded OS disesuaikan dengan perangkat khusus; desktop/server OS menyediakan layanan interaktif dan jaringan yang lebih umum. Hard real-time memiliki deadline yang harus dipenuhi, sedangkan soft real-time mengizinkan penurunan kualitas bila deadline sesekali terlewati.
+Kernel monolithic menempatkan banyak layanan inti di ruang kernel; microkernel memindahkan lebih banyak layanan ke proses terpisah dan berkomunikasi melalui mekanisme pesan; hybrid kernel menggabungkan pendekatan desain tertentu. Linux umumnya kernel monolithic modular, dan Windows NT sering dijelaskan sebagai kernel hybrid. Model menentukan hubungan komponen dan trade-off komunikasi, fault isolation serta performa. Driver yang bekerja di kernel dapat memiliki akses istimewa; pemindahan layanan tertentu ke user space dapat membantu membatasi dampak kegagalan.
+#|Dari power on menuju desktop
+CPU mulai menjalankan firmware setelah reset sesuai mekanisme platform. Firmware melakukan inisialisasi dasar dan memilih perangkat atau jalur boot. Pada UEFI dengan GPT, boot manager dapat memilih executable dari EFI System Partition. Bootloader menyiapkan kernel serta parameter yang dibutuhkan. Linux dapat memakai initramfs untuk menyediakan lingkungan awal, memuat driver dan menemukan root filesystem; systemd atau init lain kemudian memulai layanan. Windows Boot Manager dan Windows loader memulai kernel serta komponen yang dibutuhkan, dilanjutkan layanan dan sesi pengguna. Secure Boot memeriksa kepercayaan komponen boot sesuai rantai dan kebijakan platform.
+%|Boot sebagai rantai dependensi|Firmware~Inisialisasi perangkat;Boot manager~Pilih executable boot;Loader~Muat kernel dan parameter;Kernel~Inisialisasi memori, proses dan driver;Init/services~Jalankan layanan;Login~Mulai sesi pengguna|Kegagalan di setiap tahap dapat menghasilkan gejala berbeda; pemeriksaan perlu mengikuti urutan tersebut.
+#|System call, mode privilege dan API
+API adalah kontrak pemanggilan fungsi perangkat lunak; system call merupakan mekanisme untuk meminta layanan kernel. Fungsi library dapat mengerjakan operasi di user space saja atau meneruskan permintaan melalui system call. Contoh membaca berkas: aplikasi membuka path, OS memeriksa izin dan mengembalikan handle atau file descriptor; read meminta data; close melepas descriptor. Kernel menangani pemetaan path, file system, perangkat dan buffer. Sistem operasi memvalidasi pointer serta ukuran agar aplikasi tidak bebas mengakses memori kernel.
+=|Tahap membaca file melalui OS|Tindakan|Fungsi
+:|Open|Resolusi path dan pemeriksaan izin
+:|Read|Ambil byte melalui cache atau perangkat
+:|Use|Aplikasi memakai data pada ruang alamatnya
+:|Close|Lepaskan referensi dan sumber daya
+@D09|Identitas, hak istimewa dan layanan
+#|Proses konfigurasi dan manajemen paket
+Package manager mengelola pemasangan, penghapusan, dependency dan pembaruan komponen. Pada distribusi Debian/Ubuntu, apt bekerja dengan repositori paket dan metadata; rpm/dnf digunakan pada keluarga distribusi lain. Windows memakai berbagai mekanisme distribusi, misalnya Windows Update dan installer berbasis paket. Pembaruan harus diverifikasi melalui sumber serta mekanisme kepercayaan yang ditetapkan. Komponen dari sumber tak dikenal memperbesar risiko supply chain.
+Pada Linux, layanan sering dimodelkan sebagai unit systemd. Dependency menentukan urutan atau kebutuhan antarunit; status active belum tentu menandakan bahwa seluruh fungsi layanan sehat. Pada Windows, Service Control Manager mengatur startup serta status service. Bedakan status proses dengan kesehatan aplikasi: sebuah service dapat berjalan tetapi gagal berkomunikasi dengan database. Log, pemeriksaan port, dan uji transaksi membantu diagnosis.
+#|Sistem operasi dalam jaringan
+Socket adalah endpoint komunikasi yang dikelola OS. Aplikasi memakai API socket untuk mengikat alamat, mendengarkan koneksi, menghubungi endpoint lain dan mengirim data. Kernel menangani protokol yang relevan, buffer dan pengiriman melalui driver jaringan. Alamat IP mengenali interface atau endpoint dalam konteks IP; port mengidentifikasi endpoint transport. Firewall host dapat membatasi koneksi berdasarkan kebijakan. Pada Linux, ss dapat menunjukkan socket; pada Windows, Get-NetTCPConnection membantu melihat koneksi TCP. Aktivitas jaringan yang sah harus dibandingkan dengan fungsi yang memang diperlukan.
+%|Dari aplikasi ke jaringan|Aplikasi~Meminta koneksi socket;Kernel~Tangani protokol dan buffer;Firewall~Evaluasi kebijakan lalu lintas di hook relevan;Driver~Serahkan data ke network adapter;Jaringan~Frame diteruskan ke perangkat lain|Alur konseptual; urutan mekanisme persis bergantung pada sistem dan jenis lalu lintas.
+@D10|Scheduler dan context switch
+#|Struktur proses di dalam kernel
+Kernel menyimpan informasi setiap proses untuk mengelola eksekusinya, sering dijelaskan dengan istilah Process Control Block (PCB). Informasi ini termasuk PID, status, data penjadwalan, konteks register, pemetaan memori, informasi identitas dan referensi sumber daya. Struktur sesungguhnya berbeda antar OS. Ketika proses melakukan system call dan menunggu I/O, scheduler dapat menjadwalkan pekerjaan lain. Ketika event selesai, proses dapat kembali ready; ready artinya siap berjalan, bukan sedang menggunakan CPU.
+Parent process dapat membuat child. Pada Unix, fork() menyediakan proses baru dengan keadaan awal yang terkait parent; copy-on-write memungkinkan halaman dibagi sebelum perubahan. exec() mengganti program yang dijalankan dalam proses tanpa menciptakan PID baru pada model POSIX. wait() memungkinkan parent mengumpulkan status child. Zombie berarti child telah selesai namun statusnya belum dikumpulkan; orphan berarti parent selesai lebih dulu dan penanganannya diatur OS. Pada Windows, CreateProcess membentuk proses serta thread awal dengan mekanisme berbeda.
+#|IPC: bagaimana proses saling bertukar informasi?
+Inter-process communication (IPC) memberi cara berkomunikasi antar ruang alamat yang terpisah. Pipe mengalirkan data antara endpoint; message queue mengirim pesan terstruktur; shared memory memungkinkan beberapa proses memetakan area memori yang sama melalui mekanisme sah; socket menghubungkan proses lokal atau lintas jaringan. Shared memory memerlukan sinkronisasi agar pembaruan terkoordinasi. Signal atau event membantu memberi notifikasi.
+=|Mekanisme IPC|Mekanisme|Ciri|Contoh penggunaan
+:|Pipe|Stream byte antara endpoint|Hubungkan keluaran dan masukan program
+:|Message queue|Pesan melalui antrean|Pekerja memproses tugas
+:|Shared memory|Area memori bersama|Pertukaran data besar
+:|Socket|Endpoint komunikasi|Aplikasi klien dan server
+#|Penjadwalan preemptive dan non-preemptive
+Non-preemptive scheduling memberi proses CPU sampai selesai burst atau melepaskan CPU melalui kondisi tertentu. Preemptive scheduling memungkinkan scheduler menghentikan sementara pekerjaan ketika waktu habis atau pekerjaan prioritas lain harus berjalan. Response time mengukur waktu sejak permintaan tiba sampai pertama mendapat respons atau CPU sesuai definisi soal; waiting time mengukur total waktu menunggu ready queue; turnaround mengukur waktu hingga selesai. Starvation terjadi saat suatu pekerjaan terus tertunda; aging dapat meningkatkan prioritas pekerjaan yang lama menunggu.
+!|Tiga ukuran scheduler|Turnaround = C−A; Response = S−A; Waiting = Turnaround−Burst|C waktu selesai, A waktu tiba, S waktu pertama berjalan. Rumus waiting terakhir mengasumsikan satu burst CPU tanpa waktu tunggu I/O.
+@D10|Race condition, deadlock dan keamanan memori
+#|Stack, heap, code dan data
+Dalam ruang alamat proses terdapat bagian code untuk instruksi executable, data untuk variabel global/static, heap untuk alokasi dinamis, dan stack untuk frame panggilan, alamat kembali serta variabel tertentu. Stack biasanya dikelola berdasarkan urutan pemanggilan; heap dikelola allocator. Pemetaan pustaka serta file juga dapat berada dalam ruang virtual. Lokasi dan arah pertumbuhan berbeda antar arsitektur serta OS.
+%|Ketika fungsi dipanggil|Caller~Siapkan argumen sesuai ABI;Call~Pindahkan alur ke fungsi;Stack frame~Simpan konteks dan variabel yang diperlukan;Execute~Fungsi mengolah data;Return~Kembali sesuai alamat dan konvensi|Register juga dapat memuat parameter dan hasil sesuai ABI; stack bukan satu-satunya media.
+#|TLB dan biaya penerjemahan alamat
+Page table dapat bertingkat agar ruang alamat besar tidak membutuhkan tabel penuh untuk seluruh kemungkinan alamat. TLB menyimpan pemetaan yang baru atau sering dipakai. TLB hit dapat menghindari page table walk; TLB miss dapat memerlukan akses tabel sebelum akses target. TLB miss berbeda dengan page fault: pemetaan mungkin valid dan resident namun belum ada dalam TLB. Jika ukuran page 4 KiB = 2¹² byte, 12 bit terbawah alamat virtual merupakan offset. Dalam model alamat virtual 32-bit, 20 bit sisanya menyatakan VPN sebelum pembagian tingkat page table.
+!|Jumlah halaman ruang virtual teoritis|N = ruang alamat ÷ ukuran page|2³² ÷ 2¹² = 2²⁰ = 1.048.576 halaman. Implementasi memakai struktur bertingkat agar alokasi tabel menyesuaikan pemetaan.
+#|Page replacement dan contoh hitung
+Ketika frame penuh dan halaman baru perlu dimuat, kebijakan replacement menentukan korban. FIFO mengganti halaman yang paling lama masuk, LRU memilih halaman yang paling lama tidak digunakan, Optimal memilih halaman yang paling lama baru akan diperlukan (pembanding teoretis yang memerlukan pengetahuan masa depan). Implementasi nyata sering memakai pendekatan perkiraan. Contoh akses halaman 1, 2, 3, 1, 4 dengan tiga frame: tiga halaman pertama fault; akses 1 adalah hit; akses 4 menyebabkan fault. FIFO mengganti 1 karena paling lama masuk, LRU mengganti 2 karena paling lama tidak diakses dalam urutan ini.
+=|Simulasi tiga frame|Referensi|FIFO|LRU|Kejadian
+:|1|1,-,-|1,-,-|Fault
+:|2|1,2,-|1,2,-|Fault
+:|3|1,2,3|1,2,3|Fault
+:|1|1,2,3|1,2,3|Hit
+:|4|4,2,3|1,4,3|Fault
+#|Contoh race condition dan penanganan
+Dua thread berbagi counter=0. Thread A membaca 0, thread B membaca 0, A menghitung 1 dan menyimpan 1, B menghitung 1 dan menyimpan 1. Hasil akhir 1 padahal ada dua increment. Ini lost update. Mutex mengelilingi critical section sehingga thread lain menunggu sebelum membaca dan mengubah counter. Atomic increment dapat menyediakan jaminan operasi tersebut tanpa interleaving yang merusak. Deadlock berbeda: thread A memegang lock X dan menunggu Y, thread B memegang Y dan menunggu X. Urutan global pengambilan lock dapat mencegah circular wait pada desain tersebut.
+%|Lost update pada dua thread|A baca~counter 0;B baca~counter 0;A tulis~counter 1;B tulis~counter 1;Hasil~Satu pembaruan hilang|Dengan mutex, B baru membaca setelah A menyelesaikan critical section, sehingga nilai akhir menjadi 2.
+@D11|Metadata, direktori, blok dan inode
+#|Sektor, blok, partisi dan tabel partisi
+Sektor merupakan satuan alamat tingkat perangkat; ukuran logical sector dan physical sector dapat berbeda. File system memilih unit alokasi yang dapat berisi beberapa sektor. Partition table menjelaskan pembagian perangkat menjadi area logis. MBR menggunakan struktur tabel partisi tradisional dengan batas tertentu, sedangkan GPT menggunakan GUID dan menyediakan salinan struktur tabel beserta mekanisme pemeriksaan integritas. UEFI umum dipasangkan dengan GPT untuk boot modern, tetapi kompatibilitas bergantung platform dan OS.
+#|Bagaimana OS menemukan isi dokumen?
+Ketika aplikasi membuka /home/ani/laporan.txt, OS melakukan resolusi nama per komponen, dari root menuju home, ani, lalu laporan.txt, memeriksa izin traversal sesuai mekanisme. Directory entry membantu menemukan objek yang memuat metadata dan pemetaan data. OS dapat menggunakan cache direktori, metadata dan page cache agar akses berulang lebih cepat. Jika data belum ada di cache, driver meminta blok penyimpanan. Aplikasi menerima byte melalui file descriptor atau handle. Seek mengubah posisi baca/tulis; sequential dan random access merupakan pola yang berbeda.
+%|Resolusi path dan baca data|/ ~Mulai dari root;home~Cari entry home;ani~Cari direktori pengguna;laporan.txt~Temukan objek dan metadata;Blok data~Baca data yang diperlukan;Aplikasi~Terima byte melalui descriptor|Caching dapat menghindari beberapa akses fisik; izin diperiksa pada tahap yang relevan.
+@D11|Journaling, crash dan konsistensi
+#|Alokasi contiguous, linked, indexed dan extent
+Alokasi contiguous menggunakan rentang blok berurutan sehingga pembacaan sekuensial mudah, namun pertumbuhan berkas dapat memerlukan ruang berurutan tambahan. Linked allocation mengaitkan blok melalui informasi lokasi berikutnya; FAT menyimpan rantai pada tabel. Indexed allocation menggunakan struktur indeks untuk memetakan offset ke blok. Extent menyatakan rentang blok berurutan bersama panjangnya; satu berkas dapat punya beberapa extent. Fragmentasi file berarti isi tersebar pada rentang yang tidak berurutan, sehingga HDD dapat memerlukan lebih banyak perpindahan kepala. SSD memiliki karakter berbeda dan proses defragmentasi harus mengikuti rekomendasi perangkat/OS.
+=|Model pemetaan blok|Model|Representasi|Karakteristik
+:|Contiguous|Awal dan panjang|Sederhana, pertumbuhan dapat sulit
+:|Linked|Rantai blok|Akses acak dapat membutuhkan penelusuran
+:|Indexed|Tabel/pohon pemetaan|Mendukung akses berdasarkan offset
+:|Extent|Daftar rentang berurutan|Pemetaan efisien untuk rentang besar
+!|Efisiensi ruang|Efisiensi = ukuran data ÷ alokasi × 100%|Berkas 9.000 B pada alokasi 12.288 B → sekitar 73,24%. Overhead metadata tidak dihitung.
+#|File cache, flush dan konsistensi aplikasi
+OS dapat menerima operasi write ke page cache sebelum data persisten pada media. Flush atau fsync meminta persistensi sesuai semantik sistem dan perangkat. Write-ordering menentukan urutan perubahan yang perlu bertahan. Database biasanya menggunakan write-ahead log untuk memastikan informasi pemulihan dicatat sesuai aturan sebelum data utama dianggap committed. Journal file system dan log transaksi database menangani lapisan konsistensi yang berbeda. Snapshot pada saat aplikasi aktif mungkin hanya crash-consistent bila aplikasi tidak berkoordinasi; application-consistent snapshot memerlukan mekanisme yang relevan untuk menghasilkan keadaan transaksi yang dapat dipulihkan.
+@D12|Model Unix: owner, group, other
+#|DAC, MAC, RBAC, ABAC dan alasan penggunaannya
+Discretionary Access Control (DAC) memberi pengelolaan izin pada pemilik atau entitas yang berwenang menurut aturan sistem. Mandatory Access Control (MAC) menegakkan kebijakan sistem berdasarkan label dan aturan yang tidak bebas diubah pengguna biasa. Role-Based Access Control (RBAC) mengaitkan izin dengan peran pekerjaan, kemudian pengguna diberi peran. Attribute-Based Access Control (ABAC) mengevaluasi atribut subjek, objek, tindakan dan lingkungan. Model dapat digunakan bersama; mode Unix merupakan contoh DAC, sementara SELinux dapat menegakkan kebijakan MAC tambahan.
+=|Empat model kontrol akses|Model|Dasar keputusan|Contoh konseptual
+:|DAC|Izin dari pemilik atau administrator|File dengan ACL tertentu
+:|MAC|Label dan kebijakan sistem|Proses berlabel hanya mengakses objek yang diizinkan
+:|RBAC|Peran|Petugas verifikasi membaca dokumen tertentu
+:|ABAC|Atribut dan kondisi|Akses hanya bagi unit tertentu dalam kondisi yang sah
+#|Access control matrix dan ACL
+Access control matrix secara konseptual memiliki subjek sebagai baris, objek sebagai kolom, dan operasi sebagai sel. ACL menyimpan pihak serta hak pada suatu objek; capability list berfokus pada objek dan hak yang dimiliki sebuah subjek atau token. Contoh suatu dokumen memberikan read dan write kepada pemilik, read kepada verifikator, dan tidak memberikan hak kepada pengguna umum. Pemeriksaan dilakukan pada setiap akses yang relevan, termasuk API, bukan hanya menyembunyikan tombol antarmuka.
+=|Contoh matriks akses|Subjek|Arsip A|Arsip B
+:|Petugas pemilik|Read, write|Read
+:|Verifikator|Read|Read
+:|Pengguna umum|Tidak ada|Tidak ada
+@D12|Latihan analisis hak akses
+#|Evaluasi Unix mode secara bertahap
+Pada mode dasar, sistem memeriksa apakah identitas sesuai pemilik; jika ya, gunakan bit owner. Jika tidak, periksa keanggotaan grup yang relevan; jika cocok gunakan bit group, jika tidak gunakan other. Mode owner dan group tidak dijumlahkan untuk memperoleh hak lebih besar dalam model dasar. ACL tambahan, privilege dan kebijakan MAC dapat memengaruhi keputusan nyata. Contoh mode 640 dengan owner Ani dan group audit: Ani dapat membaca dan mengubah isi; Budi anggota audit dapat membaca; Citra di luar grup tidak mendapat hak baca. Jika direktori induk menolak traversal bagi Budi, akses melalui jalur itu tetap gagal.
+#|ACL POSIX, mask dan izin efektif
+ACL POSIX dapat memberikan izin kepada pengguna atau grup tertentu selain tiga kelas dasar. Entry mask membatasi hak maksimum kelompok entry yang relevan, termasuk named user dan named group. Jika entri pengguna Budi rw- namun mask r--, hak efektifnya r--. Owner dan other mengikuti aturan tersendiri. Pengujian perlu membaca ACL efektif, bukan hanya tiga digit mode. Di Linux, getfacl menampilkan ACL untuk pemeriksaan.
+#|Privilege escalation, separation of duties dan pengujian
+Privilege escalation berarti memperoleh hak yang lebih besar dari yang dimiliki sebelumnya; dapat sah melalui mekanisme seperti sudo berdasarkan kebijakan, atau tidak sah melalui kelemahan. Separation of duties membagi tindakan kritis antara beberapa peran, misalnya pengajuan, persetujuan dan eksekusi perubahan. Pembatasan akses administratif, audit perubahan grup, pengelolaan secret serta review akun mendukung kontrol. Pengujian hak sebaiknya menggunakan peran yang nyata, mencakup percobaan sah dan percobaan yang harus ditolak serta pencatatan bukti.
+@D13|VM, container dan virtualisasi jaringan
+#|Bagaimana virtualisasi CPU dan memori bekerja?
+Pada virtualisasi perangkat keras, CPU menyediakan mekanisme untuk menjalankan guest dan menyerahkan kejadian tertentu kepada hypervisor. Guest dapat menjalankan instruksi biasa dengan efisien, sedangkan kejadian yang perlu intervensi menghasilkan VM exit atau mekanisme setara. Hypervisor memelihara konteks vCPU dan menjadwalkannya pada core fisik. Intel VT-x dan AMD-V adalah contoh dukungan arsitektur. Implementasi modern juga memakai EPT/NPT untuk menerjemahkan alamat fisik guest ke alamat fisik host di samping translasi virtual guest.
+%|Dua tingkat penerjemahan alamat VM|Guest process~Alamat virtual guest;Guest page table~Alamat fisik guest;EPT/NPT~Pemetaan oleh platform virtualisasi;Host physical memory~Lokasi RAM fisik aktual|Konsep guest physical address berbeda dengan lokasi RAM fisik host.
+#|Emulasi, full virtualization dan paravirtualization
+Emulasi menirukan perilaku arsitektur atau perangkat, memungkinkan perangkat lunak untuk target berbeda dijalankan dengan trade-off performa. Full virtualization memberikan lingkungan perangkat virtual agar guest dapat berjalan dengan sedikit atau tanpa modifikasi yang khusus untuk hypervisor. Paravirtualization menggunakan kerja sama guest/hypervisor, seperti driver virtual yang dirancang untuk I/O efisien, sehingga overhead dapat berkurang. Device passthrough memberikan guest akses yang lebih langsung ke perangkat sesuai konfigurasi; IOMMU membantu isolasi DMA.
+=|Perbandingan mekanisme|Teknik|Prinsip|Contoh manfaat
+:|Emulasi|Tiru perilaku target|Menjalankan target ISA berbeda
+:|Full virtualization|Sediakan hardware virtual|Guest OS lengkap
+:|Paravirtualization|Guest bekerja sama melalui interface|I/O lebih efisien
+:|Passthrough|Akses perangkat lebih langsung|Beban khusus dengan kebutuhan performa
+@D13|Snapshot, cloning dan backup
+#|Container runtime, namespace, cgroups dan image
+Namespace mengisolasi pandangan resource seperti PID, network, mount atau user. Cgroups mengukur dan mengendalikan sumber daya seperti CPU dan memory sesuai konfigurasi. Container image umumnya tersusun atas lapisan file system dan metadata; runtime membuat lingkungan proses berdasarkan image, konfigurasi, mount dan jaringan. Registry menyimpan image; digest dapat membantu mengidentifikasi versi image secara tepat. Mount volume memungkinkan data bertahan terpisah dari lifecycle container. Container yang diberi privilege berlebihan atau akses socket pengelolaan host dapat melemahkan isolasi. Periksa image, identitas proses, capability, kebijakan seccomp/MAC, resource limits dan secret.
+#|VM migration, high availability dan kapasitas
+Live migration memindahkan VM berjalan antar host dengan mekanisme transfer memori, perangkat virtual dan state sesuai platform. High availability membantu menjalankan ulang workload pada host lain ketika terjadi kegagalan, tergantung konfigurasi. Keduanya memerlukan jaringan, storage dan resource yang cukup. Resource reservation menjamin sumber daya tertentu, limit membatasi penggunaan, share dapat mengatur prioritas relatif ketika terjadi contention. Jika cluster mempunyai 3 host 32 GiB, setiap host menyisakan 6 GiB, kapasitas workload nominal = 3×26=78 GiB. Untuk toleransi kehilangan satu host tanpa melebihi sisa kapasitas, rancang workload maksimum sekitar 2×26=52 GiB dalam model sederhana.
+!|Kapasitas N+1 sederhana|Kapasitas beban = (jumlah host−1) × kapasitas usable per host|3 host; masing-masing usable 26 GiB → 52 GiB. Perhitungkan pula distribusi VM, storage, CPU dan layanan pendukung.
+@D14|Patch management dan konfigurasi
+#|Memahami attack surface, vulnerability dan exploit
+Attack surface adalah kumpulan interface dan jalur yang dapat berinteraksi dengan sistem. Attack vector adalah cara ancaman mencapai target, misalnya kredensial yang disalahgunakan atau layanan remote yang terekspos. Vulnerability adalah kelemahan yang dapat dipicu atau dimanfaatkan. Exploit adalah cara atau kode yang memanfaatkan kelemahan; dampak menentukan konsekuensi terhadap aset. Hardening mengurangi peluang serta dampak melalui kontrol. Contoh layanan administrasi yang dapat diakses banyak pihak menambah exposure; pembatasan jalur, autentikasi kuat, patching dan pencatatan mengurangi risiko dengan mekanisme berbeda.
+#|Trusted Computing Base dan rantai kepercayaan
+Trusted Computing Base (TCB) mencakup komponen yang diandalkan untuk menegakkan kebijakan keamanan. Komponen yang memiliki privilege tinggi seperti kernel, hypervisor dan pengelola identitas membutuhkan perlindungan khusus. Secure Boot membatasi eksekusi komponen boot berdasarkan kebijakan; measured boot merekam pengukuran yang dapat digunakan untuk penilaian; TPM dapat menyimpan atau membatasi pemakaian material kriptografis sesuai platform. Enkripsi disk melindungi data ketika penyimpanan diakses tanpa kunci. Setelah sistem terbuka dan pengguna sah login, data dapat tersedia melalui mekanisme akses normal.
+@D14|Mengukur dan memprioritaskan pekerjaan
+#|Baseline, configuration drift dan audit
+Baseline adalah konfigurasi referensi yang disetujui. Configuration drift terjadi ketika keadaan aktual menyimpang, misalnya port dibuka sementara lalu tidak ditutup, akun ditambahkan tanpa review, atau konfigurasi berubah ketika update. Configuration management menyimpan keadaan yang diinginkan, mengendalikan perubahan, dan membandingkan kondisi aktual dengan referensi. Audit mencatat bukti yang mendukung kepatuhan, termasuk versi, konfigurasi, log dan hasil uji. Sebuah kontrol dapat dikonfigurasi tetapi tidak berfungsi jika dependensi atau kebijakan tidak tepat, sehingga verifikasi operasional diperlukan.
+#|Defense in depth pada satu host
+Pada contoh server, firmware dan boot dilindungi kebijakan platform, kernel diperbarui, layanan aktif dibatasi, identitas administratif diperkuat, jaringan difilter, file penting dilindungi izin serta enkripsi yang sesuai, dan monitoring mencatat kejadian. Jika satu lapisan gagal, lapisan lain dapat membantu mempertahankan batas akses atau mendeteksi aktivitas. Backup serta prosedur restore mengurangi dampak gangguan. Endpoint hardening harus disesuaikan dengan fungsi: workstation, server database dan perangkat khusus memiliki kebutuhan yang berbeda.
+%|Lapisan pertahanan host|Firmware dan boot~Integritas platform;OS dan kernel~Patch, mitigasi dan privilege;Layanan~Konfigurasi dan minimisasi;Identitas serta jaringan~Kontrol akses dan firewall;Data~Izin, enkripsi dan backup;Monitoring~Audit, deteksi dan respons|Setiap lapisan mendukung sasaran kerahasiaan, integritas atau ketersediaan sesuai fungsi.
+#|Mengelola kerentanan secara terukur
+SLA remediasi menentukan waktu penanganan sesuai prioritas organisasi. Kerentanan pada layanan yang dapat dijangkau luas dan melindungi data berharga dapat diprioritaskan lebih tinggi daripada kelemahan yang tidak relevan terhadap konfigurasi aset. Kompensating control dapat mengurangi exposure sementara ketika patch belum dapat diterapkan, misalnya pembatasan akses. Setelah remediasi, verifikasi versi dan konfigurasi serta uji fungsi aplikasi. Dokumentasikan pengecualian, pemilik risiko, alasan, batas waktu dan pemantauan.
+!|Contoh indikator remediasi|Tingkat remediasi = temuan selesai ÷ temuan yang wajib ditangani × 100%|Dari 25 temuan yang wajib ditangani dalam periode tertentu, 20 selesai dan terverifikasi → 80%. Perhatikan sisa temuan dan tingkat risikonya.
+@D11|File system dan keamanan
+#|Penyimpanan jaringan dan perbedaan file, block, object storage
+File storage menyediakan abstraksi hierarki file serta folder melalui protokol seperti SMB dan NFS. Block storage menyediakan blok logis yang dapat dikelola sistem operasi dan diberi file system, misalnya volume virtual atau perangkat yang diakses melalui jaringan penyimpanan. Object storage menyimpan objek beserta key dan metadata melalui API, sehingga pengelolaannya berbeda dari file system tradisional. Pada jaringan, izin lokal, hak share, identitas dan protokol harus diperhatikan bersama. File yang dapat diakses lokal belum tentu dapat diakses melalui share, dan sebaliknya konfigurasi share dapat membuka akses yang terlalu luas jika tidak dievaluasi.
+=|Model penyimpanan|Model|Unit akses|Penggunaan
+:|File|Path, direktori, file|Share dokumen dan home directory
+:|Block|Blok atau volume logis|Disk virtual, database tertentu
+:|Object|Key, objek, metadata|Arsip, dataset dan layanan aplikasi
+#|Timestamp, metadata dan integritas bukti
+File system dapat menyimpan sejumlah timestamp. Pada Unix, mtime berkaitan dengan perubahan isi, ctime dengan perubahan status inode, dan atime dengan akses sesuai kebijakan pencatatan. Birth time dapat tersedia tergantung sistem. NTFS memiliki atribut timestamp dengan lebih dari satu mekanisme pencatatan. Timestamp dapat terpengaruh zona waktu, sinkronisasi, opsi mount, penyalinan atau perubahan sehingga harus dikorelasikan dengan log sumber lain. Hash kriptografis membantu membandingkan isi pada saat akuisisi dan pemeriksaan; perubahan metadata file belum tentu mengubah digest isi. Pengelolaan bukti harus mencatat metode, waktu, alat, identitas petugas, hasil digest dan serah terima.
+#|Kapasitas yang terlihat, quota dan sparse file
+Ukuran logis file menunjukkan panjang yang terlihat aplikasi, sementara penggunaan ruang fisik bergantung unit alokasi, metadata, kompresi, deduplikasi dan sparse allocation. Sparse file mengandung rentang yang secara logis terbaca sebagai nol tanpa harus dialokasikan penuh pada disk. Quota membatasi pemakaian ruang atau jumlah objek sesuai kebijakan. File yang kecil juga dapat menghabiskan inode atau metadata bila jumlahnya sangat banyak; ketersediaan byte bebas tidak selalu berarti file baru dapat dibuat. Diagnosis server penuh harus memeriksa volume yang benar, kapasitas, inode, log, quota serta file yang masih dibuka proses.
+@D12|Latihan analisis hak akses
+#|Pewarisan akses dan kebijakan deny
+Dalam Windows, folder induk dapat memberikan ACE yang diwariskan oleh objek anak. ACE eksplisit berasal dari konfigurasi objek itu sendiri. Ketika menentukan akses efektif, sistem memeriksa token, requested access serta ACE sesuai evaluasi DACL. Hak pengguna dapat berasal dari beberapa grup; aturan deny dan urutan evaluasi perlu diperhatikan. Akses via share juga tunduk pada kebijakan share serta file system. Verifikasi menggunakan alat effective access dan pengujian akun nyata lebih andal daripada hanya membaca satu ACE.
+#|Akses efektif, akses waktu dan pengelolaan identitas
+Otorisasi harus berubah ketika pegawai berpindah unit atau tugas, keluar organisasi, atau ketika kebutuhan proyek berakhir. Lifecycle joiner, mover, leaver membantu menyelaraskan akun serta izin dengan pekerjaan. Review berkala mengidentifikasi akun dorman dan hak yang menumpuk. Just-in-time access memberikan privilege sesuai kebutuhan serta durasi tertentu, sedangkan break-glass account menyediakan akses darurat dengan kontrol ketat dan audit. Akun biasa, akun admin, service account dan machine identity perlu dibedakan dalam inventaris serta kebijakan hak.
+@D13|Keamanan virtualisasi
+#|Penyimpanan virtual dan thin provisioning
+Virtual disk dapat dialokasikan penuh sejak awal (thick provisioning) atau tumbuh menurut data yang ditulis (thin provisioning) sesuai implementasi. Thin provisioning membantu efisiensi kapasitas, tetapi total ukuran virtual dapat melebihi ruang fisik. Ketika beberapa guest tumbuh bersamaan, datastore dapat kehabisan ruang. Snapshot dapat menambah penggunaan delta dan menambah kebutuhan ketika penggabungan snapshot. Monitoring harus mencakup kapasitas aktual, ruang cadangan, latensi storage dan pertumbuhan workload. Contoh datastore usable 1 TB memiliki lima disk virtual maksimal 300 GB, total janji kapasitas 1,5 TB. Jika penggunaan aktual masing-masing 180 GB, total 900 GB, hanya tersedia sekitar 100 GB sebelum overhead. Risiko harus dipantau berdasarkan konsumsi aktual dan proyeksi.
+#|Virtual network, segmentasi dan management plane
+Traffic antarguest pada satu host dapat berpindah melalui virtual switch tanpa melewati perangkat firewall fisik yang sama seperti traffic eksternal. Segmentasi dapat diterapkan menggunakan virtual switch, port group, VLAN dan kebijakan firewall virtual sesuai arsitektur. Management plane adalah jalur untuk mengelola hypervisor, VM dan konfigurasi; kompromi jalur tersebut dapat berdampak pada banyak guest. Pisahkan akses pengelolaan sesuai desain, gunakan autentikasi kuat, batasi akun berprivilege, periksa log perubahan, dan pastikan workload tidak memperoleh akses administratif host secara tidak perlu.
+@D14|Skenario dan penilaian hasil
+#|Prioritas hardening pada berbagai peran komputer
+Workstation memiliki interaksi manusia yang besar, sehingga perlindungan browser, aplikasi, identitas, perangkat eksternal dan kontrol eksekusi penting. Server aplikasi memerlukan pembatasan service, patch, service account, batas jaringan dan pengawasan konfigurasi. Server database memerlukan pemisahan akses administrasi, kontrol akun aplikasi, perlindungan data, audit transaksi yang relevan serta backup konsisten. Jump host untuk administrasi memerlukan pembatasan identitas, jalur akses terkelola dan pencatatan sesi sesuai kebijakan. Baseline yang sama dapat memiliki pengecualian sesuai fungsi, tetapi harus bisa dijelaskan dan diverifikasi.
+#|Cara membuktikan kontrol berjalan
+Pemeriksaan hardening memiliki beberapa jenis bukti. Pemeriksaan konfigurasi menunjukkan nilai pengaturan. Pemeriksaan runtime menunjukkan layanan atau proses benar-benar aktif dan pada interface yang tepat. Uji positif menunjukkan pengguna berwenang masih bisa menyelesaikan pekerjaan. Uji negatif menunjukkan operasi yang tidak berwenang ditolak. Log dan alert menunjukkan kejadian tercatat serta sampai ke pihak yang bertugas. Uji pemulihan menunjukkan backup dan prosedur memenuhi kebutuhan layanan. Dokumentasikan keadaan sebelum, perubahan, setelah, hasil, dan waktu pengecekan. Contoh penutupan port administrasi tidak cukup dibuktikan oleh sebuah rule firewall; periksa listener, jalur jaringan, dan uji koneksi dari segmen yang seharusnya mendapat atau tidak mendapat akses.
+=|Validasi kontrol|Kontrol|Bukti konfigurasi|Bukti hasil
+:|Pembatasan login|Kebijakan MFA dan grup|Uji login sah serta penolakan
+:|Firewall|Daftar rule aktif|Uji koneksi dari segmen terkait
+:|Backup|Jadwal dan lokasi salinan|Restore dan verifikasi isi
+:|Audit|Kebijakan logging dan retensi|Kejadian tercatat serta dapat dicari
