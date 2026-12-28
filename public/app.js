@@ -674,8 +674,8 @@ async function loadChapter(l) {
   view.innerHTML = '<p>Memuat bacaan…</p>'
   try {
     const response = await fetch('/chapters/' + l.id + '.json')
-    const { qs, blocks, sources, definition } = await response.json()
-    Object.assign(l, { blocks, sources, definition, parts: blocks.find((b) => b.kind === 'diagram')?.parts })
+    const { qs, blocks, sources, definition, depth } = await response.json()
+    Object.assign(l, { blocks, sources, definition, depth, parts: blocks.find((b) => b.kind === 'diagram')?.parts })
     state.data.questions = state.data.questions.filter((q) => q.day !== l.day).concat(qs)
     if (location.hash === '#lesson/' + l.day) render()
   } catch (e) {

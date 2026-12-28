@@ -19,7 +19,7 @@ function lessonText(value) {
   return paragraphs.filter(p => p.trim()).map(p => '<p>' + esc(p.trim()) + '</p>').join('')
 }
 function chapterOutline(l, qs) {
-  const targets = l.introduction ? [
+  const targets = l.depth ? [...l.depth.flatMap((b, i) => b.kind === 'text' && b.title ? [[b.title, 'depth-' + i]] : []), ['Latihan soal', 'quiz-start'], ['Catatan pribadi', 'notes']] : l.introduction ? [
     ['Pengertian', 0],
     ...l.blocks.flatMap((b, i) => i && b.kind === 'overview' ? [[b.title, i]] : b.kind === 'overview-figure' ? [['Infografis · ' + b.title, i]] : []),
     ['Latihan soal', 'quiz-start'], ['Catatan pribadi', 'notes']
@@ -36,6 +36,7 @@ function chapterOutline(l, qs) {
 }
 
 function chapterReading(l) {
+  if (l.depth) return depthReading(l)
   if (l.introduction) return l.blocks.map((b, i) => '<section class="chapter-reading intro-reading" data-section="' + i + '">' + (b.kind === 'overview-figure' ? flowVisual(b.title, b.steps, b.note) : '<h2>' + esc(b.title) + '</h2>' + lessonText(b.body)) + '</section>').join('')
   const definition = l.definition
   let examplePlaced = false
@@ -196,4 +197,55 @@ function topicInfographic(day) {
   if (!definition) return ''
   const [kind, title, rows, note] = definition
   return kind === 'flow' ? flowVisual(title, rows, note) : visualGrid(title, rows, note)
+}
+
+function depthReading(l) {
+  return l.depth.map((block, i) => {
+    const { kind, title, fields } = block
+    let content
+    if (kind === 'text') {
+      content = (title ? '<h2>' + esc(title) + '</h2>' : '') + lessonText(block.body)
+    } else if (kind === 'table') {
+      const cells = row => row.map(v => '<td>' + esc(v) + '</td>').join('')
+      content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="depth-table"><table><thead><tr>' +
+        block.headers.map(v => '<th scope="col">' + esc(v) + '</th>').join('') + '</tr></thead><tbody>' +
+        block.rows.map(row => '<tr>' + cells(row) + '</tr>').join('') + '</tbody></table></div></figure>'
+    } else if (kind === '%') {
+      content = flowVisual(title, fields[0].split(';').map(step => step.split('~')), fields[1])
+    } else if (kind === '!') {
+      content = '<figure class="formula-card"><figcaption>' + esc(title) + '</figcaption><div class="math-expression">' + esc(fields[0]) + '</div><p>' + esc(fields[1]) + '</p></figure>'
+    } else if (kind === 'B') {
+      const bits = fields[0].split('')
+      content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="weight-strip">' +
+        bits.map((bit, index) => {
+          const power = bits.length - index - 1, weight = 2 ** power
+          return '<div class="weight-cell ' + (bit === '1' ? 'active' : '') + '"><small>2<sup>' + power + '</sup> = ' + weight + '</small><strong>' + bit + '</strong><span>' + (Number(bit) * weight) + '</span></div>'
+        }).join('') + '</div><div class="visual-note">' + esc(fields[2]) + '</div></figure>'
+    } else if (kind === 'G') {
+      const size = Number(fields[1]), bits = fields[0].padStart(Math.ceil(fields[0].length / size) * size, '0')
+      const groups = Array.from({length: bits.length / size}, (_, j) => bits.slice(j * size, (j + 1) * size))
+      content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="group-strip">' +
+        groups.map(group => '<div><div class="group-bits">' + group.split('').map(bit => '<b>' + bit + '</b>').join('') + '</div><span aria-hidden="true">↓</span><strong>' + parseInt(group, 2).toString(size === 3 ? 8 : 16).toUpperCase() + '</strong></div>').join('') +
+        '</div><div class="math-expression">' + esc(fields[2]) + '</div><p class="visual-note">' + esc(fields[3]) + '</p></figure>'
+    } else if (kind === 'S') {
+      content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="signal-diagram" role="img" aria-label="Sinyal logika rendah pada bit 0, tinggi pada bit 1, tinggi pada bit 1, kemudian rendah pada bit 0"><div class="signal-labels"><span>HIGH</span><span>LOW</span></div><div class="signal-wave"><div class="low"><i></i><b>0</b></div><div class="high rise"><i></i><b>1</b></div><div class="high"><i></i><b>1</b></div><div class="low fall"><i></i><b>0</b></div></div></div><p class="visual-note">Empat interval waktu membawa pola 0110. Level tinggi dan rendah dibaca sesuai batas tegangan teknologi rangkaian. Diagram ideal ini menyederhanakan transisi fisik.</p></figure>'
+    } else if (kind === 'H') {
+      content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="nibble-grid">' +
+        Array.from({length: 16}, (_, n) => '<div><strong>' + n.toString(16).toUpperCase() + '</strong><span>' + n.toString(2).padStart(4, '0') + '</span></div>').join('') + '</div></figure>'
+    } else if (kind === '~') {
+      const bars = fields[0].split(';').map(bar => bar.split('~'))
+      const max = Math.max(...bars.map(bar => Number(bar[2])))
+      content = '<figure class="infographic"><figcaption>' + esc(title) + '</figcaption><div class="depth-bars">' +
+        bars.map(([name, label, value]) => '<div><span>' + esc(name) + '</span><div class="bar-track"><i style="width:' + Number(value) / max * 100 + '%"></i></div><b>' + esc(label) + '</b></div>').join('') + '</div><p class="visual-note">' + esc(fields[1]) + '</p></figure>'
+    }
+    return '<section class="chapter-reading depth-reading" data-section="depth-' + i + '">' + content + '</section>'
+  }).join('') + depthPractice(l)
+}
+
+function depthPractice(l) {
+  const example = l.blocks.find(b => b.kind === 'case')
+  if (!example) return ''
+  return '<section class="chapter-reading depth-reading" data-section="depth-practice"><h2>Latihan penerapan</h2>' +
+    lessonText(example.body) + '<details><summary>Lihat penyelesaian</summary>' + lessonText(example.solution) +
+    '</details>' + transfer(example) + knowledgeChecks(example) + '</section>'
 }

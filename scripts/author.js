@@ -2,6 +2,7 @@ const fs = require('node:fs'),
   path = require('node:path')
 module.exports = function ({ lessons, questions, modules, icons }) {
   const out = path.join(__dirname, '../public')
+  const depth = require('./tik-depth')
   const refs = JSON.parse(fs.readFileSync(path.join(__dirname, 'sources.json'), 'utf8'))
   const cases = fs
     .readFileSync(path.join(__dirname, 'cases.txt'), 'utf8')
@@ -193,7 +194,7 @@ module.exports = function ({ lessons, questions, modules, icons }) {
     const qs = questions.filter((q) => q.day === l.day)
     fs.writeFileSync(
       path.join(out, 'chapters', l.id + '.json'),
-      JSON.stringify({ definition: definitions.get(l.day), blocks: l.blocks, sources: l.sources, qs }),
+      JSON.stringify({ definition: definitions.get(l.day), blocks: l.blocks, sources: l.sources, qs, depth: depth.get(l.id) }),
     )
     l.count = qs.length
     l.sections = l.blocks.length

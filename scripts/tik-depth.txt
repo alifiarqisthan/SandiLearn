@@ -1,0 +1,166 @@
+@D02
+#|Apa itu data dan informasi?
+Data adalah representasi fakta, hasil pengamatan, pengukuran atau kejadian yang dapat disimpan dan diproses. Data dapat berupa angka, karakter, tanggal, gambar, suara, sinyal sensor, atau rekaman aktivitas. Misalnya 37, "OK", dan 08.15 masing-masing merupakan data. Tanpa mengetahui apa yang diukur, satuan, sumber dan waktu, kita belum dapat menyimpulkan artinya. Data tidak harus digital: tanda pada kertas dan indikasi termometer analog pun merupakan data.
+Informasi adalah data yang telah diberi konteks sehingga menjawab pertanyaan atau memiliki arti bagi penerimanya. Angka 37 dapat berarti 37 °C suhu tubuh, 37 transaksi, atau 37 orang. Sistem informasi menggunakan pengolahan dan konteks untuk mengubah data menjadi informasi. Pengetahuan terbentuk ketika informasi dikaitkan dengan aturan, pengalaman dan pemahaman sehingga dapat menuntun keputusan. Contohnya petugas mengetahui suhu normal, membandingkan hasil pengukuran, dan mengikuti prosedur ketika nilai melewati ambang.
+%|Dari fakta menuju keputusan|Data~12 login gagal;Konteks~600 percobaan dalam satu hari;Informasi~2% percobaan gagal;Pengetahuan~Bandingkan periode, sumber dan pola;Keputusan~Periksa anomali dan tentukan tindakan|Setiap panah menambahkan konteks atau penalaran. Data asli tetap perlu disimpan sebagai bukti.
+#|Jenis dan struktur data
+Data kualitatif berupa kategori atau sifat, misalnya status aktif atau nonaktif; data kuantitatif berupa besaran yang dapat dihitung atau diukur. Data diskret memiliki nilai terpisah seperti jumlah akun; data kontinu dapat memiliki tingkat ketelitian berbeda seperti durasi. Data terstruktur mempunyai skema teratur berupa baris dan kolom; semiterstruktur memiliki penanda seperti JSON atau XML; data tidak terstruktur seperti dokumen, gambar dan rekaman audio memerlukan interpretasi tambahan. Metadata menjelaskan data, misalnya waktu pembuatan, jenis konten, pemilik atau satuan pengukuran.
+=|Contoh bentuk data|Jenis|Contoh|Kegunaan
+:|Terstruktur|id=23, status=aktif|Pencarian dan agregasi berdasarkan kolom
+:|Semiterstruktur|{"status":"aktif"}|Pertukaran data aplikasi
+:|Tidak terstruktur|Foto dokumen|Pemahaman isi melalui manusia atau alat
+#|Representasi digital dan pengodean
+Komputer menyimpan dan memproses data sebagai pola bit, dengan simbol 0 dan 1. Satu byte berisi delapan bit; satu pola byte dapat menyatakan 256 kemungkinan berbeda. Penafsiran bit bergantung pada format. Misalnya 01000001 sebagai bilangan unsigned adalah 65, tetapi ketika dibaca sebagai ASCII merupakan huruf A. UTF-8 mengodekan karakter Unicode menjadi satu hingga empat byte. Gambar raster tersusun atas piksel, dan warna sering direpresentasikan melalui kanal merah, hijau dan biru. Audio digital diperoleh dengan mengambil sampel amplitudo pada interval tertentu kemudian menguantisasi sampelnya.
+!|Pola bit yang sama, makna berbeda|01000001 → 65₁₀ → A (ASCII)|Tipe data dan aturan pengodean menentukan bagaimana pola bit diartikan.
+#|Ukuran data dan satuan
+Satuan b dan B berbeda: b berarti bit, B berarti byte. Sistem desimal menggunakan kB = 1.000 B, MB = 1.000.000 B dan GB = 1.000.000.000 B. Satuan biner KiB = 2¹⁰ B, MiB = 2²⁰ B, GiB = 2³⁰ B. Kapasitas perangkat dan laju jaringan umumnya menggunakan besaran desimal, sementara beberapa alat menampilkan satuan biner. Perhatikan definisi yang diberikan dalam soal.
+!|Menghitung ukuran bitmap RGB tanpa kompresi|Ukuran (byte) = lebar × tinggi × bit per piksel ÷ 8|Gambar 800 × 600 piksel dengan 24 bit/piksel = 800 × 600 × 24 ÷ 8 = 1.440.000 B = 1,44 MB. Ukuran berkas sebenarnya juga dipengaruhi header, format dan kompresi.
+#|Siklus pengolahan dan kualitas informasi
+Siklus input, process, output, storage menjelaskan bagaimana masukan divalidasi, diolah dengan aturan, disajikan kepada pengguna dan disimpan. Dalam pengolahan log, sistem dapat menyaring kejadian, mengelompokkan berdasarkan akun, menghitung frekuensi, lalu menyajikan ringkasan. Umpan balik dari pengguna menjadi masukan untuk memperbaiki kualitas. Informasi harus akurat, lengkap, tepat waktu, relevan dan konsisten. Kesalahan input, duplikasi, perbedaan zona waktu atau skema yang tidak seragam dapat merusak hasil analisis. Prinsip garbage in, garbage out menyatakan bahwa keluaran sangat bergantung pada kualitas masukan.
+#|Perhitungan proporsi dan interpretasi
+Jumlah kejadian perlu dibandingkan dengan total kesempatan. Jika kemarin terdapat lima kegagalan dari 100 percobaan dan hari ini 12 dari 600, jumlah kegagalan naik, sedangkan persentasenya turun. Kedua fakta tersebut dapat benar sekaligus karena jumlah percobaan berubah. Analisis keamanan juga perlu menilai kelompok pengguna, sumber IP, periode waktu dan jenis kegagalan.
+!|Rumus tingkat kegagalan|Tingkat kegagalan = (jumlah gagal ÷ total percobaan) × 100%|Kemarin: 5 ÷ 100 × 100% = 5%. Hari ini: 12 ÷ 600 × 100% = 2%. Perubahan = 2% − 5% = −3 poin persentase.
+~|Perbandingan tingkat kegagalan|Kemarin~5%~5;Hari ini~2%~2|Batang memakai satuan persen, bukan jumlah kejadian.
+#|Data sepanjang siklus hidupnya
+Data dibuat, dikumpulkan, digunakan, dibagikan, disimpan, diarsipkan dan akhirnya dimusnahkan sesuai aturan yang berlaku. Kerahasiaan membatasi pihak yang dapat mengetahui isi, integritas menjaga keutuhan, dan ketersediaan memastikan data dapat diakses saat diperlukan. Klasifikasi, otorisasi, backup, audit serta penghapusan yang sesuai membantu mengelola risiko. Encoding seperti Base64 hanya mengubah representasi agar data mudah dipertukarkan; kompresi mengurangi ukuran; enkripsi melindungi kerahasiaan menggunakan kunci; hash menghasilkan ringkasan untuk berbagai tujuan.
+@D03
+#|Apa itu bilangan biner dan mengapa digunakan komputer?
+Bilangan adalah gagasan mengenai kuantitas. Sistem bilangan adalah cara menuliskan kuantitas menggunakan simbol dan aturan. Kita terbiasa dengan desimal karena menggunakan sepuluh simbol 0–9. Biner adalah sistem bilangan berbasis dua yang hanya memakai simbol 0 dan 1. Keduanya dapat menyatakan bilangan yang sama: nilai lima dapat ditulis 5₁₀ atau 101₂. Subskrip 10 dan 2 menunjukkan basis, sehingga tulisan 10₂ berarti dua, sedangkan 10₁₀ berarti sepuluh.
+Biner tidak diciptakan khusus untuk komputer; representasi berbasis dua sudah dipelajari dalam matematika jauh sebelum komputer elektronik, antara lain disistematisasi oleh Gottfried Wilhelm Leibniz. Perangkat digital modern memilih biner karena rangkaian elektronik dapat membedakan dua keadaan logika dengan andal. Transistor bertindak sebagai sakelar yang dapat dikendalikan; gabungan transistor membangun gerbang logika dan elemen memori. Tegangan dalam rentang tertentu dapat mewakili 0 dan dalam rentang lain mewakili 1. Rentang tegangan bergantung pada teknologi rangkaiannya. Pemisahan rentang menyediakan toleransi terhadap gangguan kecil.
+%|Dari elektronik menjadi bilangan|Keadaan fisik~Rentang tegangan rendah atau tinggi;Bit~Dibaca sebagai 0 atau 1;Gerbang logika~Mengolah bit menurut aturan Boolean;Register dan memori~Menyimpan beberapa bit;Program~Menafsirkan pola sebagai angka, instruksi atau data|Nilai bit adalah abstraksi logika. Batas tegangan sebenarnya ditentukan oleh perangkat.
+S|Dua keadaan logika pada rangkaian digital|0 = LOW;1 = HIGH
+#|Basis, digit dan nilai posisi
+Pada desimal, nilai digit bergantung pada posisinya. 253 berarti 2 ratusan + 5 puluhan + 3 satuan. Pada biner, nilai posisi bertambah dengan kelipatan dua dari kanan ke kiri. Posisi paling kanan bernilai 2⁰ = 1, berikutnya 2¹ = 2, kemudian 2² = 4, 2³ = 8, dan seterusnya. Digit hanya boleh berada di rentang 0 hingga basis dikurangi satu.
+!|Rumus umum sistem bilangan posisional|N = dₙ × bⁿ + … + d₂ × b² + d₁ × b¹ + d₀ × b⁰|b adalah basis; dᵢ adalah digit pada posisi i dari kanan; n adalah indeks posisi terbesar. Setiap digit dikalikan bobot posisinya.
+B|Membedah nilai desimal 13 dalam biner|1101|1|13 = 8 + 4 + 0 + 1 = 1101₂.
+#|Mengubah biner ke desimal
+Kalikan setiap digit biner dengan bobot dua berpangkat posisinya, kemudian jumlahkan hasilnya. Contoh 101101₂ memiliki enam digit, sehingga bobot dari kiri adalah 32, 16, 8, 4, 2, 1.
+B|Konversi 101101₂ secara visual|101101|1|32 + 0 + 8 + 4 + 0 + 1 = 45₁₀.
+!|Substitusi ke rumus|101101₂ = (1×2⁵)+(0×2⁴)+(1×2³)+(1×2²)+(0×2¹)+(1×2⁰) = 45₁₀|Bit 0 menyumbangkan nol. Bit 1 menyumbangkan seluruh bobot posisinya.
+#|Mengubah desimal ke biner dengan pembagian
+Bagi bilangan bulat dengan dua. Catat sisa pembagian yang selalu 0 atau 1. Bagi hasil bulat dengan dua sampai hasilnya nol. Sisa pertama menyatakan bit paling kanan karena menunjukkan apakah bilangan semula ganjil. Setiap pembagian membuang satu bit terbawah. Oleh karena itu, baca sisa dari bawah ke atas.
+=|Konversi 45₁₀ menjadi biner|Pembagian|Hasil bulat|Sisa
+:|45 ÷ 2|22|1
+:|22 ÷ 2|11|0
+:|11 ÷ 2|5|1
+:|5 ÷ 2|2|1
+:|2 ÷ 2|1|0
+:|1 ÷ 2|0|1
+!|Baca dari sisa terakhir menuju pertama|45₁₀ = 101101₂|Periksa dengan kembali menjumlahkan bobot 32 + 8 + 4 + 1 = 45.
+#|Pecahan dalam biner
+Posisi setelah tanda koma memakai eksponen negatif. Bobot pertama adalah 2⁻¹ = 0,5, kedua 2⁻² = 0,25, ketiga 2⁻³ = 0,125. Contoh 101,101₂ bernilai 4+1+0,5+0,125 = 5,625₁₀. Untuk konversi pecahan desimal, kalikan bagian pecahan dengan dua secara berulang; ambil bagian bulat sebagai bit berikutnya.
+=|Konversi bagian pecahan 0,625|Operasi|Digit yang diambil|Pecahan tersisa
+:|0,625 × 2 = 1,25|1|0,25
+:|0,25 × 2 = 0,5|0|0,5
+:|0,5 × 2 = 1,0|1|0
+Tidak semua pecahan desimal berakhir dalam biner. Contohnya 0,1₁₀ memiliki ekspansi biner berulang. Representasi floating-point dengan jumlah bit terbatas dapat menghasilkan pembulatan.
+#|Bit, byte dan rentang bilangan
+Bit adalah satu digit biner. Empat bit disebut nibble, delapan bit disebut byte. Untuk n bit tanpa tanda, setiap bit punya dua pilihan sehingga ada 2ⁿ kombinasi, dimulai dari nol sampai 2ⁿ−1. Delapan bit dapat menampung 256 nilai unsigned, yaitu 0 sampai 255.
+!|Rentang integer unsigned dan signed|Unsigned: 0 … 2ⁿ−1   ;   Two’s complement: −2ⁿ⁻¹ … 2ⁿ⁻¹−1|Untuk 8 bit unsigned: 0–255. Untuk 8 bit two’s complement: −128–127.
+Pada two’s complement, bit paling kiri memiliki bobot negatif −2ⁿ⁻¹. Untuk membuat representasi −5 dalam delapan bit, tulis +5 = 00000101, balik seluruh bit menjadi 11111010, lalu tambah satu sehingga 11111011. Nilai ini adalah −128 + 64+32+16+8+2+1 = −5.
+#|Penjumlahan dan overflow
+Penjumlahan biner mengikuti aturan 0+0=0, 0+1=1, 1+0=1 dan 1+1=10₂ (hasil bit 0, carry 1). Misalnya 1011₂ + 0110₂ = 10001₂ atau 11+6=17. Pada register empat bit unsigned hanya 0001 yang dapat ditampung, sementara carry keluar menunjukkan overflow. Dalam bilangan signed, overflow memiliki aturan lain: menjumlahkan dua bilangan bertanda sama yang menghasilkan tanda berbeda.
+!|Penjumlahan dan carry|1011₂ + 0110₂ = 10001₂|11 + 6 = 17. Empat bit unsigned hanya mencakup 0–15 sehingga hasil 17 memerlukan lima bit.
+#|Operasi logika dan kaitannya dengan jaringan serta kriptografi
+AND menghasilkan 1 hanya jika kedua input 1. OR menghasilkan 1 jika minimal satu input 1. XOR menghasilkan 1 jika input berbeda. NOT membalik satu input. Operasi bitwise menerapkan aturan ini pada pasangan bit tiap posisi.
+=|Tabel kebenaran gerbang logika|A|B|AND|OR|XOR
+:|0|0|0|0|0
+:|0|1|0|1|1
+:|1|0|0|1|1
+:|1|1|1|1|0
+!|Contoh operasi bitwise|1010 XOR 1100 = 0110; 1010 AND 1100 = 1000|XOR dipakai dalam berbagai konstruksi kriptografi. AND digunakan dalam mask jaringan untuk menemukan bagian alamat. Biner juga mendasari izin akses, instruksi CPU dan penyimpanan informasi.
+@D05
+#|Apa itu oktal dan heksadesimal?
+Oktal adalah sistem bilangan berbasis delapan dengan digit 0–7. Heksadesimal adalah sistem berbasis enam belas dengan digit 0–9 dan A–F; A=10, B=11, C=12, D=13, E=14, F=15. Keduanya memakai nilai posisi seperti desimal dan biner. Oktal dan heksadesimal digunakan sebagai notasi ringkas karena bilangan biner panjang sulit dibaca oleh manusia. Nilai yang dinyatakan tidak berubah ketika basis penulisannya berubah.
+Alasan hubungan keduanya dengan biner berasal dari 8 = 2³ dan 16 = 2⁴. Tiga bit dapat membentuk delapan pola tepat, sehingga setiap digit oktal setara tiga bit. Empat bit membentuk enam belas pola tepat, sehingga setiap digit heksa setara empat bit. Oktal lazim ditemukan pada izin berkas Unix dan beberapa arsitektur historis. Heksa lazim ditemukan pada alamat memori, byte, warna RGB, alamat MAC, IPv6 dan tampilan digest.
+=|Empat basis yang digunakan dalam TIK|Basis|Digit sah|Bobot posisi
+:|2 (biner)|0–1|…, 8, 4, 2, 1
+:|8 (oktal)|0–7|…, 512, 64, 8, 1
+:|10 (desimal)|0–9|…, 1000, 100, 10, 1
+:|16 (heksadesimal)|0–9, A–F|…, 4096, 256, 16, 1
+#|Peta lengkap digit heksadesimal
+Setiap pola nibble memiliki tepat satu digit heksadesimal. Dengan menghafal pasangan digit dan empat bit, pembacaan byte menjadi lebih cepat. Dua digit heksa mewakili satu byte.
+H|Peta nibble 4 bit ke heksadesimal|16
+#|Mengubah basis ke desimal
+Gunakan rumus posisional. Contoh oktal 157₈ = 1×8² + 5×8¹ + 7×8⁰. Dari kiri, bobotnya 64, 8, 1. Hasilnya 64+40+7=111. Contoh heksa 2AF₁₆ = 2×16²+10×16¹+15×16⁰ = 512 + 160 + 15 = 687.
+!|Rumus nilai posisi|N = Σ dᵢ × bⁱ|Untuk 2AF₁₆: b=16; d₂=2; d₁=10; d₀=15. Hasilnya 687₁₀.
+#|Mengubah desimal ke oktal dan heksadesimal
+Bagi bilangan dengan basis tujuan, catat sisa, dan ulangi sampai hasil bulat nol. Sisa heksadesimal 10–15 ditulis A–F. Baca sisa dari bawah ke atas.
+=|Konversi 687 ke heksadesimal|Pembagian|Hasil bulat|Sisa
+:|687 ÷ 16|42|15 = F
+:|42 ÷ 16|2|10 = A
+:|2 ÷ 16|0|2
+!|Baca sisa dari bawah|687₁₀ = 2AF₁₆|Cek 2×256 + 10×16 + 15 = 687.
+=|Konversi 111 ke oktal|Pembagian|Hasil bulat|Sisa
+:|111 ÷ 8|13|7
+:|13 ÷ 8|1|5
+:|1 ÷ 8|0|1
+!|Hasilnya|111₁₀ = 157₈|64 + 40 + 7 = 111.
+#|Konversi langsung biner, oktal, dan heksadesimal
+Untuk bagian bilangan bulat, kelompokkan bit mulai dari kanan. Tambahkan nol di kiri jika kelompok pertama belum penuh. Ubah setiap kelompok secara terpisah menggunakan bobot bitnya. Dari oktal ke biner, tulis tiap digit menjadi tiga bit; dari heksa ke biner tulis empat bit. Dari oktal ke heksa, gunakan biner sebagai perantara. Pada bagian pecahan, pengelompokan dilakukan dari titik ke kanan dan nol pengisi ditambahkan di ujung kanan.
+G|110101₂ menuju oktal|110101|3|65₈|Kelompok 110 = 6, 101 = 5. Hasil 65₈, yaitu 6×8 + 5 = 53.
+G|110101₂ menuju heksadesimal|110101|4|35₁₆|Tambahkan dua nol di kiri: 0011 0101. Hasil 3×16 + 5 = 53.
+G|Representasi oktal 725₈ menuju heksa|111010101|4|1D5₁₆|7→111, 2→010, 5→101. Kelompok empat 0001 1101 0101, sehingga heksa 1D5.
+#|Awalan, huruf dan ukuran penyimpanan
+Notasi pemrograman sering memakai awalan 0b untuk biner, 0o untuk oktal dan 0x untuk heksa. Sebagai contoh 0xFF berarti FF₁₆ = 255₁₀ = 11111111₂. Huruf heksa dapat ditulis kapital atau kecil. Panjang tampilan heksa tidak sama dengan nilai bilangan; 0x0F dan 0xF sama-sama bernilai 15, namun tampilan dengan padding dapat penting untuk format byte.
+#|Penerapan pada izin Linux
+Unix menggunakan tiga bit untuk izin read (r), write (w), execute (x), dengan bobot 4, 2 dan 1. Setiap kelompok pemilik, grup dan pengguna lain diwakili satu digit oktal. Izin 754 berarti pemilik 7=111=rwx, grup 5=101=r-x, lainnya 4=100=r--. Izin khusus dapat dinyatakan melalui digit oktal tambahan.
+=|Membaca izin 754|Kelompok|Biner|Hak
+:|Owner = 7|111|rwx
+:|Group = 5|101|r-x
+:|Other = 4|100|r--
+#|Penerapan pada jaringan, warna dan keamanan
+Alamat MAC 48-bit biasanya ditulis sebagai enam byte heksa, misalnya 02:11:22:33:44:55. IPv6 memiliki panjang 128 bit, lazim ditulis sebagai delapan kelompok masing-masing 16 bit; satu kelompok dapat berupa empat digit heksa. Warna RGB seperti #1D4ED8 berisi tiga byte: merah 0x1D=29, hijau 0x4E=78, biru 0xD8=216. SHA-256 menghasilkan digest 256 bit, atau 32 byte, yang lazim ditulis sebagai 64 digit heksa. Heksa hanya merepresentasikan bit, sehingga mengubah tampilan ciphertext, plaintext, atau digest dari biner ke heksa bukan proses enkripsi.
+!|Menghitung panjang tampilan heksa|Jumlah digit heksa = jumlah bit ÷ 4|IPv6: 128 ÷ 4 = 32 digit sebelum pemendekan. Digest SHA-256: 256 ÷ 4 = 64 digit.
+@D08
+#|Apa itu teknologi komunikasi?
+Teknologi komunikasi memungkinkan pertukaran informasi antara sumber dan penerima melalui perangkat, media dan protokol. Pesan merupakan isi, sedangkan sinyal merupakan perubahan besaran fisik yang membawa informasi, misalnya tegangan, cahaya atau gelombang radio. Sinyal analog bervariasi kontinu; sinyal digital merepresentasikan simbol melalui keadaan yang dapat dibedakan. Komputer memerlukan kesepakatan tentang representasi, pengalamatan, pengiriman dan penerimaan.
+%|Perjalanan informasi|Sumber~Dokumen, suara atau teks;Pengodean~Representasi menjadi bit;Pengirim~Bentuk sinyal;Media~Kabel, serat atau udara;Penerima~Deteksi dan dekode sinyal;Tujuan~Aplikasi menafsirkan data|Protokol menentukan aturan pertukaran, termasuk cara mendeteksi kesalahan.
+#|Mode dan media transmisi
+Simplex adalah aliran satu arah, misalnya siaran radio. Half-duplex memungkinkan dua arah bergantian, misalnya walkie-talkie. Full-duplex memungkinkan kedua arah secara bersamaan, seperti sambungan Ethernet modern yang mendukung full-duplex. Transmisi serial mengirim simbol berurutan; paralel mengirim beberapa bit serentak melalui beberapa jalur. Ethernet menangani pertukaran frame di jaringan lokal, IP menangani pengalamatan dan penerusan paket antarnetwork, TCP menyediakan aliran byte andal, dan HTTP mengatur pertukaran pesan web.
+=|Media transmisi|Media|Pembawa sinyal|Karakteristik
+:|Twisted pair|Sinyal listrik|Ekonomis untuk LAN; dibatasi kategori dan panjang
+:|Fiber optic|Pulsa cahaya|Kapasitas tinggi; tahan interferensi elektromagnetik
+:|Radio|Gelombang elektromagnetik|Mobilitas; dipengaruhi jarak, spektrum dan hambatan
+#|Bandwidth, throughput, goodput dan latensi
+Bandwidth dalam konteks jaringan biasanya berarti kapasitas nominal laju data dalam bit per detik. Throughput adalah laju data yang benar-benar ditransfer pada titik pengukuran, sedangkan goodput menghitung laju payload aplikasi setelah mengabaikan overhead dan retransmisi. Latensi merupakan tunda waktu pengiriman, jitter merupakan variasi waktu tunda, dan packet loss adalah proporsi paket yang hilang. Video conference sensitif pada latensi dan jitter, sedangkan transfer berkas bergantung pada throughput.
+!|Laju dan durasi transfer|R = ukuran data (bit) ÷ waktu (s); t = ukuran data (bit) ÷ R|Jika ukuran 40 MB dan bandwidth 20 Mbps, ubah 40 MB × 8 menjadi 320 Mbit. Waktu ideal = 320 ÷ 20 = 16 detik.
+~|Laju jaringan contoh|Bandwidth~20 Mbps~20;Throughput~16 Mbps~16;Goodput~14 Mbps~14|Pada goodput 14 Mbps, transfer 320 Mbit membutuhkan sekitar 22,86 detik.
+#|Darimana latensi berasal?
+Waktu transmisi adalah waktu untuk mendorong seluruh bit paket ke jalur. Waktu propagasi adalah jarak fisik dibagi kecepatan perambatan sinyal. Waktu pemrosesan diperlukan untuk memeriksa dan meneruskan paket, sementara waktu antrean bergantung pada kemacetan. RTT (Round Trip Time) adalah tunda bolak-balik.
+!|Empat komponen tunda satu hop|d = d_processing + d_queue + L/R + s/v|L = panjang paket (bit); R = laju transmisi (bit/s); s = jarak (m); v = kecepatan propagasi (m/s).
+Contoh: paket 1.500 B, jalur 10 Mbps, jarak 200 km, kecepatan propagasi 2×10⁸ m/s, pemrosesan 0,2 ms dan antrean 2 ms. Waktu transmisi = 12.000 ÷ 10.000.000 = 0,0012 s = 1,2 ms. Propagasi = 200.000 ÷ 200.000.000 = 1 ms. Total = 0,2 + 2 + 1,2 + 1 = 4,4 ms.
+#|Perangkat dan infrastruktur TI
+Infrastruktur mencakup perangkat komputasi, penyimpanan, jaringan, pusat data, pasokan daya, pendingin, sistem operasi dan layanan pendukung. Switch meneruskan frame berdasarkan alamat MAC dalam jaringan lokal, router menghubungkan jaringan IP, access point menyediakan akses nirkabel, firewall menerapkan kebijakan lalu lintas, server menyediakan layanan dan klien mengaksesnya. Susunan fisik dan logis bergantung pada kebutuhan organisasi.
+%|Akses aplikasi melalui infrastruktur|Klien~Browser atau aplikasi;Access point dan switch~Akses jaringan lokal;Router dan firewall~Penerusan serta kebijakan;Jaringan internet~Jalur lintas jaringan;Server~Logika aplikasi;Penyimpanan~Data dan hasil transaksi|Pemusatan dan penempatan komponen disesuaikan dengan arsitektur.
+#|Cloud computing dan virtualisasi
+Cloud computing adalah model penyediaan sumber daya komputasi melalui jaringan. Karakteristik umum meliputi akses sesuai permintaan, akses jaringan luas, resource pooling, elastisitas cepat, dan pengukuran penggunaan. Pusat data menjadi dasar fisik; virtualisasi membantu membagi sumber daya perangkat keras menjadi lingkungan logis. Cloud dapat berupa public, private, community atau hybrid menurut cara penyediaannya.
+IaaS menyediakan infrastruktur seperti mesin virtual, penyimpanan dan jaringan; pelanggan mengelola OS dan aplikasi. PaaS menyediakan platform untuk menjalankan aplikasi, dengan OS biasanya dikelola penyedia. SaaS menyediakan aplikasi siap digunakan. Semua model memerlukan pengelolaan akses, konfigurasi dan data sesuai pembagian tanggung jawab.
+=|Tanggung jawab cloud secara umum|Lapisan|IaaS|PaaS|SaaS
+:|Aplikasi|Pengguna|Pengguna|Penyedia
+:|Sistem operasi|Pengguna|Penyedia|Penyedia
+:|Perangkat fisik|Penyedia|Penyedia|Penyedia
+:|Identitas dan data|Bersama sesuai kebijakan|Bersama sesuai kebijakan|Bersama sesuai kebijakan
+#|Keandalan dan keamanan infrastruktur
+Single point of failure adalah komponen yang apabila gagal dapat menghentikan sistem. Redundansi menyediakan komponen alternatif; failover mengalihkan beban jika komponen utama gagal; backup menyediakan salinan data untuk pemulihan. Redundansi tidak otomatis menggantikan backup karena perubahan berbahaya dapat tereplikasi. Enkripsi menjaga kerahasiaan informasi saat ditransmisikan atau disimpan, kontrol akses membatasi pihak yang boleh mengakses, dan monitoring mendukung deteksi gangguan. Pengelolaan kapasitas, patching, backup teruji dan segmentasi membantu keamanan infrastruktur.
+!|Ketersediaan terukur|Availability = waktu tersedia ÷ waktu observasi × 100%|Dalam 30 hari = 43.200 menit, downtime 60 menit. Ketersediaan = (43.200−60) ÷ 43.200 × 100% ≈ 99,861%.
+@D04
+#|Apa itu keamanan informasi?
+Keamanan informasi menjaga informasi dari pengungkapan, perubahan, penghancuran, gangguan atau penggunaan tanpa kewenangan. Cakupannya meliputi data digital, dokumen fisik, komunikasi dan proses bisnis. Keamanan siber berfokus pada lingkungan digital yang terhubung; keamanan informasi mencakup pula informasi non-digital. Informasi berharga bagi organisasi sehingga perlindungannya didasarkan pada dampak terhadap tujuan organisasi.
+#|CIA Triad
+Confidentiality (kerahasiaan) memastikan hanya pihak berwenang dapat mengetahui informasi. Integrity (integritas) menjaga akurasi, keutuhan dan perlindungan terhadap perubahan tanpa izin. Availability (ketersediaan) memastikan informasi dan layanan dapat diakses pihak berwenang ketika diperlukan. Satu insiden dapat berdampak pada lebih dari satu sasaran; ransomware mengganggu akses dan mungkin melibatkan perubahan dan pencurian data.
+=|CIA dan kebutuhan perlindungan|Sasaran|Contoh pelanggaran|Kontrol
+:|Confidentiality|Dokumen terbaca pihak tak berwenang|Enkripsi, klasifikasi, kontrol akses
+:|Integrity|Nomor rekening diubah|Validasi, kontrol perubahan, MAC, tanda tangan
+:|Availability|Arsip tidak tersedia saat dibutuhkan|Redundansi, backup, pemulihan
+#|Autentisitas, akuntabilitas dan non-repudiation
+Authenticity berkaitan dengan keaslian identitas atau asal informasi. Authentication memverifikasi identitas yang diklaim; authorization menentukan tindakan yang boleh dilakukan. Accountability menghubungkan tindakan dengan pihak yang bertanggung jawab, melalui audit dan identitas. Non-repudiation mendukung pembuktian asal atau tindakan, misalnya dengan tanda tangan digital, sertifikat tepercaya dan bukti waktu sesuai prosedur. Hash tanpa acuan tepercaya tidak membuktikan pengirim.
+%|Keputusan akses|Identifikasi~Pengguna menyatakan akun;Autentikasi~Verifikasi identitas;Otorisasi~Periksa hak terhadap dokumen;Akses~Izinkan atau tolak;Audit~Rekam keputusan|Login yang sah belum menjamin izin setiap objek.
+#|Aset, ancaman, kerentanan, risiko dan kontrol
+Aset adalah hal bernilai; ancaman adalah kejadian potensial yang merugikan; kerentanan merupakan kelemahan; risiko berhubungan dengan kemungkinan dan dampak kejadian; kontrol merupakan tindakan untuk memodifikasi risiko. Basis data warga adalah aset, pencurian kredensial adalah ancaman, akun tanpa MFA dapat menjadi kerentanan, dan penyalahgunaan akses merupakan risiko. MFA, monitoring dan pembatasan akses membantu mengurangi risiko. Risiko residual adalah risiko yang tersisa setelah kontrol.
+!|Contoh matriks risiko|Skor risiko = kemungkinan × dampak|Skala 1–5; kemungkinan 4 dan dampak 5 menghasilkan skor 20. Jika kontrol menurunkan kemungkinan menjadi 2 tetapi dampak tetap 5, skor residual 10.
+#|Jenis kontrol dan pertahanan berlapis
+Kontrol administratif berupa kebijakan, prosedur dan pelatihan; kontrol teknis berupa enkripsi, autentikasi dan firewall; kontrol fisik meliputi pintu terkunci dan penjagaan. Kontrol preventif membatasi peluang kejadian, detektif menemukan kejadian, korektif membantu pemulihan. Defense in depth menerapkan beberapa lapisan agar kegagalan satu kontrol tidak menyebabkan seluruh sistem gagal. Least privilege memberikan akses minimal sesuai tugas, dan need-to-know membatasi pengetahuan berdasarkan kebutuhan sah.
+#|Siklus hidup keamanan informasi
+Saat data dibuat, tentukan pemilik, klasifikasi dan hak akses. Saat dikerjakan gunakan perangkat dan akun yang tepat; saat dikirim gunakan kanal terlindungi; saat disimpan terapkan kontrol akses, enkripsi jika diperlukan dan backup. Saat diarsipkan atau dihapus ikuti ketentuan retensi dan pemusnahan. Respons insiden meliputi identifikasi, pembatasan dampak, penanganan penyebab, pemulihan dan dokumentasi. Konsep ini mendasari budaya keamanan, kriptografi, manajemen risiko dan respons insiden.
+
